@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SK EVENTS PARIWAR — Phase 3: Service Provider</title>
+    <style>
+        :root {
+            --bg-main: #07080c;
+            --bg-radial: radial-gradient(circle at top center, #241c09 0%, #07080c 62%);
+            --bg-elevated: #12141b;
+            --bg-card: linear-gradient(155deg, rgba(26, 23, 15, 0.96), rgba(13, 15, 22, 0.98));
+            --gold: #eab308;
+            --gold-bright: #fde047;
+            --gold-dark: #a16207;
+            --border-gold: rgba(234, 179, 8, 0.34);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --input-bg: #181b24;
+            --input-border: #33394a;
+            --subtle-bg: rgba(255, 255, 255, 0.03);
+            --subtle-border: rgba(255, 255, 255, 0.08);
+            --topbar-bg: rgba(9, 11, 16, 0.94);
+            --success: #4ade80;
+            --danger: #f87171;
+            --info: #38bdf8;
+        }
+
+        body.light-theme {
+            --bg-main: #f8f7f3;
+            --bg-radial: radial-gradient(circle at top center, #f5e8c2 0%, #f8f7f3 64%);
+            --bg-elevated: #ffffff;
+            --bg-card: linear-gradient(160deg, #ffffff 0%, #fefaf0 100%);
+            --gold: #a16207;
+            --gold-bright: #854d0e;
+            --gold-dark: #713f12;
+            --border-gold: rgba(161, 98, 7, 0.32);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --input-bg: #f1efe8;
+            --input-border: #cbd5e1;
+            --subtle-bg: rgba(15, 23, 42, 0.03);
+            --subtle-border: rgba(15, 23, 42, 0.09);
+            --topbar-bg: rgba(248, 247, 243, 0.95);
+            --success: #15803d;
+            --danger: #dc2626;
+            --info: #0284c7;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background: var(--bg-radial);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .hidden { display: none !important; }
+        .gold-bright { color: var(--gold-bright); }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 16px;
+            background: var(--topbar-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 8px; }
+        .brand-logo {
+            width: 30px; height: 30px; border-radius: 9px;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+            color: #111; font-weight: 900; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .brand-title { font-weight: 800; font-size: 15px; color: var(--gold-bright); }
+
+        .icon-btn {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 18px;
+            margin: 12px 0;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+        }
+
+        .badge {
+            font-size: 11px; font-weight: 700; padding: 4px 10px;
+            border-radius: 999px; display: inline-block;
+            background: rgba(234, 179, 8, 0.14); color: var(--gold-bright);
+            border: 1px solid var(--border-gold);
+        }
+
+        .badge-ok { background: rgba(74, 222, 128, 0.16); color: var(--success); border-color: rgba(74, 222, 128, 0.4); }
+        .badge-hold { background: rgba(248, 113, 113, 0.18); color: var(--danger); border-color: rgba(248, 113, 113, 0.45); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .stat-box {
+            background: var(--subtle-bg);
+            border: 1px solid var(--subtle-border);
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .stat-num { font-size: 15px; font-weight: 800; color: var(--gold-bright); }
+        .stat-label { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+        .section-heading { font-size: 14px; font-weight: 700; color: var(--gold-bright); margin: 0 0 8px 0; }
+        .hint { font-size: 11px; color: var(--text-muted); line-height: 1.45; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px 13px;
+            margin: 6px 0;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-main);
+            border-radius: 11px;
+            font-size: 13px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        textarea { text-align: left; min-height: 68px; resize: vertical; }
+        input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+            border: none;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 8px;
+            cursor: pointer;
+            color: #111;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .btn-outline {
+            background: var(--bg-elevated);
+            color: var(--gold-bright);
+            border: 1px solid var(--border-gold);
+        }
+
+        .btn-danger {
+            background: rgba(248, 113, 113, 0.18);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .btn-sm { width: auto; display: inline-block; padding: 6px 10px; margin-top: 0; font-size: 11px; border-radius: 8px; }
+
+        .menu-btn {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin: 8px 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .menu-sub { display: block; font-size: 11px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+
+        .photo-preview {
+            width: 66px; height: 66px; object-fit: cover;
+            border-radius: 12px; border: 1px solid var(--border-gold);
+        }
+
+        .eta-meter { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+        .eta-box {
+            background: var(--subtle-bg); border: 1px solid var(--border-gold);
+            border-radius: 11px; padding: 8px 10px; text-align: center;
+        }
+        .eta-val { font-size: 14px; font-weight: 800; color: var(--gold-bright); }
+        .eta-lbl { font-size: 11px; color: var(--text-muted); }
+
+        .bill-box, .invoice-box, .gov-box, .item-box {
+            background: rgba(234, 179, 8, 0.06);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px; padding: 12px; margin: 10px 0; font-size: 12px;
+        }
+
+        .invoice-box { background: var(--bg-elevated); border-style: dashed; }
+        .gov-box { border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.06); }
+
+        .bill-row { display: flex; justify-content: space-between; margin: 4px 0; color: var(--text-muted); }
+        .bill-total {
+            display: flex; justify-content: space-between; font-size: 15px; font-weight: 800;
+            color: var(--gold-bright); border-top: 1px dashed var(--border-gold);
+            padding-top: 6px; margin-top: 6px;
+        }
+
+        .record-top {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 8px; margin-bottom: 5px; font-weight: 700; color: var(--gold-bright);
+        }
+
+        .status-msg { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--success); min-height: 16px; }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="brand-wrap">
+            <div class="brand-logo">SK</div>
+            <span class="brand-title">SK EVENTS PARIWAR — PROVIDER</span>
+        </div>
+        <button id="themeBtn" class="icon-btn" onclick="toggleTheme()">☀️ Light</button>
+    </div>
+
+    <!-- मुख्य सर्विस देने वाला डैशबोर्ड -->
+    <div id="providerHomeView" class="container">
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="badge">🛠️ PHASE 3: SERVICE PROVIDER</span>
+                <span id="pKycBadge" class="badge">Aadhaar Pending</span>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div id="pStatServices" class="stat-num">0</div>
+                    <div class="stat-label">दर्ज सेवाएं</div>
+                </div>
+                <div class="stat-box">
+                    <div id="pStatPayout" class="stat-num">₹ 0</div>
+                    <div class="stat-label">Next-Day ट्रांसफर</div>
+                </div>
+                <div class="stat-box">
+                    <div id="pStatHold" class="stat-num" style="color:var(--danger);">0</div>
+                    <div class="stat-label">होल्ड / पेनल्टी</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- आधार वेरिफिकेशन व फोटो -->
+        <div class="card">
+            <div class="section-heading">🪪 आधार वेरिफिकेशन व फोटो (प्रोवाइडर सुरक्षा)</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                <img id="pPhotoImg" class="photo-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='66'%3E%3Crect width='66' height='66' rx='12' fill='%2322222a'/%3E%3Ctext x='33' y='37' fill='%23eab308' font-size='11' text-anchor='middle'%3EPhoto%3C/text%3E%3C/svg%3E" alt="Provider Photo">
+                <div style="flex:1;">
+                    <input type="text" id="pNameInput" placeholder="पूरा नाम / फर्म का नाम" maxlength="60">
+                    <input type="tel" id="pAadhaarInput" placeholder="12-अंकों का आधार नंबर" maxlength="12" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,12)">
+                </div>
+            </div>
+            <input type="file" id="pPhotoFile" accept="image/*" capture="user" onchange="onProviderPhotoSelected(this)">
+            <button type="button" class="btn" onclick="saveProviderKyc()">✅ आधार व फोटो सेव करें</button>
+            <div id="pKycMsg" class="status-msg"></div>
+        </div>
+
+        <!-- लोकेशन, दूरी/ETA व पास के 5km/10km ऑर्डर -->
+        <div class="card">
+            <div class="section-heading">📍 बेस लोकेशन, दूरी/ETA व पास की डिमांड</div>
+            <input type="text" id="pLocInput" placeholder="अपनी दुकान / शहर / इलाका लिखें" maxlength="100" oninput="updateProviderDistanceEta()">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button type="button" class="btn" onclick="fetchProviderGps()">📡 लाइव GPS लें</button>
+                <button type="button" class="btn btn-outline" onclick="setProviderLocation()">📌 लोकेशन सेट करें</button>
+            </div>
+            <div id="pLocDisp" class="hint" style="margin-top:6px;">लोकेशन सेट नहीं है।</div>
+
+            <div class="eta-meter">
+                <div class="eta-box">
+                    <div id="pDistDisp" class="eta-val">~8.5 km</div>
+                    <div class="eta-lbl">अनुमानित दूरी</div>
+                </div>
+                <div class="eta-box">
+                    <div id="pEtaDisp" class="eta-val">~24 mins</div>
+                    <div class="eta-lbl">अनुमानित समय (ETA)</div>
+                </div>
+            </div>
+
+            <div class="section-heading" style="margin-top:12px;">🛰️ ग्राहक ऑर्डर / रडार कतार</div>
+            <div id="incomingOrdersList"></div>
+        </div>
+
+        <!-- अगले दिन (Next-Day) वॉलेट या बैंक ट्रांसफर -->
+        <div class="card">
+            <div class="section-heading">🏦 अगले दिन (Next-Day) वॉलेट या बैंक ट्रांसफर</div>
+            <p class="hint" style="margin:0 0 8px 0;">
+                अगले दिन (`Next-Day`) अपनी कमाई SK वॉलेट या बैंक खाते/UPI में ट्रांसफर करें।
+            </p>
+            <select id="pChannelSelect" onchange="toggleBankBox()">
+                <option value="wallet">💼 SK वॉलेट में ट्रांसफर</option>
+                <option value="bank">🏦 बैंक खाते / UPI में ट्रांसफर</option>
+            </select>
+            <div id="pBankBox" class="hidden">
+                <input type="text" id="pBankHolder" placeholder="खाताधारक का नाम" maxlength="60">
+                <input type="text" id="pBankAcc" placeholder="बैंक खाता नंबर या UPI ID" maxlength="35">
+                <input type="text" id="pBankIfsc" placeholder="IFSC कोड (यदि बैंक खाता है)" maxlength="15">
+            </div>
+            <input type="number" id="pPayoutAmt" placeholder="ट्रांसफर राशि (₹) दर्ज करें" min="100" max="10000000">
+            <button type="button" class="btn" onclick="submitNextDayTransfer()">🗓️ अगले दिन (Next-Day) ट्रांसफर दर्ज करें</button>
+            <div id="pPayoutMsg" class="status-msg"></div>
+            <div id="pPayoutList"></div>
+        </div>
+
+        <!-- ग्राहक मिसबिहेवियर रिपोर्ट व 15% पेनल्टी -->
+        <div class="card" style="border-color:rgba(248,113,113,0.5);">
+            <div class="section-heading" style="color:var(--danger);">🚨 ग्राहक मिसबिहेवियर रिपोर्ट व 15% पेनल्टी</div>
+            <input type="text" id="mbRefInput" placeholder="बुकिंग / इनवॉइस नंबर (जैसे: INV-123456)" maxlength="30">
+            <input type="number" id="mbAmtInput" placeholder="बुकिंग बेस राशि (₹)" min="100" max="10000000">
+            <textarea id="mbReasonInput" placeholder="ग्राहक के मिसबिहेवियर का कारण लिखें..." maxlength="250"></textarea>
+            <button type="button" class="btn btn-danger" onclick="submitMisbehaviorPenalty()">⚠️ मिसबिहेवियर व 15% पेनल्टी दर्ज करें</button>
+            <div id="mbStatusMsg" class="status-msg"></div>
+        </div>
+
+        <!-- 13 सेवाओं में अपनी सेवा देने के विकल्प -->
+        <div class="card">
+            <div class="section-heading">🛠️ अपनी सेवा दर्ज करें (Provide Service)</div>
+            <div id="providerServiceMenu"></div>
+        </div>
+
+        <!-- मेरी दर्ज सेवाएं -->
+        <div class="card">
+            <div class="section-heading">📋 मेरी दर्ज सेवाएं</div>
+            <div id="myProviderServicesList"></div>
+        </div>
+    </div>
+
+    <!-- सेवा दर्ज करने का फ़ॉर्म व्यू -->
+    <div id="providerFormView" class="container hidden">
+        <button type="button" class="btn btn-outline btn-sm" style="margin-bottom:8px;" onclick="closeProviderForm()">← वापस डैशबोर्ड</button>
+        <div class="card">
+            <span class="badge">🛠️ SERVICE LISTING</span>
+            <h3 id="pFormTitle" class="gold-bright" style="margin:8px 0 6px 0;">सेवा</h3>
+
+            <input type="text" id="pPkgInput" placeholder="सेवा / पैकेज का नाम व उपकरण विवरण" maxlength="100">
+            <input type="number" id="pBaseInput" placeholder="बेस रेट (₹)" min="100" max="10000000" oninput="recalcProviderBill()">
+
+            <label class="menu-sub">लागू GST स्लैब:</label>
+            <select id="pGstSelect" onchange="recalcProviderBill()">
+                <option value="0.05">5% GST</option>
+                <option value="0.18" selected>18% GST</option>
+                <option value="0">0% GST / विशेष नियम</option>
+            </select>
+
+            <input type="date" id="pDateInput">
+
+            <div class="bill-box">
+                <div class="section-heading">🧾 दर व 10% कमीशन + GST विवरण</div>
+                <div class="bill-row"><span>बेस रेट:</span><span id="pbBase">₹ 0.00</span></div>
+                <div class="bill-row"><span>10% कमीशन (Admin Wallet):</span><span id="pbComm">₹ 0.00</span></div>
+                <div class="bill-row"><span>सरकारी GST (<span id="pbGstPct">18%</span>):</span><span id="pbGst">₹ 0.00</span></div>
+                <div class="bill-total"><span>कुल राशि:</span><span id="pbGross">₹ 0.00</span></div>
+            </div>
+
+            <div id="pRuleBox" class="gov-box"></div>
+
+            <button type="button" class="btn" onclick="saveProviderService()">✅ सेवा दर्ज करें</button>
+            <div id="pFormMsg" class="status-msg"></div>
+        </div>
+    </div>
+
+    <script>
+        const PROVIDER_STORE_KEY = "sk_events_phase3_provider_v1";
+        const SHARED_PLATFORM_KEY = "sk_events_pariwar_secure_v1";
+        const COMMISSION_RATE = 0.10;
+        const PENALTY_RATE = 0.15;
+
+        const PROVIDER_SERVICES = [
+            { name: "फोटोग्राफी व वीडियो", sub: "फोटो, वीडियो व ड्रोन सेवा", base: 20000, gst: "0.18", rule: "नियम: गोपनीयता व अनुमति प्राप्त क्षेत्रों में ही कैमरा/ड्रोन उपयोग करें।" },
+            { name: "प्री-वेडिंग शूट", sub: "प्री-वेडिंग लोकेशन व शूट", base: 25000, gst: "0.18", rule: "नियम: शूट स्थल व सुरक्षा नियमों का पालन करें।" },
+            { name: "Tent House", sub: "मंडप, शामियाना, जर्मन हैंगर", base: 25000, gst: "0.18", rule: "नियम: संरचना व फायर/इलेक्ट्रिकल सुरक्षा मानक लागू हैं।" },
+            { name: "DJ & Sound", sub: "5000W+ साउंड, LED, लाइट्स", base: 15000, gst: "0.18", rule: "नियम: ध्वनि सीमा व समय नियमों का पालन करें।" },
+            { name: "हलवाई सेवा", sub: "मिठाई, पकवान व कैटरिंग", base: 14000, gst: "0.05", rule: "नियम: खाद्य स्वच्छता व हाइजीन मानक लागू हैं।" },
+            { name: "बर्तन व साफ़-सफ़ाई", sub: "बर्तन व सफ़ाई सेवा", base: 6000, gst: "0.18", rule: "नियम: स्वच्छता व कचरा निस्तारण नियमों का पालन करें।" },
+            { name: "मैरिज गार्डन", sub: "लॉन / वैन्यू सेवा", base: 55000, gst: "0.18", rule: "नियम: पार्किंग, निकास व सुरक्षा नियमों का पालन करें।" },
+            { name: "सुरक्षा गार्ड", sub: "सुरक्षा गार्ड ड्यूटी", base: 5000, gst: "0.18", rule: "नियम: केवल वैध सुरक्षा ड्यूटी व शांति व्यवस्था।" },
+            { name: "बाउंसर सेवा", sub: "बाउंसर व क्राउड कंट्रोल", base: 8000, gst: "0.18", rule: "नियम: कानून सम्मत भीड़ नियंत्रण; हिंसा वर्जित है।" },
+            { name: "घोड़ी वाला", sub: "घोड़ी सेवा", base: 8000, gst: "0.18", rule: "नियम: पशु कल्याण व सुरक्षित मार्ग संचालन।" },
+            { name: "रथ वाला", sub: "रथ सेवा", base: 12000, gst: "0.18", rule: "नियम: यातायात व सड़क सुरक्षा नियमों का पालन।" },
+            { name: "वाटर सुविधा", sub: "पानी टैंकर / कूलर / आरओ", base: 4000, gst: "0.05", rule: "नियम: स्वच्छ व सुरक्षित पेयजल व्यवस्था।" },
+            { name: "बार / ड्रिंक डिमांड", sub: "लाइसेंस व आयु नियमों के अधीन", base: 15000, gst: "0.18", rule: "⚠️ आबकारी लाइसेंस/परमिट, समय सीमा व आयु सीमा (Underage Prohibition) के बिना मान्य नहीं।" }
+        ];
+
+        let pState = {
+            kyc: { name: "", aadhaarLast4: "", verified: false, photoDataUrl: "" },
+            loc: { label: "", coords: null, distKm: 8.5, etaText: "~24 mins" },
+            services: [],
+            payouts: []
+        };
+
+        let activePService = PROVIDER_SERVICES[0];
+
+        function escapeHtml(s) {
+            if (!s) return "";
+            return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function formatINR(n) {
+            return "₹ " + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("light-theme");
+            document.getElementById("themeBtn").innerText = document.body.classList.contains("light-theme") ? "🌙 Dark" : "☀️ Light";
+        }
+
+        function saveProviderState() {
+            try {
+                localStorage.setItem(PROVIDER_STORE_KEY, JSON.stringify(pState));
+                const rawShared = localStorage.getItem(SHARED_PLATFORM_KEY);
+                const shared = rawShared ? JSON.parse(rawShared) : {};
+                const nonGive = Array.isArray(shared.entries) ? shared.entries.filter(e => e.role !== "give") : [];
+                shared.entries = [...pState.services, ...nonGive].slice(0, 60);
+                shared.payoutRequests = pState.payouts.slice(0, 50);
+                localStorage.setItem(SHARED_PLATFORM_KEY, JSON.stringify(shared));
+            } catch (_) {}
+        }
+
+        function loadProviderState() {
+            try {
+                const raw = localStorage.getItem(PROVIDER_STORE_KEY);
+                if (raw) pState = { ...pState, ...JSON.parse(raw) };
+                const rawShared = localStorage.getItem(SHARED_PLATFORM_KEY);
+                if (rawShared) {
+                    const sh = JSON.parse(rawShared);
+                    if (Array.isArray(sh.payoutRequests) && sh.payoutRequests.length) {
+                        pState.payouts = sh.payoutRequests;
+                    }
+                }
+            } catch (_) {}
+        }
+
+        function onProviderPhotoSelected(input) {
+            const file = input.files && input.files[0];
+            if (!file || !file.type.startsWith("image/")) { alert("कृपया वैध फोटो चुनें।"); return; }
+            const reader = new FileReader();
+            reader.onload = () => {
+                pState.kyc.photoDataUrl = String(reader.result || "");
+                document.getElementById("pPhotoImg").src = pState.kyc.photoDataUrl;
+                saveProviderState();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveProviderKyc() {
+            const name = document.getElementById("pNameInput").value.trim();
+            const aadhaar = document.getElementById("pAadhaarInput").value.trim();
+            if (!name) { alert("कृपया पूरा नाम या फर्म का नाम दर्ज करें।"); return; }
+            if (!/^[0-9]{12}$/.test(aadhaar)) { alert("कृपया 12-अंकों का आधार नंबर दर्ज करें।"); return; }
+            if (!pState.kyc.photoDataUrl) { alert("कृपया फोटो लें या अपलोड करें।"); return; }
+
+            pState.kyc.name = name;
+            pState.kyc.aadhaarLast4 = aadhaar.slice(-4);
+            pState.kyc.verified = true;
+            saveProviderState();
+            document.getElementById("pKycMsg").innerText = `✔ आधार (XXXX-XXXX-${pState.kyc.aadhaarLast4}) व फोटो सुरक्षित!`;
+            renderProviderHome();
+        }
+
+        function haversineKm(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = ((lat2 - lat1) * Math.PI) / 180;
+            const dLon = ((lon2 - lon1) * Math.PI) / 180;
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        function updateProviderDistanceEta() {
+            const txt = (document.getElementById("pLocInput").value.trim() || pState.loc.label || "").toLowerCase();
+            let dist = 8.5;
+            if (pState.loc.coords) {
+                const { lat, lng } = pState.loc.coords;
+                dist = Math.max(1.2, Number(haversineKm(lat, lng, lat + 0.045, lng + 0.052).toFixed(1)));
+            } else if (txt) {
+                let h = 0;
+                for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) % 35;
+                dist = Number((2.5 + (h % 24) * 1.1).toFixed(1));
+            }
+            const mins = Math.max(8, Math.round((dist / 24) * 60 + 6));
+            const eta = mins >= 60 ? `~${Math.floor(mins / 60)}h ${mins % 60}m` : `~${mins} mins`;
+            pState.loc.distKm = dist;
+            pState.loc.etaText = eta;
+            document.getElementById("pDistDisp").innerText = `~${dist} km`;
+            document.getElementById("pEtaDisp").innerText = eta;
+        }
+
+        function setProviderLocation() {
+            const val = document.getElementById("pLocInput").value.trim();
+            if (!val) { alert("कृपया लोकेशन दर्ज करें।"); return; }
+            pState.loc.label = val;
+            pState.loc.coords = null;
+            updateProviderDistanceEta();
+            saveProviderState();
+            document.getElementById("pLocDisp").innerText = `${val} (Manual)`;
+        }
+
+        function fetchProviderGps() {
+            const manual = document.getElementById("pLocInput").value.trim();
+            if (!navigator.geolocation) { setProviderLocation(); return; }
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = Number(pos.coords.latitude.toFixed(5));
+                    const lng = Number(pos.coords.longitude.toFixed(5));
+                    pState.loc.label = manual || "Live GPS";
+                    pState.loc.coords = { lat, lng };
+                    updateProviderDistanceEta();
+                    saveProviderState();
+                    document.getElementById("pLocDisp").innerText = `${pState.loc.label} (${lat}, ${lng})`;
+                },
+                () => setProviderLocation(),
+                { enableHighAccuracy: true, timeout: 8000 }
+            );
+        }
+
+        function toggleBankBox() {
+            const isBank = document.getElementById("pChannelSelect").value === "bank";
+            document.getElementById("pBankBox").classList.toggle("hidden", !isBank);
+        }
+
+        function getNextDayStr() {
+            const d = new Date();
+            d.setDate(d.getDate() + 1);
+            return d.toLocaleDateString("en-IN");
+        }
+
+        function submitNextDayTransfer() {
+            const ch = document.getElementById("pChannelSelect").value;
+            const amt = parseFloat(document.getElementById("pPayoutAmt").value);
+            const holder = document.getElementById("pBankHolder").value.trim();
+            const acc = document.getElementById("pBankAcc").value.trim();
+            const ifsc = document.getElementById("pBankIfsc").value.trim();
+
+            if (Number.isNaN(amt) || amt < 100) { alert("कम से कम ₹100 की राशि दर्ज करें।"); return; }
+            if (ch === "bank" && (!holder || !acc)) { alert("बैंक ट्रांसफर के लिए खाताधारक का नाम व खाता/UPI दर्ज करें।"); return; }
+
+            const nextDay = getNextDayStr();
+            const obj = {
+                id: `po_${Date.now()}`,
+                provider: pState.kyc.name || "Provider",
+                amount: Number(amt.toFixed(2)),
+                channel: ch,
+                channelLabel: ch === "bank" ? `बैंक (${holder} · ${acc}${ifsc ? ` · ${ifsc}` : ""})` : "SK वॉलेट",
+                payoutDate: nextDay,
+                status: "Next-Day Scheduled"
+            };
+
+            pState.payouts.unshift(obj);
+            document.getElementById("pPayoutAmt").value = "";
+            saveProviderState();
+            document.getElementById("pPayoutMsg").innerText = `✔ ${formatINR(obj.amount)} का ${obj.channelLabel} ट्रांसफर अगले दिन (${nextDay}) के लिए दर्ज!`;
+            renderProviderHome();
+        }
+
+        function submitMisbehaviorPenalty() {
+            const ref = document.getElementById("mbRefInput").value.trim() || "BOOKING-REF";
+            const base = parseFloat(document.getElementById("mbAmtInput").value);
+            const reason = document.getElementById("mbReasonInput").value.trim();
+
+            if (Number.isNaN(base) || base <= 0 || !reason) {
+                alert("कृपया वैध बेस राशि और मिसबिहेवियर का कारण लिखें।");
+                return;
+            }
+
+            const penalty = Number((base * PENALTY_RATE).toFixed(2));
+            try {
+                const rawShared = localStorage.getItem(SHARED_PLATFORM_KEY);
+                const shared = rawShared ? JSON.parse(rawShared) : {};
+                const list = Array.isArray(shared.misbehaviorReports) ? shared.misbehaviorReports : [];
+                list.unshift({
+                    id: `mb_${Date.now()}`,
+                    ref,
+                    reportedBy: pState.kyc.name || "Provider",
+                    baseAmt: base,
+                    penaltyAmt: penalty,
+                    reason,
+                    time: new Date().toLocaleString("en-IN"),
+                    status: "Penalty Applied (15%)"
+                });
+                shared.misbehaviorReports = list.slice(0, 50);
+                localStorage.setItem(SHARED_PLATFORM_KEY, JSON.stringify(shared));
+            } catch (_) {}
+
+            document.getElementById("mbRefInput").value = "";
+            document.getElementById("mbAmtInput").value = "";
+            document.getElementById("mbReasonInput").value = "";
+            document.getElementById("mbStatusMsg").innerText = `✔ मिसबिहेवियर दर्ज! 15% पेनल्टी (${formatINR(penalty)}) लागू।`;
+            renderProviderHome();
+        }
+
+        function renderProviderServiceMenu() {
+            document.getElementById("providerServiceMenu").innerHTML = PROVIDER_SERVICES.map((s, i) => `
+                <div class="menu-btn" onclick="openProviderForm(${i})">
+                    <div>${escapeHtml(s.name)} <span class="menu-sub">${escapeHtml(s.sub)}</span></div>
+                    <span class="gold-bright">→</span>
+                </div>
+            `).join("");
+        }
+
+        function openProviderForm(idx) {
+            activePService = PROVIDER_SERVICES[idx] || PROVIDER_SERVICES[0];
+            document.getElementById("pFormTitle").innerText = `${activePService.name} — सेवा दर्ज करें`;
+            document.getElementById("pPkgInput").value = activePService.name;
+            document.getElementById("pBaseInput").value = activePService.base;
+            document.getElementById("pGstSelect").value = activePService.gst;
+            document.getElementById("pDateInput").value = "";
+            document.getElementById("pFormMsg").innerText = "";
+            document.getElementById("pRuleBox").innerText = activePService.rule;
+            recalcProviderBill();
+            document.getElementById("providerHomeView").classList.add("hidden");
+            document.getElementById("providerFormView").classList.remove("hidden");
+            window.scrollTo(0, 0);
+        }
+
+        function closeProviderForm() {
+            document.getElementById("providerFormView").classList.add("hidden");
+            document.getElementById("providerHomeView").classList.remove("hidden");
+            renderProviderHome();
+        }
+
+        function recalcProviderBill() {
+            const base = Math.max(0, parseFloat(document.getElementById("pBaseInput").value) || 0);
+            const gstPct = Math.max(0, parseFloat(document.getElementById("pGstSelect").value) || 0);
+            const comm = Number((base * COMMISSION_RATE).toFixed(2));
+            const gst = Number((base * gstPct).toFixed(2));
+            const gross = Number((base + comm + gst).toFixed(2));
+
+            document.getElementById("pbBase").innerText = formatINR(base);
+            document.getElementById("pbComm").innerText = formatINR(comm);
+            document.getElementById("pbGstPct").innerText = `${Math.round(gstPct * 100)}%`;
+            document.getElementById("pbGst").innerText = formatINR(gst);
+            document.getElementById("pbGross").innerText = formatINR(gross);
+        }
+
+        function saveProviderService() {
+            const pkg = document.getElementById("pPkgInput").value.trim();
+            const base = parseFloat(document.getElementById("pBaseInput").value);
+            const gstPct = parseFloat(document.getElementById("pGstSelect").value) || 0;
+            const date = document.getElementById("pDateInput").value;
+
+            if (!pkg || Number.isNaN(base) || base <= 0 || !date) {
+                alert("कृपया पैकेज नाम, वैध बेस रेट और तारीख भरें।");
+                return;
+            }
+
+            const comm = Number((base * COMMISSION_RATE).toFixed(2));
+            const gst = Number((base * gstPct).toFixed(2));
+            const gross = Number((base + comm + gst).toFixed(2));
+            const locText = pState.loc.label ? `${pState.loc.label} (~${pState.loc.distKm} km)` : `~${pState.loc.distKm} km`;
+
+            pState.services.unshift({
+                id: `srv_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                invoiceNo: `SRV-${Math.floor(100000 + Math.random() * 900000)}`,
+                role: "give",
+                category: activePService.name,
+                pkg,
+                date,
+                loc: locText,
+                baseAmt: base,
+                commission: comm,
+                gst,
+                grossTotal: gross,
+                status: "Active Service",
+                isHold: false
+            });
+
+            saveProviderState();
+            document.getElementById("pFormMsg").innerText = `✔ सेवा दर्ज हो गई! (10% कमीशन ${formatINR(comm)} + GST सहित कुल ${formatINR(gross)})`;
+        }
+
+        function renderProviderHome() {
+            let seekerOrders = [];
+            let mbCount = 0;
+            try {
+                const rawShared = localStorage.getItem(SHARED_PLATFORM_KEY);
+                if (rawShared) {
+                    const sh = JSON.parse(rawShared);
+                    if (Array.isArray(sh.entries)) seekerOrders = sh.entries.filter(e => e.role === "take");
+                    if (Array.isArray(sh.misbehaviorReports)) mbCount = sh.misbehaviorReports.length;
+                }
+            } catch (_) {}
+
+            const totalPayout = pState.payouts.reduce((s, p) => s + Number(p.amount || 0), 0);
+            document.getElementById("pStatServices").innerText = pState.services.length;
+            document.getElementById("pStatPayout").innerText = `₹ ${Math.round(totalPayout).toLocaleString("en-IN")}`;
+            document.getElementById("pStatHold").innerText = mbCount;
+
+            const badge = document.getElementById("pKycBadge");
+            badge.innerText = pState.kyc.verified ? `Aadhaar XXXX-${pState.kyc.aadhaarLast4} ✔` : "Aadhaar Pending";
+            badge.className = pState.kyc.verified ? "badge badge-ok" : "badge";
+            if (pState.kyc.name) document.getElementById("pNameInput").value = pState.kyc.name;
+            if (pState.kyc.aadhaarLast4) document.getElementById("pAadhaarInput").value = `00000000${pState.kyc.aadhaarLast4}`;
+            if (pState.kyc.photoDataUrl) document.getElementById("pPhotoImg").src = pState.kyc.photoDataUrl;
+
+            if (pState.loc.label) {
+                document.getElementById("pLocInput").value = pState.loc.label;
+                document.getElementById("pLocDisp").innerText = pState.loc.label;
+            }
+            updateProviderDistanceEta();
+
+            document.getElementById("incomingOrdersList").innerHTML = seekerOrders.length
+                ? seekerOrders.slice(0, 6).map(o => `
+                    <div class="item-box">
+                        <div class="item-top"><span>${escapeHtml(o.category)} · ${escapeHtml(o.invoiceNo || "")}</span><span class="badge">${escapeHtml(o.vendorLabel || "5km Radar")}</span></div>
+                        <div><strong>पैकेज:</strong> ${escapeHtml(o.pkg)} | <strong>तारीख:</strong> ${escapeHtml(o.date)}</div>
+                        <div><strong>लोकेशन:</strong> ${escapeHtml(o.loc || "")} | <strong>कुल:</strong> ${formatINR(o.grossTotal)}</div>
+                    </div>
+                `).join("")
+                : `<div class="hint">अभी कोई नया ग्राहक ऑर्डर नहीं आया है।</div>`;
+
+            document.getElementById("pPayoutList").innerHTML = pState.payouts.length
+                ? pState.payouts.map(p => `
+                    <div class="item-box">
+                        <div class="item-top"><span>${formatINR(p.amount)} → ${escapeHtml(p.channelLabel)}</span><span class="badge badge-ok">${escapeHtml(p.status)}</span></div>
+                        <div class="hint">Next-Day Date: ${escapeHtml(p.payoutDate)}</div>
+                    </div>
+                `).join("")
+                : `<div class="hint">अभी कोई Next-Day ट्रांसफर अनुरोध नहीं है।</div>`;
+
+            document.getElementById("myProviderServicesList").innerHTML = pState.services.length
+                ? pState.services.map(s => `
+                    <div class="invoice-box">
+                        <div class="record-top"><span>${escapeHtml(s.category)} (${escapeHtml(s.invoiceNo)})</span><span class="badge badge-ok">${escapeHtml(s.status)}</span></div>
+                        <div><strong>पैकेज:</strong> ${escapeHtml(s.pkg)} | <strong>तारीख:</strong> ${escapeHtml(s.date)}</div>
+                        <div><strong>लोकेशन:</strong> ${escapeHtml(s.loc)}</div>
+                        <div class="bill-total"><span>कुल (10% Comm + GST):</span><span>${formatINR(s.grossTotal)}</span></div>
+                    </div>
+                `).join("")
+                : `<div class="hint">अभी कोई सेवा दर्ज नहीं है।</div>`;
+        }
+
+        loadProviderState();
+        renderProviderServiceMenu();
+        renderProviderHome();
+    </script>
+</body>
+</html>

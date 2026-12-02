@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SK EVENTS PARIWAR — Phase 1: Master Admin</title>
+    <style>
+        :root {
+            --bg-main: #07080c;
+            --bg-radial: radial-gradient(circle at top center, #241c09 0%, #07080c 62%);
+            --bg-elevated: #12141b;
+            --bg-card: linear-gradient(155deg, rgba(26, 23, 15, 0.96), rgba(13, 15, 22, 0.98));
+            --gold: #eab308;
+            --gold-bright: #fde047;
+            --gold-dark: #a16207;
+            --border-gold: rgba(234, 179, 8, 0.34);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --input-bg: #181b24;
+            --input-border: #33394a;
+            --subtle-bg: rgba(255, 255, 255, 0.03);
+            --subtle-border: rgba(255, 255, 255, 0.08);
+            --topbar-bg: rgba(9, 11, 16, 0.94);
+            --success: #4ade80;
+            --danger: #f87171;
+            --info: #38bdf8;
+        }
+
+        body.light-theme {
+            --bg-main: #f8f7f3;
+            --bg-radial: radial-gradient(circle at top center, #f5e8c2 0%, #f8f7f3 64%);
+            --bg-elevated: #ffffff;
+            --bg-card: linear-gradient(160deg, #ffffff 0%, #fefaf0 100%);
+            --gold: #a16207;
+            --gold-bright: #854d0e;
+            --gold-dark: #713f12;
+            --border-gold: rgba(161, 98, 7, 0.32);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --input-bg: #f1efe8;
+            --input-border: #cbd5e1;
+            --subtle-bg: rgba(15, 23, 42, 0.03);
+            --subtle-border: rgba(15, 23, 42, 0.09);
+            --topbar-bg: rgba(248, 247, 243, 0.95);
+            --success: #15803d;
+            --danger: #dc2626;
+            --info: #0284c7;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background: var(--bg-radial);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .hidden { display: none !important; }
+        .gold-bright { color: var(--gold-bright); }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 16px;
+            background: var(--topbar-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 8px; }
+        .brand-logo {
+            width: 30px; height: 30px; border-radius: 9px;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+            color: #111; font-weight: 900; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .brand-title { font-weight: 800; font-size: 15px; color: var(--gold-bright); }
+
+        .icon-btn {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .container { max-width: 640px; margin: 0 auto; padding: 16px; }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 18px;
+            margin: 12px 0;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+        }
+
+        .badge {
+            font-size: 11px; font-weight: 700; padding: 4px 10px;
+            border-radius: 999px; display: inline-block;
+            background: rgba(234, 179, 8, 0.14); color: var(--gold-bright);
+            border: 1px solid var(--border-gold);
+        }
+
+        .badge-ok { background: rgba(74, 222, 128, 0.16); color: var(--success); border-color: rgba(74, 222, 128, 0.4); }
+        .badge-hold { background: rgba(248, 113, 113, 0.18); color: var(--danger); border-color: rgba(248, 113, 113, 0.45); }
+
+        .wallet-amount { font-size: 30px; font-weight: 800; color: var(--gold-bright); margin: 6px 0; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .stat-box {
+            background: var(--subtle-bg);
+            border: 1px solid var(--subtle-border);
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .stat-num { font-size: 15px; font-weight: 800; color: var(--gold-bright); }
+        .stat-label { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+        .section-heading {
+            font-size: 14px; font-weight: 700; color: var(--gold-bright);
+            margin: 0 0 8px 0;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px 13px;
+            margin: 6px 0;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-main);
+            border-radius: 11px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        input:focus, select:focus { border-color: var(--gold); }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+            border: none;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 8px;
+            cursor: pointer;
+            color: #111;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .btn-outline {
+            background: var(--bg-elevated);
+            color: var(--gold-bright);
+            border: 1px solid var(--border-gold);
+        }
+
+        .btn-danger {
+            background: rgba(248, 113, 113, 0.18);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .btn-sm { width: auto; display: inline-block; padding: 6px 10px; margin-top: 0; font-size: 11px; border-radius: 8px; }
+
+        .item-box {
+            background: var(--subtle-bg);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 11px;
+            margin-top: 8px;
+            font-size: 12px;
+        }
+
+        .item-top {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 8px; margin-bottom: 5px; font-weight: 700; color: var(--gold-bright);
+        }
+
+        .status-msg { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--success); min-height: 16px; }
+        .hint { font-size: 11px; color: var(--text-muted); line-height: 1.45; }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="brand-wrap">
+            <div class="brand-logo">SK</div>
+            <span class="brand-title">SK EVENTS PARIWAR — ADMIN</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+            <button id="themeBtn" class="icon-btn" onclick="toggleTheme()">☀️ Light</button>
+            <button id="lockBtn" class="icon-btn hidden" style="border-color:var(--danger);color:var(--danger);" onclick="lockAdminSession()">🔒 Lock</button>
+        </div>
+    </div>
+
+    <!-- फेज 1.1: सुरक्षित एडमिन लॉगिन -->
+    <div id="adminAuthView" class="container" style="min-height:calc(100vh - 58px);display:flex;align-items:center;">
+        <div class="card" style="width:100%;text-align:center;">
+            <span class="badge" style="border-color:var(--danger);color:var(--danger);">⚙️ PHASE 1: MASTER ADMIN ACCESS</span>
+            <h2 class="gold-bright" style="margin:10px 0 4px 0;">एडमिन कंट्रोल रूम लॉगिन</h2>
+            <p class="hint" style="margin:0 0 12px 0;">
+                सुरक्षित SHA-256 सत्यापन। पहली बार सेटअप के लिए डिफ़ॉल्ट एक्सेस कोड <strong>SKADMIN2026</strong> है (लॉगिन के बाद बदल सकते हैं)।
+            </p>
+            <input type="text" id="adminOperatorId" placeholder="एडमिन / स्टाफ ID (जैसे: admin@skevents.in)" maxlength="80">
+            <input type="password" id="adminPasscodeInput" placeholder="एडमिन पासकोड दर्ज करें" maxlength="60">
+            <button type="button" class="btn" onclick="authenticateAdmin()">🔓 एडमिन पैनल खोलें</button>
+            <div id="authMsg" class="status-msg" style="color:var(--danger);"></div>
+        </div>
+    </div>
+
+    <!-- फेज 1.2–1.5: मुख्य एडमिन डैशबोर्ड -->
+    <div id="adminMainView" class="container hidden">
+        <!-- वॉलेट व 10% कमीशन लेज़र -->
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="badge badge-ok">🛡️ Verified Admin Session</span>
+                <span class="hint" id="activeAdminLabel"></span>
+            </div>
+            <div id="adminWalletDisp" class="wallet-amount">₹ 5,000.00</div>
+            <div id="adminCommissionDisp" class="status-msg" style="margin-top:2px;">संचित 10% कमीशन (दोनों साइड): ₹ 0.00</div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div id="statPostsCount" class="stat-num">0</div>
+                    <div class="stat-label">स्टाफ पोस्ट</div>
+                </div>
+                <div class="stat-box">
+                    <div id="statDisputesCount" class="stat-num" style="color:var(--danger);">0</div>
+                    <div class="stat-label">होल्ड / विवाद</div>
+                </div>
+                <div class="stat-box">
+                    <div id="statPayoutsCount" class="stat-num" style="color:var(--info);">0</div>
+                    <div class="stat-label">Next-Day पेआउट</div>
+                </div>
+            </div>
+
+            <div style="margin-top:12px;">
+                <div class="section-heading">💰 वॉलेट बैलेंस समायोजन (Wallet Balance Adjustment)</div>
+                <input type="number" id="walletSetInput" placeholder="नया वॉलेट बैलेंस (₹) दर्ज करें" min="0" max="50000000">
+                <button type="button" class="btn" onclick="updateAdminWallet()">बैलेंस अपडेट करें</button>
+                <div id="walletMsg" class="status-msg"></div>
+            </div>
+
+            <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border-gold);">
+                <div class="section-heading">🔑 एडमिन पासकोड बदलें (Change Passcode)</div>
+                <input type="password" id="newPasscodeInput" placeholder="नया पासकोड (कम से कम 6 अक्षर)" maxlength="60">
+                <button type="button" class="btn btn-outline" onclick="changeAdminPasscode()">नया पासकोड सेव करें</button>
+                <div id="passcodeMsg" class="status-msg"></div>
+            </div>
+        </div>
+
+        <!-- एडमिन के नीचे अलग-अलग पोस्ट (Staff Roles & Posts) -->
+        <div class="card">
+            <div class="section-heading">👔 एडमिन के नीचे अलग-अलग पोस्ट (Staff & Post Management)</div>
+            <p class="hint" style="margin:0 0 8px 0;">केवल एडमिन ही अलग-अलग पोस्ट बना व हटा सकता है।</p>
+            <input type="text" id="postNameInput" placeholder="पोस्ट का नाम (जैसे: Dispute Manager, Field Lead)" maxlength="60">
+            <input type="text" id="postPersonInput" placeholder="नियुक्त व्यक्ति का नाम व संपर्क" maxlength="70">
+            <select id="postDeptSelect">
+                <option value="Disputes, Hold & 15% Penalties">Disputes, Hold & 15% Penalties</option>
+                <option value="KYC, Aadhaar & Photo Verification">KYC, Aadhaar & Photo Verification</option>
+                <option value="5km–15km Auto Radar & Dispatch">5km–15km Auto Radar & Dispatch</option>
+                <option value="10% Commission & Next-Day Payouts">10% Commission & Next-Day Payouts</option>
+                <option value="Garden, Tent, Halwai, Photo & Bar">Garden, Tent, Halwai, Photo & Bar</option>
+            </select>
+            <button type="button" class="btn" onclick="addStaffPost()">➕ नई पोस्ट जोड़ें</button>
+            <div id="staffPostsList"></div>
+        </div>
+
+        <!-- विवाद (Payment Hold), रिफंड व 15% पेनल्टी सेंटर -->
+        <div class="card">
+            <div class="section-heading" style="color:var(--danger);">⚠️ विवाद, पेमेंट होल्ड, रिफंड व 15% पेनल्टी</div>
+            <p class="hint" style="margin:0 0 8px 0;">घटिया सेवा, ऑन-टाइम मना करने या ग्राहक मिसबिहेवियर पर यहाँ से कार्रवाई करें।</p>
+            <div id="disputesContainer"></div>
+        </div>
+
+        <!-- अगले दिन (Next-Day) वॉलेट / बैंक पेआउट अप्रूवल -->
+        <div class="card">
+            <div class="section-heading">🏦 अगले दिन (Next-Day) वॉलेट / बैंक ट्रांसफर कतार</div>
+            <div id="payoutsContainer"></div>
+        </div>
+
+        <!-- सिस्टम ऑडिट लॉग -->
+        <div class="card">
+            <div class="section-heading">📋 एडमिन ऑडिट लॉग (Audit Trail)</div>
+            <div id="auditLogContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_STORE_KEY = "sk_events_phase1_admin_v1";
+        const SHARED_PLATFORM_KEY = "sk_events_pariwar_secure_v1";
+        const DEFAULT_PASS_PLAIN = "SKADMIN2026";
+
+        let adminState = {
+            operatorId: "",
+            passHash: "",
+            walletBalance: 5000,
+            collectedCommission: 0,
+            posts: [
+                { id: "post_1", title: "Dispute & Penalty Officer", holder: "Safety & Legal Desk", dept: "Disputes, Hold & 15% Penalties" },
+                { id: "post_2", title: "KYC & Photo Verifier", holder: "Verification Desk", dept: "KYC, Aadhaar & Photo Verification" },
+                { id: "post_3", title: "5km Radar Dispatch Lead", holder: "Field Operations", dept: "5km–15km Auto Radar & Dispatch" }
+            ],
+            auditLogs: []
+        };
+
+        let sharedRecords = [];
+        let sharedMisbehavior = [];
+        let sharedPayouts = [];
+        let isUnlocked = false;
+
+        function escapeHtml(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatINR(n) {
+            return "₹ " + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        async function sha256Hex(text) {
+            const enc = new TextEncoder().encode(String(text));
+            const buf = await crypto.subtle.digest("SHA-256", enc);
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("light-theme");
+            const light = document.body.classList.contains("light-theme");
+            document.getElementById("themeBtn").innerText = light ? "🌙 Dark" : "☀️ Light";
+        }
+
+        function addAudit(actionText) {
+            const now = new Date().toLocaleString("en-IN");
+            adminState.auditLogs.unshift(`[${now}] ${actionText}`);
+            if (adminState.auditLogs.length > 20) adminState.auditLogs.pop();
+        }
+
+        function saveAdminState() {
+            try {
+                localStorage.setItem(ADMIN_STORE_KEY, JSON.stringify(adminState));
+            } catch (_) {}
+        }
+
+        function loadSharedData() {
+            try {
+                const raw = localStorage.getItem(SHARED_PLATFORM_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+                if (Array.isArray(d.entries)) sharedRecords = d.entries;
+                if (Array.isArray(d.misbehaviorReports)) sharedMisbehavior = d.misbehaviorReports;
+                if (Array.isArray(d.payoutRequests)) sharedPayouts = d.payoutRequests;
+                if (typeof d.walletBalance === "number" && !Number.isNaN(d.walletBalance)) {
+                    adminState.walletBalance = d.walletBalance;
+                }
+                if (typeof d.collectedCommission === "number" && !Number.isNaN(d.collectedCommission)) {
+                    adminState.collectedCommission = d.collectedCommission;
+                }
+            } catch (_) {}
+        }
+
+        function syncBackToShared() {
+            try {
+                const raw = localStorage.getItem(SHARED_PLATFORM_KEY);
+                const base = raw ? JSON.parse(raw) : {};
+                base.walletBalance = adminState.walletBalance;
+                base.collectedCommission = adminState.collectedCommission;
+                base.entries = sharedRecords;
+                base.misbehaviorReports = sharedMisbehavior;
+                base.payoutRequests = sharedPayouts;
+                localStorage.setItem(SHARED_PLATFORM_KEY, JSON.stringify(base));
+            } catch (_) {}
+        }
+
+        async function initAdminStorage() {
+            try {
+                const raw = localStorage.getItem(ADMIN_STORE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    adminState = { ...adminState, ...parsed };
+                }
+            } catch (_) {}
+            if (!adminState.passHash) {
+                adminState.passHash = await sha256Hex(DEFAULT_PASS_PLAIN);
+                saveAdminState();
+            }
+        }
+
+        async function authenticateAdmin() {
+            const opId = document.getElementById("adminOperatorId").value.trim() || "MasterAdmin";
+            const pass = document.getElementById("adminPasscodeInput").value;
+            if (!pass) {
+                document.getElementById("authMsg").innerText = "कृपया पासकोड दर्ज करें।";
+                return;
+            }
+            const enteredHash = await sha256Hex(pass);
+            if (enteredHash === adminState.passHash) {
+                isUnlocked = true;
+                adminState.operatorId = opId;
+                addAudit(`Admin unlocked by ${opId}`);
+                saveAdminState();
+                document.getElementById("adminAuthView").classList.add("hidden");
+                document.getElementById("adminMainView").classList.remove("hidden");
+                document.getElementById("lockBtn").classList.remove("hidden");
+                document.getElementById("adminPasscodeInput").value = "";
+                document.getElementById("authMsg").innerText = "";
+                renderAdminDashboard();
+            } else {
+                document.getElementById("authMsg").innerText = "❌ गलत पासकोड!";
+            }
+        }
+
+        function lockAdminSession() {
+            isUnlocked = false;
+            addAudit("Admin session locked");
+            saveAdminState();
+            document.getElementById("adminMainView").classList.add("hidden");
+            document.getElementById("lockBtn").classList.add("hidden");
+            document.getElementById("adminAuthView").classList.remove("hidden");
+        }
+
+        async function changeAdminPasscode() {
+            const nextPass = document.getElementById("newPasscodeInput").value.trim();
+            if (nextPass.length < 6) {
+                document.getElementById("passcodeMsg").style.color = "var(--danger)";
+                document.getElementById("passcodeMsg").innerText = "पासकोड कम से कम 6 अक्षरों का होना चाहिए।";
+                return;
+            }
+            adminState.passHash = await sha256Hex(nextPass);
+            document.getElementById("newPasscodeInput").value = "";
+            addAudit("Admin passcode updated");
+            saveAdminState();
+            document.getElementById("passcodeMsg").style.color = "var(--success)";
+            document.getElementById("passcodeMsg").innerText = "✔ नया पासकोड सुरक्षित रूप से अपडेट हो गया।";
+        }
+
+        function updateAdminWallet() {
+            const amt = parseFloat(document.getElementById("walletSetInput").value);
+            if (Number.isNaN(amt) || amt < 0 || amt > 50000000) {
+                alert("कृपया वैध बैलेंस (₹) दर्ज करें।");
+                return;
+            }
+            adminState.walletBalance = Number(amt.toFixed(2));
+            document.getElementById("walletSetInput").value = "";
+            addAudit(`Wallet adjusted to ${formatINR(adminState.walletBalance)}`);
+            saveAdminState();
+            syncBackToShared();
+            document.getElementById("walletMsg").innerText = `✔ बैलेंस अपडेट: ${formatINR(adminState.walletBalance)}`;
+            renderAdminDashboard();
+        }
+
+        function addStaffPost() {
+            const title = document.getElementById("postNameInput").value.trim();
+            const holder = document.getElementById("postPersonInput").value.trim();
+            const dept = document.getElementById("postDeptSelect").value;
+            if (!title || !holder) {
+                alert("कृपया पोस्ट का नाम और व्यक्ति का विवरण भरें।");
+                return;
+            }
+            adminState.posts.unshift({
+                id: `post_${Date.now()}`,
+                title,
+                holder,
+                dept
+            });
+            document.getElementById("postNameInput").value = "";
+            document.getElementById("postPersonInput").value = "";
+            addAudit(`Added staff post: ${title} (${holder})`);
+            saveAdminState();
+            renderAdminDashboard();
+        }
+
+        function removeStaffPost(id) {
+            if (!confirm("क्या आप इस पोस्ट को हटाना चाहते हैं?")) return;
+            const target = adminState.posts.find(p => p.id === id);
+            adminState.posts = adminState.posts.filter(p => p.id !== id);
+            addAudit(`Removed staff post: ${target ? target.title : id}`);
+            saveAdminState();
+            renderAdminDashboard();
+        }
+
+        function resolveHoldItem(entryId, decision) {
+            const rec = sharedRecords.find(r => r.id === entryId);
+            if (!rec) return;
+            const pen = Number(rec.penaltyAmt || (rec.baseAmt * 0.15) || 0).toFixed(2);
+            if (decision === "refund_penalty") {
+                rec.isHold = false;
+                rec.penaltyAmt = Number(pen);
+                rec.status = `Refunded + 15% Penalty (${formatINR(pen)})`;
+                addAudit(`Dispute ${rec.invoiceNo || entryId}: Refunded & applied penalty ${formatINR(pen)}`);
+            } else {
+                rec.isHold = false;
+                rec.status = "Payment Released";
+                addAudit(`Dispute ${rec.invoiceNo || entryId}: Payment released`);
+            }
+            syncBackToShared();
+            renderAdminDashboard();
+        }
+
+        function markPayoutDone(payoutId) {
+            const po = sharedPayouts.find(p => p.id === payoutId);
+            if (!po) return;
+            po.status = "Transferred";
+            addAudit(`Payout ${po.id}: Marked Transferred (${formatINR(po.amount)})`);
+            syncBackToShared();
+            renderAdminDashboard();
+        }
+
+        function renderAdminDashboard() {
+            loadSharedData();
+            document.getElementById("activeAdminLabel").innerText = `Operator: ${adminState.operatorId || "MasterAdmin"}`;
+            document.getElementById("adminWalletDisp").innerText = formatINR(adminState.walletBalance);
+            document.getElementById("adminCommissionDisp").innerText =
+                `संचित 10% कमीशन (दोनों साइड): ${formatINR(adminState.collectedCommission)}`;
+
+            const holds = sharedRecords.filter(r => r.isHold);
+            document.getElementById("statPostsCount").innerText = adminState.posts.length;
+            document.getElementById("statDisputesCount").innerText = holds.length + sharedMisbehavior.length;
+            document.getElementById("statPayoutsCount").innerText = sharedPayouts.filter(p => p.status !== "Transferred").length;
+
+            // पोस्ट लिस्ट
+            document.getElementById("staffPostsList").innerHTML = adminState.posts.length
+                ? adminState.posts.map(p => `
+                    <div class="item-box">
+                        <div class="item-top">
+                            <span>👔 ${escapeHtml(p.title)}</span>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="removeStaffPost('${escapeHtml(p.id)}')">हटाएं</button>
+                        </div>
+                        <div><strong>व्यक्ति:</strong> ${escapeHtml(p.holder)} | <strong>विभाग:</strong> ${escapeHtml(p.dept)}</div>
+                    </div>
+                `).join("")
+                : `<div class="hint">कोई पोस्ट नहीं है।</div>`;
+
+            // होल्ड व मिसबिहेवियर लिस्ट
+            const holdHtml = holds.map(h => `
+                <div class="item-box" style="border-color:var(--danger);">
+                    <div class="item-top">
+                        <span>HOLD: ${escapeHtml(h.invoiceNo || h.id)} (${escapeHtml(h.category || "")})</span>
+                        <span class="badge badge-hold">On Hold</span>
+                    </div>
+                    <div><strong>कारण:</strong> ${escapeHtml(h.holdReason || "विवाद")} | <strong>पेनल्टी:</strong> ${formatINR(h.penaltyAmt || (h.baseAmt * 0.15))}</div>
+                    <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-danger btn-sm" onclick="resolveHoldItem('${escapeHtml(h.id)}', 'refund_penalty')">💸 रिफंड व 15% पेनल्टी</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="resolveHoldItem('${escapeHtml(h.id)}', 'release')">✅ पेमेंट रिलीज़</button>
+                    </div>
+                </div>
+            `).join("");
+
+            const misHtml = sharedMisbehavior.map(m => `
+                <div class="item-box" style="border-color:var(--danger);">
+                    <div class="item-top">
+                        <span>ग्राहक मिसबिहेवियर: ${escapeHtml(m.ref)}</span>
+                        <span class="badge badge-hold">Penalty ${formatINR(m.penaltyAmt)}</span>
+                    </div>
+                    <div><strong>विवरण:</strong> ${escapeHtml(m.reason)}</div>
+                </div>
+            `).join("");
+
+            document.getElementById("disputesContainer").innerHTML = (holdHtml + misHtml) || `<div class="hint">कोई होल्ड या मिसबिहेवियर विवाद लंबित नहीं है।</div>`;
+
+            // Next-Day पेआउट्स
+            document.getElementById("payoutsContainer").innerHTML = sharedPayouts.length
+                ? sharedPayouts.map(po => `
+                    <div class="item-box">
+                        <div class="item-top">
+                            <span>${formatINR(po.amount)} → ${escapeHtml(po.channelLabel)}</span>
+                            <span class="badge ${po.status === "Transferred" ? "badge-ok" : ""}">${escapeHtml(po.status)}</span>
+                        </div>
+                        <div>वेंडर: ${escapeHtml(po.provider)} | Next-Day: ${escapeHtml(po.payoutDate)}</div>
+                        ${po.status !== "Transferred" ? `
+                            <div style="margin-top:6px;">
+                                <button type="button" class="btn btn-sm" onclick="markPayoutDone('${escapeHtml(po.id)}')">✅ ट्रांसफर पूर्ण मार्क करें</button>
+                            </div>
+                        ` : ""}
+                    </div>
+                `).join("")
+                : `<div class="hint">कोई Next-Day ट्रांसफर अनुरोध नहीं है।</div>`;
+
+            // ऑडिट लॉग
+            document.getElementById("auditLogContainer").innerHTML = adminState.auditLogs.length
+                ? adminState.auditLogs.map(a => `<div class="item-box">${escapeHtml(a)}</div>`).join("")
+                : `<div class="hint">अभी कोई ऑडिट लॉग नहीं है।</div>`;
+        }
+
+        initAdminStorage();
+    </script>
+</body>
+</html>
