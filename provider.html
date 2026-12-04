@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SK EVENTS PARIWAR — Phase 3: Service Provider</title>
+    <title>SK EVENTS PARIWAR — Service Provider</title>
     <style>
         :root {
             --bg-main: #07080c;
@@ -95,6 +95,8 @@
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
         }
 
         .container { max-width: 600px; margin: 0 auto; padding: 16px; }
@@ -116,7 +118,6 @@
         }
 
         .badge-ok { background: rgba(74, 222, 128, 0.16); color: var(--success); border-color: rgba(74, 222, 128, 0.4); }
-        .badge-hold { background: rgba(248, 113, 113, 0.18); color: var(--danger); border-color: rgba(248, 113, 113, 0.45); }
 
         .stats-grid {
             display: grid;
@@ -242,14 +243,17 @@
             <div class="brand-logo">SK</div>
             <span class="brand-title">SK EVENTS PARIWAR — PROVIDER</span>
         </div>
-        <button id="themeBtn" class="icon-btn" onclick="toggleTheme()">☀️ Light</button>
+        <div style="display:flex;gap:6px;">
+            <a href="index.html" class="icon-btn">🏠 मुख्य पेज</a>
+            <button id="themeBtn" class="icon-btn" onclick="toggleTheme()">☀️ Light</button>
+        </div>
     </div>
 
     <!-- मुख्य सर्विस देने वाला डैशबोर्ड -->
     <div id="providerHomeView" class="container">
         <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="badge">🛠️ PHASE 3: SERVICE PROVIDER</span>
+                <span class="badge">🛠️ SERVICE PROVIDER</span>
                 <span id="pKycBadge" class="badge">Aadhaar Pending</span>
             </div>
             <div class="stats-grid">
@@ -283,7 +287,7 @@
             <div id="pKycMsg" class="status-msg"></div>
         </div>
 
-        <!-- लोकेशन, दूरी/ETA व पास के 5km/10km ऑर्डर -->
+        <!-- लोकेशन, दूरी/ETA व पास के ऑर्डर -->
         <div class="card">
             <div class="section-heading">📍 बेस लोकेशन, दूरी/ETA व पास की डिमांड</div>
             <input type="text" id="pLocInput" placeholder="अपनी दुकान / शहर / इलाका लिखें" maxlength="100" oninput="updateProviderDistanceEta()">
@@ -312,7 +316,7 @@
         <div class="card">
             <div class="section-heading">🏦 अगले दिन (Next-Day) वॉलेट या बैंक ट्रांसफर</div>
             <p class="hint" style="margin:0 0 8px 0;">
-                अगले दिन (`Next-Day`) अपनी कमाई SK वॉलेट या बैंक खाते/UPI में ट्रांसफर करें।
+                अगले दिन (Next-Day) अपनी कमाई SK वॉलेट या बैंक खाते/UPI में ट्रांसफर करें।
             </p>
             <select id="pChannelSelect" onchange="toggleBankBox()">
                 <option value="wallet">💼 SK वॉलेट में ट्रांसफर</option>

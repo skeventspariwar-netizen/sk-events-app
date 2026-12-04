@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SK EVENTS PARIWAR — Phase 1: Master Admin</title>
+    <title>SK EVENTS PARIWAR — Master Admin</title>
     <style>
         :root {
             --bg-main: #07080c;
@@ -95,6 +95,8 @@
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
         }
 
         .container { max-width: 640px; margin: 0 auto; padding: 16px; }
@@ -209,18 +211,19 @@
             <span class="brand-title">SK EVENTS PARIWAR — ADMIN</span>
         </div>
         <div style="display:flex;gap:6px;">
+            <a href="index.html" class="icon-btn">🏠 मुख्य पेज</a>
             <button id="themeBtn" class="icon-btn" onclick="toggleTheme()">☀️ Light</button>
             <button id="lockBtn" class="icon-btn hidden" style="border-color:var(--danger);color:var(--danger);" onclick="lockAdminSession()">🔒 Lock</button>
         </div>
     </div>
 
-    <!-- फेज 1.1: सुरक्षित एडमिन लॉगिन -->
+    <!-- सुरक्षित एडमिन लॉगिन -->
     <div id="adminAuthView" class="container" style="min-height:calc(100vh - 58px);display:flex;align-items:center;">
         <div class="card" style="width:100%;text-align:center;">
-            <span class="badge" style="border-color:var(--danger);color:var(--danger);">⚙️ PHASE 1: MASTER ADMIN ACCESS</span>
+            <span class="badge" style="border-color:var(--danger);color:var(--danger);">⚙️ MASTER ADMIN ACCESS</span>
             <h2 class="gold-bright" style="margin:10px 0 4px 0;">एडमिन कंट्रोल रूम लॉगिन</h2>
             <p class="hint" style="margin:0 0 12px 0;">
-                सुरक्षित SHA-256 सत्यापन। पहली बार सेटअप के लिए डिफ़ॉल्ट एक्सेस कोड <strong>SKADMIN2026</strong> है (लॉगिन के बाद बदल सकते हैं)।
+                सुरक्षित SHA-256 सत्यापन। पहली बार सेटअप के लिए डिफ़ॉल्ट पासकोड <strong>SKADMIN2026</strong> है (लॉगिन के बाद बदल सकते हैं)।
             </p>
             <input type="text" id="adminOperatorId" placeholder="एडमिन / स्टाफ ID (जैसे: admin@skevents.in)" maxlength="80">
             <input type="password" id="adminPasscodeInput" placeholder="एडमिन पासकोड दर्ज करें" maxlength="60">
@@ -229,9 +232,8 @@
         </div>
     </div>
 
-    <!-- फेज 1.2–1.5: मुख्य एडमिन डैशबोर्ड -->
+    <!-- मुख्य एडमिन डैशबोर्ड -->
     <div id="adminMainView" class="container hidden">
-        <!-- वॉलेट व 10% कमीशन लेज़र -->
         <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span class="badge badge-ok">🛡️ Verified Admin Session</span>
@@ -270,7 +272,7 @@
             </div>
         </div>
 
-        <!-- एडमिन के नीचे अलग-अलग पोस्ट (Staff Roles & Posts) -->
+        <!-- एडमिन के नीचे अलग-अलग पोस्ट -->
         <div class="card">
             <div class="section-heading">👔 एडमिन के नीचे अलग-अलग पोस्ट (Staff & Post Management)</div>
             <p class="hint" style="margin:0 0 8px 0;">केवल एडमिन ही अलग-अलग पोस्ट बना व हटा सकता है।</p>
@@ -287,7 +289,7 @@
             <div id="staffPostsList"></div>
         </div>
 
-        <!-- विवाद (Payment Hold), रिफंड व 15% पेनल्टी सेंटर -->
+        <!-- विवाद, पेमेंट होल्ड, रिफंड व 15% पेनल्टी -->
         <div class="card">
             <div class="section-heading" style="color:var(--danger);">⚠️ विवाद, पेमेंट होल्ड, रिफंड व 15% पेनल्टी</div>
             <p class="hint" style="margin:0 0 8px 0;">घटिया सेवा, ऑन-टाइम मना करने या ग्राहक मिसबिहेवियर पर यहाँ से कार्रवाई करें।</p>
@@ -544,7 +546,6 @@
             document.getElementById("statDisputesCount").innerText = holds.length + sharedMisbehavior.length;
             document.getElementById("statPayoutsCount").innerText = sharedPayouts.filter(p => p.status !== "Transferred").length;
 
-            // पोस्ट लिस्ट
             document.getElementById("staffPostsList").innerHTML = adminState.posts.length
                 ? adminState.posts.map(p => `
                     <div class="item-box">
@@ -557,7 +558,6 @@
                 `).join("")
                 : `<div class="hint">कोई पोस्ट नहीं है।</div>`;
 
-            // होल्ड व मिसबिहेवियर लिस्ट
             const holdHtml = holds.map(h => `
                 <div class="item-box" style="border-color:var(--danger);">
                     <div class="item-top">
@@ -584,7 +584,6 @@
 
             document.getElementById("disputesContainer").innerHTML = (holdHtml + misHtml) || `<div class="hint">कोई होल्ड या मिसबिहेवियर विवाद लंबित नहीं है।</div>`;
 
-            // Next-Day पेआउट्स
             document.getElementById("payoutsContainer").innerHTML = sharedPayouts.length
                 ? sharedPayouts.map(po => `
                     <div class="item-box">
@@ -602,7 +601,6 @@
                 `).join("")
                 : `<div class="hint">कोई Next-Day ट्रांसफर अनुरोध नहीं है।</div>`;
 
-            // ऑडिट लॉग
             document.getElementById("auditLogContainer").innerHTML = adminState.auditLogs.length
                 ? adminState.auditLogs.map(a => `<div class="item-box">${escapeHtml(a)}</div>`).join("")
                 : `<div class="hint">अभी कोई ऑडिट लॉग नहीं है।</div>`;

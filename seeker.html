@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SK EVENTS PARIWAR — Phase 4: Payment & Escrow</title>
+    <title>SK EVENTS PARIWAR — Service Seeker</title>
     <style>
         :root {
             --bg-main: #07080c;
@@ -95,9 +95,11 @@
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
         }
 
-        .container { max-width: 620px; margin: 0 auto; padding: 16px; }
+        .container { max-width: 600px; margin: 0 auto; padding: 16px; }
 
         .card {
             background: var(--bg-card);
@@ -149,7 +151,6 @@
             border-radius: 11px;
             font-size: 13px;
             outline: none;
-            font-family: inherit;
         }
 
         input:focus, select:focus { border-color: var(--gold); }
@@ -181,32 +182,51 @@
 
         .btn-sm { width: auto; display: inline-block; padding: 6px 10px; margin-top: 0; font-size: 11px; border-radius: 8px; }
 
-        .method-tabs {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            margin: 8px 0;
-        }
-
-        .method-btn {
+        .menu-btn {
             background: var(--bg-elevated);
             border: 1px solid var(--border-gold);
-            border-radius: 10px;
-            padding: 9px 6px;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-muted);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin: 8px 0;
             cursor: pointer;
-            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 14px;
         }
 
-        .method-btn.active {
-            background: rgba(234, 179, 8, 0.18);
-            border-color: var(--gold-bright);
-            color: var(--gold-bright);
+        .menu-sub { display: block; font-size: 11px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+
+        .photo-preview {
+            width: 66px; height: 66px; object-fit: cover;
+            border-radius: 12px; border: 1px solid var(--border-gold);
         }
 
-        .bill-box, .invoice-box, .gov-box, .item-box {
+        .eta-meter { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+        .eta-box {
+            background: var(--subtle-bg); border: 1px solid var(--border-gold);
+            border-radius: 11px; padding: 8px 10px; text-align: center;
+        }
+        .eta-val { font-size: 14px; font-weight: 800; color: var(--gold-bright); }
+        .eta-lbl { font-size: 11px; color: var(--text-muted); }
+
+        .rate-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+        .rate-item {
+            background: var(--subtle-bg); border: 1px solid var(--border-gold);
+            border-radius: 12px; padding: 10px 12px; cursor: pointer;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .rate-item.selected { border-color: var(--gold-bright); background: rgba(234, 179, 8, 0.18); }
+        .rate-name { font-size: 13px; font-weight: 700; }
+        .rate-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .rate-price {
+            font-size: 11px; font-weight: 700; color: var(--gold-bright); white-space: nowrap;
+            background: rgba(234, 179, 8, 0.14); padding: 4px 8px; border-radius: 8px;
+        }
+
+        .bill-box, .invoice-box, .gov-box {
             background: rgba(234, 179, 8, 0.06);
             border: 1px solid var(--border-gold);
             border-radius: 14px; padding: 12px; margin: 10px 0; font-size: 12px;
@@ -222,21 +242,15 @@
             padding-top: 6px; margin-top: 6px;
         }
 
-        .qr-placeholder {
-            width: 140px; height: 140px;
-            margin: 10px auto;
-            border-radius: 12px;
-            border: 2px dashed var(--border-gold);
-            background: #fff;
-            display: flex; align-items: center; justify-content: center;
-            color: #111; font-weight: 800; font-size: 11px; text-align: center;
-            padding: 8px;
+        .record-top {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 8px; margin-bottom: 5px; font-weight: 700; color: var(--gold-bright);
         }
 
         .status-msg { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--success); min-height: 16px; }
 
         @media print {
-            .topbar, .btn, .icon-btn { display: none !important; }
+            .topbar, .btn, .icon-btn, .menu-btn { display: none !important; }
             body { background: #fff !important; color: #000 !important; }
         }
     </style>
@@ -245,126 +259,552 @@
     <div class="topbar">
         <div class="brand-wrap">
             <div class="brand-logo">SK</div>
-            <span class="brand-title">SK EVENTS — PAYMENT & ESCROW</span>
+            <span class="brand-title">SK EVENTS PARIWAR — SEEKER</span>
         </div>
-        <button id="themeBtn" class="icon-btn" onclick="toggleTheme()">☀️ Light</button>
+        <div style="display:flex;gap:6px;">
+            <a href="index.html" class="icon-btn">🏠 मुख्य पेज</a>
+            <button id="themeBtn" class="icon-btn" onclick="toggleTheme()">☀️ Light</button>
+        </div>
     </div>
 
-    <div class="container">
-        <!-- एस्क्रो लाइव ओवरव्यू -->
+    <!-- मुख्य सर्विस लेने वाला डैशबोर्ड -->
+    <div id="seekerHomeView" class="container">
         <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="badge">🔒 PHASE 4: ESCROW & SETTLEMENT</span>
-                <span class="badge badge-ok">100% Buyer & Seller Protection</span>
+                <span class="badge">🙋‍♂️ SERVICE SEEKER</span>
+                <span id="kycBadge" class="badge">Aadhaar Pending</span>
             </div>
-
             <div class="stats-grid">
                 <div class="stat-box">
-                    <div id="statEscrowHeld" class="stat-num" style="color:var(--info);">₹ 0</div>
-                    <div class="stat-label">एस्क्रो में सुरक्षित</div>
+                    <div id="statMyBookings" class="stat-num">0</div>
+                    <div class="stat-label">मेरी बुकिंग</div>
                 </div>
                 <div class="stat-box">
-                    <div id="statAdminComm" class="stat-num">₹ 0</div>
-                    <div class="stat-label">10% कमीशन जमा</div>
+                    <div id="statHoldCount" class="stat-num" style="color:var(--danger);">0</div>
+                    <div class="stat-label">होल्ड पेमेंट</div>
                 </div>
                 <div class="stat-box">
-                    <div id="statSettledTotal" class="stat-num" style="color:var(--success);">₹ 0</div>
-                    <div class="stat-label">Next-Day सेटल्ड</div>
+                    <div id="statRadarKm" class="stat-num" style="color:var(--success);">5 km</div>
+                    <div class="stat-label">रडार दायरा</div>
                 </div>
             </div>
         </div>
 
-        <!-- 1. नया भुगतान करें (Checkout Flow — Seeker) -->
+        <!-- आधार वेरिफिकेशन व फोटो -->
         <div class="card">
-            <div class="section-heading">💳 सुरक्षित भुगतान गेटवे (Pay Advance or Full)</div>
-            <p class="hint">
-                आपकी राशि सुरक्षित एस्क्रो में जमा होगी। कार्यक्रम के सफल समापन पर ही राशि अगले दिन वेंडर को ट्रांसफर की जाती है।
-            </p>
+            <div class="section-heading">🪪 आधार वेरिफिकेशन व फोटो (सुरक्षा के लिए)</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                <img id="seekerPhotoImg" class="photo-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='66'%3E%3Crect width='66' height='66' rx='12' fill='%2322222a'/%3E%3Ctext x='33' y='37' fill='%23eab308' font-size='11' text-anchor='middle'%3EPhoto%3C/text%3E%3C/svg%3E" alt="Photo">
+                <div style="flex:1;">
+                    <input type="text" id="seekerName" placeholder="पूरा नाम दर्ज करें" maxlength="60">
+                    <input type="tel" id="seekerAadhaar" placeholder="12-अंकों का आधार नंबर" maxlength="12" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,12)">
+                </div>
+            </div>
+            <input type="file" id="seekerPhotoInput" accept="image/*" capture="user" onchange="onPhotoSelected(this)">
+            <button type="button" class="btn" onclick="saveSeekerKyc()">✅ आधार व फोटो सेव करें</button>
+            <div id="kycStatusMsg" class="status-msg"></div>
+        </div>
 
-            <select id="bookingSelect" onchange="loadSelectedBooking()">
-                <option value="">-- पेंडिंग इनवॉइस / बुकिंग चुनें --</option>
+        <!-- लोकेशन, दूरी/ETA व 5km ऑटो-रडार -->
+        <div class="card">
+            <div class="section-heading">📍 इवेंट लोकेशन, दूरी/ETA व 5km ऑटो-रडार</div>
+            <input type="text" id="eventLocInput" placeholder="इवेंट स्थल / शहर लिखें" maxlength="100" oninput="updateDistanceEta()">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button type="button" class="btn" onclick="fetchGpsLocation()">📡 लाइव GPS लें</button>
+                <button type="button" class="btn btn-outline" onclick="setEventLocation()">📌 लोकेशन सेट करें</button>
+            </div>
+            <div id="eventLocDisp" class="hint" style="margin-top:6px;">लोकेशन सेट नहीं है।</div>
+
+            <div class="eta-meter">
+                <div class="eta-box">
+                    <div id="distDisp" class="eta-val">~8.5 km</div>
+                    <div class="eta-lbl">अनुमानित दूरी</div>
+                </div>
+                <div class="eta-box">
+                    <div id="etaDisp" class="eta-val">~24 mins</div>
+                    <div class="eta-lbl">अनुमानित समय (ETA)</div>
+                </div>
+            </div>
+
+            <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-gold);">
+                <div class="hint" style="margin-bottom:6px;">
+                    ऑटो रडार दायरा: <strong class="gold-bright" id="radarLabelDisp">5 km</strong> (पहले 5km, फिर हर 10 मिनट में +5km)
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm" onclick="stepRadarRadius()">⚡ +5 km दायरा बढ़ाएं</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="resetRadarRadius()">🔄 5 km रीसेट</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13 सेवाएं चुनने के विकल्प -->
+        <div class="card">
+            <div class="section-heading">🛎️ सेवा बुक करें (Service Selection)</div>
+            <div id="serviceMenuList"></div>
+        </div>
+
+        <!-- दर्ज बुकिंग्स व बिल -->
+        <div class="card">
+            <div class="section-heading">🧾 मेरी बुकिंग्स व डिजिटल बिल</div>
+            <div id="myBookingsContainer"></div>
+        </div>
+    </div>
+
+    <!-- बुकिंग फ़ॉर्म व्यू -->
+    <div id="bookingFormView" class="container hidden">
+        <button type="button" class="btn btn-outline btn-sm" style="margin-bottom:8px;" onclick="closeBookingForm()">← वापस डैशबोर्ड</button>
+        <div class="card">
+            <span class="badge">🙋‍♂️ SERVICE BOOKING</span>
+            <h3 id="selectedServiceHeading" class="gold-bright" style="margin:8px 0 6px 0;">सेवा</h3>
+
+            <label class="menu-sub">वेंडर चयन विधि:</label>
+            <select id="vendorChoiceSelect" onchange="togglePreferredVendorBox()">
+                <option value="radar" selected>🛰️ 5km ऑटो रडार (सबसे पास का वेंडर)</option>
+                <option value="preferred">🏢 अपनी जानी-मानी / पसंदीदा जगह का वेंडर चुनें</option>
             </select>
 
-            <div id="checkoutSummaryBox" class="bill-box hidden">
-                <div class="section-heading" id="coInvoiceTitle">इनवॉइस विवरण</div>
-                <div class="bill-row"><span>सेवा / पैकेज:</span><span id="coServicePkg">-</span></div>
-                <div class="bill-row"><span>बेस राशि:</span><span id="coBaseAmt">₹ 0.00</span></div>
-                <div class="bill-row"><span>10% कमीशन (Admin):</span><span id="coCommAmt">₹ 0.00</span></div>
-                <div class="bill-row"><span>सरकारी GST:</span><span id="coGstAmt">₹ 0.00</span></div>
-                <div class="bill-total"><span>कुल बिल राशि:</span><span id="coGrossAmt">₹ 0.00</span></div>
-                <div class="bill-row" style="color:var(--success);font-weight:700;margin-top:6px;">
-                    <span>अभी देय (70% या 100%):</span><span id="coPayNowAmt">₹ 0.00</span>
+            <div id="preferredVendorBox" class="hidden">
+                <input type="text" id="prefVendorName" placeholder="पसंदीदा वेंडर / फर्म का नाम" maxlength="80">
+                <input type="text" id="prefVendorArea" placeholder="वेंडर की जगह / इलाका" maxlength="60">
+            </div>
+
+            <div id="presetList" class="rate-list" style="margin-top:8px;"></div>
+
+            <input type="text" id="spaceCountInput" placeholder="कितनी जगह / एरिया या मेहमानों के लिए चाहिए?" maxlength="70">
+            <input type="text" id="pkgNameInput" placeholder="पैकेज / सेवा विवरण" maxlength="100">
+            <input type="number" id="baseRateInput" placeholder="बेस राशि (₹)" min="100" max="10000000" oninput="recalcBill()">
+
+            <label class="menu-sub">लागू GST स्लैब:</label>
+            <select id="gstRateSelect" onchange="recalcBill()">
+                <option value="0.05">5% GST</option>
+                <option value="0.18" selected>18% GST</option>
+                <option value="0">0% GST / विशेष नियम</option>
+            </select>
+
+            <label class="menu-sub">भुगतान योजना (70% एडवांस या 100% पूरा):</label>
+            <select id="payPlanSelect" onchange="recalcBill()">
+                <option value="0.70" selected>70% एडवांस अभी दें (30% बाकी बाद में)</option>
+                <option value="1.00">100% पूरा भुगतान अभी दें</option>
+            </select>
+
+            <input type="date" id="eventDateInput">
+
+            <div class="bill-box">
+                <div class="section-heading">🧾 बिल विवरण (10% कमीशन + GST सहित)</div>
+                <div class="bill-row"><span>बेस राशि:</span><span id="bBase">₹ 0.00</span></div>
+                <div class="bill-row"><span>10% कमीशन (Admin Wallet):</span><span id="bComm">₹ 0.00</span></div>
+                <div class="bill-row"><span>सरकारी GST (<span id="bGstPct">18%</span>):</span><span id="bGst">₹ 0.00</span></div>
+                <div class="bill-total"><span>कुल बिल राशि:</span><span id="bGross">₹ 0.00</span></div>
+                <div class="bill-row" style="color:var(--success);font-weight:700;margin-top:4px;">
+                    <span>अभी देय (<span id="bPayPct">70%</span>):</span><span id="bPayNow">₹ 0.00</span>
                 </div>
-                <div class="bill-row" style="color:var(--gold-bright);">
-                    <span>बकाया राशि:</span><span id="coDueAmt">₹ 0.00</span>
-                </div>
+                <div class="bill-row" style="color:var(--gold-bright);"><span>बकाया राशि:</span><span id="bDue">₹ 0.00</span></div>
             </div>
 
-            <div class="section-heading" style="margin-top:10px;">पेमेंट विधि चुनें:</div>
-            <div class="method-tabs">
-                <button type="button" id="tabUpi" class="method-btn active" onclick="switchMethod('upi')">📱 UPI / QR</button>
-                <button type="button" id="tabCard" class="method-btn" onclick="switchMethod('card')">💳 डेबिट/क्रेडिट कार्ड</button>
-                <button type="button" id="tabNb" class="method-btn" onclick="switchMethod('nb')">🏦 नेटबैंकिंग</button>
-            </div>
+            <div id="serviceRuleBox" class="gov-box"></div>
 
-            <!-- UPI फॉर्म -->
-            <div id="methodUpiWrap">
-                <input type="text" id="upiIdInput" placeholder="अपनी UPI ID दर्ज करें (जैसे: mobile@upi)" maxlength="50">
-                <div class="qr-placeholder" id="qrBlock">
-                    📲 स्कैन करें<br>GPay / PhonePe / Paytm<br><strong>SK EVENTS ESCROW</strong>
-                </div>
-            </div>
-
-            <!-- कार्ड फॉर्म -->
-            <div id="methodCardWrap" class="hidden">
-                <input type="text" id="cardNumberInput" placeholder="16-अंकों का कार्ड नंबर" maxlength="19" oninput="formatCardNumber(this)">
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                    <input type="text" id="cardExpiryInput" placeholder="MM/YY" maxlength="5">
-                    <input type="password" id="cardCvvInput" placeholder="CVV" maxlength="3">
-                </div>
-            </div>
-
-            <!-- नेटबैंकिंग फॉर्म -->
-            <div id="methodNbWrap" class="hidden">
-                <select id="bankSelect">
-                    <option value="SBI">State Bank of India (SBI)</option>
-                    <option value="HDFC">HDFC Bank</option>
-                    <option value="ICICI">ICICI Bank</option>
-                    <option value="PNB">Punjab National Bank (PNB)</option>
-                    <option value="AXIS">Axis Bank</option>
-                    <option value="OTHER">अन्य अधिकृत बैंक</option>
-                </select>
-            </div>
-
-            <button type="button" class="btn" onclick="executePayment()">🔒 एस्क्रो में भुगतान जमा करें</button>
-            <div id="payStatusMsg" class="status-msg"></div>
-        </div>
-
-        <!-- 2. एस्क्रो तिजोरी व विवाद प्रबंधन (Hold / Penalty / Release) -->
-        <div class="card">
-            <div class="section-heading">🛡️ एस्क्रो तिजोरी व सेटलमेंट स्थिति</div>
-            <p class="hint">
-                यहाँ जमा पेमेंट्स सुरक्षित हैं। आपत्ति होने पर "पेमेंट होल्ड" करें। संतुष्ट होने पर अगले दिन वेंडर को ट्रांसफर होता है।
-            </p>
-            <div id="escrowListContainer"></div>
-        </div>
-
-        <!-- 3. सरकारी नियम व एस्क्रो नीति -->
-        <div class="gov-box">
-            <div class="section-heading" style="color:var(--info);">📜 सरकारी नियम व एस्क्रो सुरक्षा गाइड</div>
-            <div class="hint">
-                • <strong>सुरक्षित एस्क्रो:</strong> ग्राहक का पैसा सीधे वेंडर को नहीं जाता; सेवा की पुष्टि होने तक एस्क्रो खाते में सुरक्षित रहता है।<br>
-                • <strong>10% कमीशन:</strong> हर लेन-देन पर 10% प्लेटफ़ॉर्म कमीशन स्वतः एडमिन वॉलेट लेज़र में जमा होता है।<br>
-                • <strong>विवाद व 15% पेनल्टी:</strong> घटिया सेवा या बिना सूचना मना करने पर वेंडर पर 15% पेनल्टी; ग्राहक मिसबिहेवियर पर ग्राहक पर 15% पेनल्टी।<br>
-                • <strong>Next-Day सेटलमेंट:</strong> कार्यक्रम सफलतापूर्वक संपन्न होने के अगले दिन वेंडर के बैंक/वॉलेट में राशि ट्रांसफर की जाती है।
-            </div>
+            <button type="button" class="btn" onclick="confirmBooking()">✅ बुकिंग दर्ज करें व बिल बनाएं</button>
+            <div id="bookingMsg" class="status-msg"></div>
+            <div id="generatedBillBox" class="invoice-box hidden"></div>
         </div>
     </div>
 
     <script>
+        const SEEKER_STORE_KEY = "sk_events_phase2_seeker_v1";
         const SHARED_PLATFORM_KEY = "sk_events_pariwar_secure_v1";
-        const ESCROW_STORE_KEY = "sk_events_phase4_escrow_v1";
+        const COMMISSION_RATE = 0.10;
+        const PENALTY_RATE = 0.15;
 
-        let escrowState = {
-            activeMethod: "upi",
-            payments: [] // { id, invoiceNo, category, pkg, baseAmt, commAmt, gstAmt, grossAmt, paidAmt, dueAmt, status, isHold,
+        const SERVICES = [
+            { name: "फोटोग्राफी व वीडियो", sub: "कैंडिड, ड्रोन 4K व इवेंट कवरेज", base: 20000, gst: "0.18", rule: "नियम: गोपनीयता व अनुमति प्राप्त क्षेत्रों में ही कैमरा/ड्रोन उपयोग करें।" },
+            { name: "प्री-वेडिंग शूट", sub: "आउटडोर लोकेशन व सिनेमैटिक टीज़र", base: 25000, gst: "0.18", rule: "नियम: शूट लोकेशन व सुरक्षा नियमों का पालन अनिवार्य है।" },
+            { name: "Tent House", sub: "मंडप, शामियाना, जर्मन हैंगर", base: 25000, gst: "0.18", rule: "नियम: संरचना व फायर/इलेक्ट्रिकल सेफ्टी मानक लागू हैं।" },
+            { name: "DJ & Sound", sub: "5000W+ साउंड, LED, लाइट्स", base: 15000, gst: "0.18", rule: "नियम: ध्वनि सीमा व स्थानीय समय नियमों का पालन करें।" },
+            { name: "हलवाई सेवा", sub: "मिठाई, पकवान व पारंपरिक कैटरिंग", base: 14000, gst: "0.05", rule: "नियम: खाद्य स्वच्छता व हाइजीन मानक लागू हैं।" },
+            { name: "बर्तन व साफ़-सफ़ाई", sub: "बर्तन व इवेंट सफ़ाई टीम", base: 6000, gst: "0.18", rule: "नियम: कचरा निस्तारण व स्वच्छता नियमों का पालन करें।" },
+            { name: "मैरिज गार्डन", sub: "शादी/पार्टी लॉन व वैन्यू", base: 55000, gst: "0.18", rule: "नियम: पार्किंग, निकास व सुरक्षा नियमों का पालन करें।" },
+            { name: "सुरक्षा गार्ड", sub: "गेट/पार्किंग व वेन्यू सुरक्षा", base: 5000, gst: "0.18", rule: "नियम: गार्ड केवल वैध सुरक्षा ड्यूटी करें।" },
+            { name: "बाउंसर सेवा", sub: "VIP / स्टेज / क्राउड कंट्रोल", base: 8000, gst: "0.18", rule: "नियम: कानून सम्मत भीड़ नियंत्रण व शांति व्यवस्था।" },
+            { name: "घोड़ी वाला", sub: "बारात व समारोह के लिए सजी घोड़ी", base: 8000, gst: "0.18", rule: "नियम: पशु कल्याण व सुरक्षित मार्ग संचालन।" },
+            { name: "रथ वाला", sub: "शाही बारात / विशेष रथ सेवा", base: 12000, gst: "0.18", rule: "नियम: यातायात व सड़क सुरक्षा नियमों का पालन।" },
+            { name: "वाटर सुविधा", sub: "पीने का पानी, टैंकर, कूलर/आरओ", base: 4000, gst: "0.05", rule: "नियम: स्वच्छ व सुरक्षित पेयजल व्यवस्था।" },
+            { name: "बार / ड्रिंक डिमांड", sub: "आबकारी परमिट व आयु नियमों के अधीन", base: 15000, gst: "0.18", rule: "⚠️ आबकारी लाइसेंस/परमिट, समय सीमा व आयु सीमा (Underage Prohibition) के बिना मान्य नहीं।" }
+        ];
+
+        let state = {
+            kyc: { name: "", aadhaarLast4: "", verified: false, photoDataUrl: "" },
+            loc: { label: "", coords: null, distKm: 8.5, etaText: "~24 mins" },
+            radarKm: 5,
+            bookings: []
+        };
+
+        let activeServiceObj = SERVICES[0];
+        let radarAutoTimer = null;
+
+        function escapeHtml(s) {
+            if (!s) return "";
+            return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function formatINR(n) {
+            return "₹ " + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("light-theme");
+            document.getElementById("themeBtn").innerText = document.body.classList.contains("light-theme") ? "🌙 Dark" : "☀️ Light";
+        }
+
+        function saveSeekerState() {
+            try {
+                localStorage.setItem(SEEKER_STORE_KEY, JSON.stringify(state));
+                const rawShared = localStorage.getItem(SHARED_PLATFORM_KEY);
+                const shared = rawShared ? JSON.parse(rawShared) : {};
+                const existing = Array.isArray(shared.entries) ? shared.entries.filter(e => e.role !== "take") : [];
+                shared.entries = [...state.bookings, ...existing].slice(0, 60);
+                localStorage.setItem(SHARED_PLATFORM_KEY, JSON.stringify(shared));
+            } catch (_) {}
+        }
+
+        function loadSeekerState() {
+            try {
+                const raw = localStorage.getItem(SEEKER_STORE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                state = { ...state, ...parsed };
+            } catch (_) {}
+        }
+
+        function onPhotoSelected(input) {
+            const file = input.files && input.files[0];
+            if (!file || !file.type.startsWith("image/")) {
+                alert("कृपया वैध फोटो चुनें।");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                state.kyc.photoDataUrl = String(reader.result || "");
+                document.getElementById("seekerPhotoImg").src = state.kyc.photoDataUrl;
+                saveSeekerState();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveSeekerKyc() {
+            const name = document.getElementById("seekerName").value.trim();
+            const aadhaar = document.getElementById("seekerAadhaar").value.trim();
+            if (!name) { alert("कृपया पूरा नाम दर्ज करें।"); return; }
+            if (!/^[0-9]{12}$/.test(aadhaar)) { alert("कृपया 12-अंकों का आधार नंबर दर्ज करें।"); return; }
+            if (!state.kyc.photoDataUrl) { alert("कृपया फोटो लें या अपलोड करें।"); return; }
+
+            state.kyc.name = name;
+            state.kyc.aadhaarLast4 = aadhaar.slice(-4);
+            state.kyc.verified = true;
+            saveSeekerState();
+            document.getElementById("kycStatusMsg").innerText = `✔ आधार (XXXX-XXXX-${state.kyc.aadhaarLast4}) व फोटो सुरक्षित!`;
+            renderSeekerHome();
+        }
+
+        function haversineKm(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = ((lat2 - lat1) * Math.PI) / 180;
+            const dLon = ((lon2 - lon1) * Math.PI) / 180;
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        function updateDistanceEta() {
+            const txt = (document.getElementById("eventLocInput").value.trim() || state.loc.label || "").toLowerCase();
+            let dist = 8.5;
+            if (state.loc.coords) {
+                const { lat, lng } = state.loc.coords;
+                dist = Math.max(1.2, Number(haversineKm(lat, lng, lat + 0.045, lng + 0.052).toFixed(1)));
+            } else if (txt) {
+                let h = 0;
+                for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) % 35;
+                dist = Number((2.5 + (h % 24) * 1.1).toFixed(1));
+            }
+            const mins = Math.max(8, Math.round((dist / 24) * 60 + 6));
+            const eta = mins >= 60 ? `~${Math.floor(mins / 60)}h ${mins % 60}m` : `~${mins} mins`;
+            state.loc.distKm = dist;
+            state.loc.etaText = eta;
+            document.getElementById("distDisp").innerText = `~${dist} km`;
+            document.getElementById("etaDisp").innerText = eta;
+        }
+
+        function setEventLocation() {
+            const val = document.getElementById("eventLocInput").value.trim();
+            if (!val) { alert("कृपया लोकेशन दर्ज करें।"); return; }
+            state.loc.label = val;
+            state.loc.coords = null;
+            updateDistanceEta();
+            saveSeekerState();
+            document.getElementById("eventLocDisp").innerText = `${val} (Manual)`;
+        }
+
+        function fetchGpsLocation() {
+            const manual = document.getElementById("eventLocInput").value.trim();
+            if (!navigator.geolocation) { setEventLocation(); return; }
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = Number(pos.coords.latitude.toFixed(5));
+                    const lng = Number(pos.coords.longitude.toFixed(5));
+                    state.loc.label = manual || "Live GPS";
+                    state.loc.coords = { lat, lng };
+                    updateDistanceEta();
+                    saveSeekerState();
+                    document.getElementById("eventLocDisp").innerText = `${state.loc.label} (${lat}, ${lng})`;
+                },
+                () => setEventLocation(),
+                { enableHighAccuracy: true, timeout: 8000 }
+            );
+        }
+
+        function stepRadarRadius() {
+            state.radarKm = Math.min(35, (state.radarKm || 5) + 5);
+            saveSeekerState();
+            renderSeekerHome();
+        }
+
+        function resetRadarRadius() {
+            state.radarKm = 5;
+            saveSeekerState();
+            renderSeekerHome();
+        }
+
+        function startRadarAutoExpand() {
+            if (radarAutoTimer) clearInterval(radarAutoTimer);
+            radarAutoTimer = setInterval(() => {
+                if (state.radarKm < 35) {
+                    state.radarKm += 5;
+                    saveSeekerState();
+                    renderSeekerHome();
+                }
+            }, 600000);
+        }
+
+        function renderServiceMenu() {
+            document.getElementById("serviceMenuList").innerHTML = SERVICES.map((s, idx) => `
+                <div class="menu-btn" onclick="openBookingForm(${idx})">
+                    <div>${escapeHtml(s.name)} <span class="menu-sub">${escapeHtml(s.sub)}</span></div>
+                    <span class="gold-bright">→</span>
+                </div>
+            `).join("");
+        }
+
+        function openBookingForm(idx) {
+            activeServiceObj = SERVICES[idx] || SERVICES[0];
+            document.getElementById("selectedServiceHeading").innerText = `${activeServiceObj.name} — बुकिंग`;
+            document.getElementById("vendorChoiceSelect").value = "radar";
+            togglePreferredVendorBox();
+            document.getElementById("prefVendorName").value = "";
+            document.getElementById("prefVendorArea").value = "";
+            document.getElementById("spaceCountInput").value = "";
+            document.getElementById("pkgNameInput").value = activeServiceObj.name;
+            document.getElementById("baseRateInput").value = activeServiceObj.base;
+            document.getElementById("gstRateSelect").value = activeServiceObj.gst;
+            document.getElementById("payPlanSelect").value = "0.70";
+            document.getElementById("eventDateInput").value = "";
+            document.getElementById("bookingMsg").innerText = "";
+            document.getElementById("generatedBillBox").classList.add("hidden");
+            document.getElementById("serviceRuleBox").innerText = activeServiceObj.rule;
+
+            document.getElementById("presetList").innerHTML = `
+                <div class="rate-item selected" onclick="selectPreset(this, '${escapeHtml(activeServiceObj.name)} — Standard', ${activeServiceObj.base})">
+                    <div>
+                        <div class="rate-name">स्टैंडर्ड पैकेज</div>
+                        <div class="rate-desc">${escapeHtml(activeServiceObj.sub)}</div>
+                    </div>
+                    <span class="rate-price">Base ${formatINR(activeServiceObj.base)}</span>
+                </div>
+                <div class="rate-item" onclick="selectPreset(this, '${escapeHtml(activeServiceObj.name)} — Premium', ${Math.round(activeServiceObj.base * 1.6)})">
+                    <div>
+                        <div class="rate-name">प्रीमियम पैकेज</div>
+                        <div class="rate-desc">अतिरिक्त सुविधा व प्राथमिकता</div>
+                    </div>
+                    <span class="rate-price">Base ${formatINR(Math.round(activeServiceObj.base * 1.6))}</span>
+                </div>
+            `;
+
+            recalcBill();
+            document.getElementById("seekerHomeView").classList.add("hidden");
+            document.getElementById("bookingFormView").classList.remove("hidden");
+            window.scrollTo(0, 0);
+        }
+
+        function closeBookingForm() {
+            document.getElementById("bookingFormView").classList.add("hidden");
+            document.getElementById("seekerHomeView").classList.remove("hidden");
+            renderSeekerHome();
+        }
+
+        function togglePreferredVendorBox() {
+            const isPref = document.getElementById("vendorChoiceSelect").value === "preferred";
+            document.getElementById("preferredVendorBox").classList.toggle("hidden", !isPref);
+        }
+
+        function selectPreset(el, label, base) {
+            el.parentElement.querySelectorAll(".rate-item").forEach(n => n.classList.remove("selected"));
+            el.classList.add("selected");
+            document.getElementById("pkgNameInput").value = label;
+            document.getElementById("baseRateInput").value = base;
+            recalcBill();
+        }
+
+        function recalcBill() {
+            const base = Math.max(0, parseFloat(document.getElementById("baseRateInput").value) || 0);
+            const gstPct = Math.max(0, parseFloat(document.getElementById("gstRateSelect").value) || 0);
+            const ratio = parseFloat(document.getElementById("payPlanSelect").value) || 0.7;
+
+            const comm = Number((base * COMMISSION_RATE).toFixed(2));
+            const gst = Number((base * gstPct).toFixed(2));
+            const gross = Number((base + comm + gst).toFixed(2));
+            const payNow = Number((gross * ratio).toFixed(2));
+            const due = Number((gross - payNow).toFixed(2));
+
+            document.getElementById("bBase").innerText = formatINR(base);
+            document.getElementById("bComm").innerText = formatINR(comm);
+            document.getElementById("bGstPct").innerText = `${Math.round(gstPct * 100)}%`;
+            document.getElementById("bGst").innerText = formatINR(gst);
+            document.getElementById("bGross").innerText = formatINR(gross);
+            document.getElementById("bPayPct").innerText = `${Math.round(ratio * 100)}%`;
+            document.getElementById("bPayNow").innerText = formatINR(payNow);
+            document.getElementById("bDue").innerText = formatINR(due);
+        }
+
+        function confirmBooking() {
+            const vChoice = document.getElementById("vendorChoiceSelect").value;
+            const prefName = document.getElementById("prefVendorName").value.trim();
+            const prefArea = document.getElementById("prefVendorArea").value.trim();
+            const space = document.getElementById("spaceCountInput").value.trim();
+            const pkg = document.getElementById("pkgNameInput").value.trim();
+            const base = parseFloat(document.getElementById("baseRateInput").value);
+            const gstPct = parseFloat(document.getElementById("gstRateSelect").value) || 0;
+            const ratio = parseFloat(document.getElementById("payPlanSelect").value) || 0.7;
+            const date = document.getElementById("eventDateInput").value;
+
+            if (!space || !pkg || Number.isNaN(base) || base <= 0 || !date) {
+                alert("कृपया जगह/मेहमान, पैकेज, वैध बेस राशि और तारीख भरें।");
+                return;
+            }
+            if (vChoice === "preferred" && !prefName) {
+                alert("कृपया अपनी पसंदीदा जगह या वेंडर का नाम दर्ज करें।");
+                return;
+            }
+
+            const comm = Number((base * COMMISSION_RATE).toFixed(2));
+            const gst = Number((base * gstPct).toFixed(2));
+            const gross = Number((base + comm + gst).toFixed(2));
+            const payNow = Number((gross * ratio).toFixed(2));
+            const due = Number((gross - payNow).toFixed(2));
+            const invoiceNo = `INV-${Math.floor(100000 + Math.random() * 900000)}`;
+
+            const vendorLabel = vChoice === "preferred"
+                ? `पसंदीदा वेंडर: ${prefName} (${prefArea || "स्थानीय"})`
+                : `5km ऑटो रडार (${state.radarKm} km दायरा)`;
+
+            const locText = state.loc.label
+                ? `${state.loc.label} (~${state.loc.distKm} km, ${state.loc.etaText})`
+                : `~${state.loc.distKm} km, ${state.loc.etaText}`;
+
+            const rec = {
+                id: `bk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                invoiceNo,
+                role: "take",
+                category: activeServiceObj.name,
+                pkg,
+                date,
+                space,
+                loc: locText,
+                vendorLabel,
+                baseAmt: base,
+                commission: comm,
+                gst,
+                grossTotal: gross,
+                paidNow: payNow,
+                dueAmount: due,
+                payPlanLabel: `${Math.round(ratio * 100)}% Advance Plan`,
+                status: due > 0 ? "70% Advance Paid" : "Full Paid",
+                isHold: false,
+                holdReason: "",
+                penaltyAmt: 0
+            };
+
+            state.bookings.unshift(rec);
+            saveSeekerState();
+
+            document.getElementById("bookingMsg").innerText = `✔ बिल ${invoiceNo} तैयार! (${vendorLabel})`;
+            const billBox = document.getElementById("generatedBillBox");
+            billBox.classList.remove("hidden");
+            billBox.innerHTML = renderBillHtml(rec);
+        }
+
+        function holdBookingPayment(id) {
+            const rec = state.bookings.find(b => b.id === id);
+            if (!rec) return;
+            const reason = prompt("पेमेंट होल्ड करने का कारण लिखें (घटिया सेवा / समय पर न आना / ऑन-टाइम मना करना):");
+            if (!reason) return;
+            rec.isHold = true;
+            rec.holdReason = reason;
+            rec.penaltyAmt = Number((rec.baseAmt * PENALTY_RATE).toFixed(2));
+            rec.status = "Payment On HOLD";
+            saveSeekerState();
+            alert(`⚠️ पेमेंट होल्ड कर दिया गया है! 15% पेनल्टी (${formatINR(rec.penaltyAmt)}) नियम लागू।`);
+            renderSeekerHome();
+        }
+
+        function renderBillHtml(r) {
+            return `
+                <div class="record-top">
+                    <span>🧾 BILL: ${escapeHtml(r.invoiceNo)}</span>
+                    <span class="badge ${r.isHold ? "badge-hold" : "badge-ok"}">${escapeHtml(r.status)}</span>
+                </div>
+                <div><strong>सेवा:</strong> ${escapeHtml(r.category)} — ${escapeHtml(r.pkg)}</div>
+                <div><strong>वेंडर:</strong> ${escapeHtml(r.vendorLabel)}</div>
+                <div><strong>तारीख:</strong> ${escapeHtml(r.date)} | <strong>जगह:</strong> ${escapeHtml(r.space)}</div>
+                <div><strong>लोकेशन:</strong> ${escapeHtml(r.loc)}</div>
+                <div class="bill-row"><span>बेस राशि:</span><span>${formatINR(r.baseAmt)}</span></div>
+                <div class="bill-row"><span>10% कमीशन (Admin Wallet):</span><span>${formatINR(r.commission)}</span></div>
+                <div class="bill-row"><span>सरकारी GST:</span><span>${formatINR(r.gst)}</span></div>
+                <div class="bill-total"><span>कुल राशि:</span><span>${formatINR(r.grossTotal)}</span></div>
+                <div class="bill-row" style="color:var(--success);font-weight:700;"><span>जमा (${escapeHtml(r.payPlanLabel)}):</span><span>${formatINR(r.paidNow)}</span></div>
+                <div class="bill-row" style="color:var(--gold-bright);"><span>बकाया:</span><span>${formatINR(r.dueAmount)}</span></div>
+                ${r.isHold ? `<div style="color:var(--danger);font-size:11px;margin-top:4px;"><strong>होल्ड कारण:</strong> ${escapeHtml(r.holdReason)} (पेनल्टी: ${formatINR(r.penaltyAmt)})</div>` : ""}
+                <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Bill Print / PDF</button>
+                    ${!r.isHold ? `<button type="button" class="btn btn-danger btn-sm" onclick="holdBookingPayment('${escapeHtml(r.id)}')">🛑 पेमेंट होल्ड करें</button>` : ""}
+                </div>
+            `;
+        }
+
+        function renderSeekerHome() {
+            document.getElementById("statMyBookings").innerText = state.bookings.length;
+            document.getElementById("statHoldCount").innerText = state.bookings.filter(b => b.isHold).length;
+            document.getElementById("statRadarKm").innerText = `${state.radarKm} km`;
+            document.getElementById("radarLabelDisp").innerText = `${state.radarKm} km`;
+
+            const badge = document.getElementById("kycBadge");
+            badge.innerText = state.kyc.verified ? `Aadhaar XXXX-${state.kyc.aadhaarLast4} ✔` : "Aadhaar Pending";
+            badge.className = state.kyc.verified ? "badge badge-ok" : "badge";
+            if (state.kyc.name) document.getElementById("seekerName").value = state.kyc.name;
+            if (state.kyc.aadhaarLast4) document.getElementById("seekerAadhaar").value = `00000000${state.kyc.aadhaarLast4}`;
+            if (state.kyc.photoDataUrl) document.getElementById("seekerPhotoImg").src = state.kyc.photoDataUrl;
+
+            if (state.loc.label) {
+                document.getElementById("eventLocInput").value = state.loc.label;
+                document.getElementById("eventLocDisp").innerText = state.loc.label;
+            }
+            updateDistanceEta();
+
+            document.getElementById("myBookingsContainer").innerHTML = state.bookings.length
+                ? state.bookings.map(b => `<div class="invoice-box">${renderBillHtml(b)}</div>`).join("")
+                : `<div class="hint">अभी कोई बुकिंग नहीं है।</div>`;
+        }
+
+        loadSeekerState();
+        renderServiceMenu();
+        renderSeekerHome();
+        startRadarAutoExpand();
+    </script>
+</body>
+</html>

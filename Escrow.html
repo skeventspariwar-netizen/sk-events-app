@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SK EVENTS PARIWAR — Payment & Escrow</title>
+    <style>
+        :root {
+            --bg-main: #07080c;
+            --bg-radial: radial-gradient(circle at top center, #241c09 0%, #07080c 62%);
+            --bg-elevated: #12141b;
+            --bg-card: linear-gradient(155deg, rgba(26, 23, 15, 0.96), rgba(13, 15, 22, 0.98));
+            --gold: #eab308;
+            --gold-bright: #fde047;
+            --gold-dark: #a16207;
+            --border-gold: rgba(234, 179, 8, 0.34);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --input-bg: #181b24;
+            --input-border: #33394a;
+            --subtle-bg: rgba(255, 255, 255, 0.03);
+            --subtle-border: rgba(255, 255, 255, 0.08);
+            --topbar-bg: rgba(9, 11, 16, 0.94);
+            --success: #4ade80;
+            --danger: #f87171;
+            --info: #38bdf8;
+        }
+
+        body.light-theme {
+            --bg-main: #f8f7f3;
+            --bg-radial: radial-gradient(circle at top center, #f5e8c2 0%, #f8f7f3 64%);
+            --bg-elevated: #ffffff;
+            --bg-card: linear-gradient(160deg, #ffffff 0%, #fefaf0 100%);
+            --gold: #a16207;
+            --gold-bright: #854d0e;
+            --gold-dark: #713f12;
+            --border-gold: rgba(161, 98, 7, 0.32);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --input-bg: #f1efe8;
+            --input-border: #cbd5e1;
+            --subtle-bg: rgba(15, 23, 42, 0.03);
+            --subtle-border: rgba(15, 23, 42, 0.09);
+            --topbar-bg: rgba(248, 247, 243, 0.95);
+            --success: #15803d;
+            --danger: #dc2626;
+            --info: #0284c7;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background: var(--bg-radial);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .hidden { display: none !important; }
+        .gold-bright { color: var(--gold-bright); }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 16px;
+            background: var(--topbar-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 8px; }
+        .brand-logo {
+            width: 30px; height: 30px; border-radius: 9px;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+            color: #111; font-weight: 900; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .brand-title { font-weight: 800; font-size: 15px; color: var(--gold-bright); }
+
+        .icon-btn {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .container { max-width: 620px; margin: 0 auto; padding: 16px; }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 18px;
+            margin: 12px 0;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+        }
+
+        .badge {
+            font-size: 11px; font-weight: 700; padding: 4px 10px;
+            border-radius: 999px; display: inline-block;
+            background: rgba(234, 179, 8, 0.14); color: var(--gold-bright);
+            border: 1px solid var(--border-gold);
+        }
+
+        .badge-ok { background: rgba(74, 222, 128, 0.16); color: var(--success); border-color: rgba(74, 222, 128, 0.4); }
+        .badge-hold { background: rgba(248, 113, 113, 0.18); color: var(--danger); border-color: rgba(248, 113, 113, 0.45); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .stat-box {
+            background: var(--subtle-bg);
+            border: 1px solid var(--subtle-border);
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .stat-num { font-size: 15px; font-weight: 800; color: var(--gold-bright); }
+        .stat-label { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+        .section-heading { font-size: 14px; font-weight: 700; color: var(--gold-bright); margin: 0 0 8px 0; }
+        .hint { font-size: 11px; color: var(--text-muted); line-height: 1.45; }
+
+        input, select {
+            width: 100%;
+            padding: 11px 13px;
+            margin: 6px 0;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-main);
+            border-radius: 11px;
+            font-size: 13px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus { border-color: var(--gold); }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+            border: none;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 8px;
+            cursor: pointer;
+            color: #111;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .btn-outline {
+            background: var(--bg-elevated);
+            color: var(--gold-bright);
+            border: 1px solid var(--border-gold);
+        }
+
+        .btn-danger {
+            background: rgba(248, 113, 113, 0.18);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .btn-sm { width: auto; display: inline-block; padding: 6px 10px; margin-top: 0; font-size: 11px; border-radius: 8px; }
+
+        .method-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin: 8px 0;
+        }
+
+        .method-btn {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            padding: 9px 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .method-btn.active {
+            background: rgba(234, 179, 8, 0.18);
+            border-color: var(--gold-bright);
+            color: var(--gold-bright);
+        }
+
+        .bill-box, .gov-box, .item-box {
+            background: rgba(234, 179, 8, 0.06);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px; padding: 12px; margin: 10px 0; font-size: 12px;
+        }
+
+        .gov-box { border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.06); }
+
+        .bill-row { display: flex; justify-content: space-between; margin: 4px 0; color: var(--text-muted); }
+        .bill-total {
+            display: flex; justify-content: space-between; font-size: 15px; font-weight: 800;
+            color: var(--gold-bright); border-top: 1px dashed var(--border-gold);
+            padding-top: 6px; margin-top: 6px;
+        }
+
+        .qr-placeholder {
+            width: 140px; height: 140px;
+            margin: 10px auto;
+            border-radius: 12px;
+            border: 2px dashed var(--border-gold);
+            background: #fff;
+            display: flex; align-items: center; justify-content: center;
+            color: #111; font-weight: 800; font-size: 11px; text-align: center;
+            padding: 8px;
+        }
+
+        .status-msg { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--success); min-height: 16px; }
+
+        @media print {
+            .topbar, .btn, .icon-btn { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="brand-wrap">
+            <div class="brand-logo">SK</div>
+            <span class="brand-title">SK EVENTS — PAYMENT & ESCROW</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+            <a href="index.html" class="icon-btn">🏠 मुख्य पेज</a>
+            <button id="themeBtn" class="icon-btn" onclick="toggleTheme()">☀️ Light</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- एस्क्रो लाइव ओवरव्यू -->
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="badge">🔒 ESCROW & SETTLEMENT ENGINE</span>
+                <span class="badge badge-ok">100% Protection</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div id="statEscrowHeld" class="stat-num" style="color:var(--info);">₹ 0</div>
+                    <div class="stat-label">एस्क्रो में सुरक्षित</div>
+                </div>
+                <div class="stat-box">
+                    <div id="statAdminComm" class="stat-num">₹ 0</div>
+                    <div class="stat-label">10% कमीशन जमा</div>
+                </div>
+                <div class="stat-box">
+                    <div id="statSettledTotal" class="stat-num" style="color:var(--success);">₹ 0</div>
+                    <div class="stat-label">Next-Day सेटल्ड</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. सुरक्षित भुगतान चेकआउट -->
+        <div class="card">
+            <div class="section-heading">💳 सुरक्षित भुगतान गेटवे (Pay Advance or Full)</div>
+            <p class="hint">
+                आपकी राशि सुरक्षित एस्क्रो में जमा होगी। कार्यक्रम के सफल समापन पर ही राशि अगले दिन वेंडर को ट्रांसफर की जाती है।
+            </p>
+
+            <select id="bookingSelect" onchange="loadSelectedBooking()">
+                <option value="">-- पेंडिंग इनवॉइस / बुकिंग चुनें --</option>
+            </select>
+
+            <div id="checkoutSummaryBox" class="bill-box hidden">
+                <div class="section-heading" id="coInvoiceTitle">इनवॉइस विवरण</div>
+                <div class="bill-row"><span>सेवा / पैकेज:</span><span id="coServicePkg">-</span></div>
+                <div class="bill-row"><span>बेस राशि:</span><span id="coBaseAmt">₹ 0.00</span></div>
+                <div class="bill-row"><span>10% कमीशन (Admin):</span><span id="coCommAmt">₹ 0.00</span></div>
+                <div class="bill-row"><span>सरकारी GST:</span><span id="coGstAmt">₹ 0.00</span></div>
+                <div class="bill-total"><span>कुल बिल राशि:</span><span id="coGrossAmt">₹ 0.00</span></div>
+                <div class="bill-row" style="color:var(--success);font-weight:700;margin-top:6px;">
+                    <span>अभी देय (70% या 100%):</span><span id="coPayNowAmt">₹ 0.00</span>
+                </div>
+                <div class="bill-row" style="color:var(--gold-bright);">
+                    <span>बकाया राशि:</span><span id="coDueAmt">₹ 0.00</span>
+                </div>
+            </div>
+
+            <div class="section-heading" style="margin-top:10px;">पेमेंट विधि चुनें:</div>
+            <div class="method-tabs">
+                <button type="button" id="tabUpi" class="method-btn active" onclick="switchMethod('upi')">📱 UPI / QR</button>
+                <button type="button" id="tabCard" class="method-btn" onclick="switchMethod('card')">💳 डेबिट/क्रेडिट कार्ड</button>
+                <button type="button" id="tabNb" class="method-btn" onclick="switchMethod('nb')">🏦 नेटबैंकिंग</button>
+            </div>
+
+            <!-- UPI फॉर्म -->
+            <div id="methodUpiWrap">
+                <input type="text" id="upiIdInput" placeholder="अपनी UPI ID दर्ज करें (जैसे: mobile@upi)" maxlength="50">
+                <div class="qr-placeholder" id="qrBlock">
+                    📲 स्कैन करें<br>GPay / PhonePe / Paytm<br><strong>SK EVENTS ESCROW</strong>
+                </div>
+            </div>
+
+            <!-- कार्ड फॉर्म -->
+            <div id="methodCardWrap" class="hidden">
+                <input type="text" id="cardNumberInput" placeholder="16-अंकों का कार्ड नंबर" maxlength="19" oninput="formatCardNumber(this)">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <input type="text" id="cardExpiryInput" placeholder="MM/YY" maxlength="5">
+                    <input type="password" id="cardCvvInput" placeholder="CVV" maxlength="3">
+                </div>
+            </div>
+
+            <!-- नेटबैंकिंग फॉर्म -->
+            <div id="methodNbWrap" class="hidden">
+                <select id="bankSelect">
+                    <option value="SBI">State Bank of India (SBI)</option>
+                    <option value="HDFC">HDFC Bank</option>
+                    <option value="ICICI">ICICI Bank</option>
+                    <option value="PNB">Punjab National Bank (PNB)</option>
+                    <option value="AXIS">Axis Bank</option>
+                    <option value="OTHER">अन्य अधिकृत बैंक</option>
+                </select>
+            </div>
+
+            <button type="button" class="btn" onclick="executePayment()">🔒 एस्क्रो में भुगतान जमा करें</button>
+            <div id="payStatusMsg" class="status-msg"></div>
+        </div>
+
+        <!-- 2. एस्क्रो तिजोरी व सेटलमेंट स्थिति -->
+        <div class="card">
+            <div class="section-heading">🛡️ एस्क्रो तिजोरी व सेटलमेंट स्थिति</div>
+            <p class="hint">
+                यहाँ जमा पेमेंट्स सुरक्षित हैं। आपत्ति होने पर "पेमेंट होल्ड" करें। संतुष्ट होने पर अगले दिन वेंडर को ट्रांसफर होता है।
+            </p>
+            <div id="escrowListContainer"></div>
+        </div>
+
+        <!-- 3. सरकारी नियम व एस्क्रो नीति -->
+        <div class="gov-box">
+            <div class="section-heading" style="color:var(--info);">📜 सरकारी नियम व एस्क्रो सुरक्षा गाइड</div>
+            <div class="hint">
+                • <strong>सुरक्षित एस्क्रो:</strong> ग्राहक का पैसा सीधे वेंडर को नहीं जाता; सेवा की पुष्टि होने तक एस्क्रो खाते में सुरक्षित रहता है।<br>
+                • <strong>10% कमीशन:</strong> हर लेन-देन पर 10% प्लेटफ़ॉर्म कमीशन स्वतः एडमिन वॉलेट लेज़र में जमा होता है।<br>
+                • <strong>विवाद व 15% पेनल्टी:</strong> घटिया सेवा या बिना सूचना मना करने पर वेंडर पर 15% पेनल्टी; ग्राहक मिसबिहेवियर पर ग्राहक पर 15% पेनल्टी।<br>
+                • <strong>Next-Day सेटलमेंट:</strong> कार्यक्रम सफलतापूर्वक संपन्न होने के अगले दिन वेंडर के बैंक/वॉलेट में राशि ट्रांसफर की जाती है।
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SHARED_PLATFORM_KEY = "sk_events_pariwar_secure_v1";
+        const ESCROW_STORE_KEY = "sk_events_phase4_escrow_v1";
+
+        let escrowState = {
+            activeMethod: "upi",
+            payments: []
+        };
+
+        function escapeHtml(s) {
+            if (!s) return "";
+            return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function formatINR(n) {
+            return "₹ " + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("light-theme");
+            document.getElementById("themeBtn").innerText = document.body.classList.contains("light-theme") ? "🌙 Dark" : "☀️ Light";
+        }
+
+        function formatCardNumber(input) {
+            let v = input.value.replace(/\D/g, "").slice(0, 16);
+            let parts = [];
+            for (let i = 0; i < v.length; i += 4) {
+                parts.push(v.slice(i, i + 4));
+            }
+            input.value = parts.join(" ");
+        }
+
+        function switchMethod(method) {
+            escrowState.activeMethod = method;
+            document.getElementById("tabUpi").classList.toggle("active", method === "upi");
+            document.getElementById("tabCard").classList.toggle("active", method === "card");
+            document.getElementById("tabNb").classList.toggle("active", method === "nb");
+
+            document.getElementById("methodUpiWrap").classList.toggle("hidden", method !== "upi");
+            document.getElementById("methodCardWrap").classList.toggle("hidden", method !== "card");
+            document.getElementById("methodNbWrap").classList.toggle("hidden", method !== "nb");
+        }
+
+        function saveEscrowState() {
+            try {
+                localStorage.setItem(ESCROW_STORE_KEY, JSON.stringify(escrowState));
+            } catch (_) {}
+        }
+
+        function loadEscrowState() {
+            try {
+                const raw = localStorage.getItem(ESCROW_STORE_KEY);
+                if (raw) escrowState = { ...escrowState, ...JSON.parse(raw) };
+            } catch (_) {}
+        }
+
+        function syncPendingBookingsFromShared() {
+            let entries = [];
+            try {
+                const rawShared = localStorage.getItem(SHARED_PLATFORM_KEY);
+                if (rawShared) {
+                    const sh = JSON.parse(rawShared);
+                    if (Array.isArray(sh.entries)) entries = sh.entries.filter(e => e.role === "take");
+                }
+            } catch (_) {}
+
+            const select = document.getElementById("bookingSelect");
+            select.innerHTML = `<option value="">-- पेंडिंग इनवॉइस / बुकिंग चुनें --</option>`;
+
+            entries.forEach(e => {
+                const opt = document.createElement("option");
+                opt.value = e.id;
+                opt.text = `${e.invoiceNo || e.id} — ${e.category} (${formatINR(e.grossTotal)})`;
+                opt.dataset.entry = JSON.stringify(e);
+                select.appendChild(opt);
+            });
+        }
+
+        function loadSelectedBooking() {
+            const select = document.getElementById("bookingSelect");
+            const box = document.getElementById("checkoutSummaryBox");
+
+            if (!select.value) {
+                box.classList.add("hidden");
+                return;
+            }
+
+            const opt = select.options[select.selectedIndex];
+            const data = JSON.parse(opt.dataset.entry || "{}");
+
+            document.getElementById("coInvoiceTitle").innerText = `इनवॉइस: ${data.invoiceNo || data.id}`;
+            document.getElementById("coServicePkg").innerText = `${data.category} (${data.pkg})`;
+            document.getElementById("coBaseAmt").innerText = formatINR(data.baseAmt);
+            document.getElementById("coCommAmt").innerText = formatINR(data.commission);
+            document.getElementById("coGstAmt").innerText = formatINR(data.gst);
+            document.getElementById("coGrossAmt").innerText = formatINR(data.grossTotal);
+            document.getElementById("coPayNowAmt").innerText = formatINR(data.paidNow);
+            document.getElementById("coDueAmt").innerText = formatINR(data.dueAmount);
+
+            box.classList.remove("hidden");
+        }
+
+        function executePayment() {
+            const select = document.getElementById("bookingSelect");
+            if (!select.value) {
+                alert("कृपया पहले किसी इनवॉइस/बुकिंग को चुनें!");
+                return;
+            }
+
+            const opt = select.options[select.selectedIndex];
+            const data = JSON.parse(opt.dataset.entry || "{}");
+
+            const paymentRecord = {
+                id: `pay_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                invoiceNo: data.invoiceNo || data.id,
+                category: data.category,
+                pkg: data.pkg,
+                baseAmt: data.baseAmt,
+                commAmt: data.commission,
+                gstAmt: data.gst,
+                grossAmt: data.grossTotal,
+                paidAmt: data.paidNow,
+                dueAmt: data.dueAmount,
+                method: escrowState.activeMethod.toUpperCase(),
+                status: "Held in Escrow",
+                isHold: false,
+                holdReason: "",
+                createdAt: new Date().toLocaleString("en-IN"),
+                settledAt: null
+            };
+
+            escrowState.payments.unshift(paymentRecord);
+            saveEscrowState();
+
+            // एडमिन वॉलेट लेज़र में 10% कमीशन जोड़ना
+            try {
+                const rawShared = localStorage.getItem(SHARED_PLATFORM_KEY);
+                const sh = rawShared ? JSON.parse(rawShared) : {};
+                sh.walletBalance = Number(((sh.walletBalance || 5000) + data.commission).toFixed(2));
+                sh.collectedCommission = Number(((sh.collectedCommission || 0) + data.commission).toFixed(2));
+                localStorage.setItem(SHARED_PLATFORM_KEY, JSON.stringify(sh));
+            } catch (_) {}
+
+            document.getElementById("payStatusMsg").innerText =
+                `✔ ${formatINR(data.paidNow)} सफलतापूर्वक एस्क्रो में जमा हो गया! (10% कमीशन सुरक्षित)`;
+
+            renderEscrowDashboard();
+        }
+
+        function holdEscrowPayment(id) {
+            const p = escrowState.payments.find(x => x.id === id);
+            if (!p) return;
+
+            const reason = prompt("पेमेंट होल्ड का कारण दर्ज करें (घटिया सेवा / समय पर न पहुंचना / ऑन-टाइम मना करना):");
+            if (!reason) return;
+
+            p.isHold = true;
+            p.holdReason = reason;
+            p.status = "Dispute Hold (Vendor Payout Blocked)";
+            saveEscrowState();
+            alert("⚠️ एस्क्रो पेमेंट होल्ड हो गया है! विवाद सुलझने तक वेंडर को भुगतान नहीं होगा।");
+            renderEscrowDashboard();
+        }
+
+        function releaseNextDaySettlement(id) {
+            const p = escrowState.payments.find(x => x.id === id);
+            if (!p) return;
+
+            if (p.isHold) {
+                alert("यह पेमेंट विवाद में होल्ड है! पहले एडमिन द्वारा विवाद का निपटारा होना आवश्यक है।");
+                return;
+            }
+
+            p.status = "Settled (Next-Day Transferred)";
+            p.settledAt = new Date().toLocaleString("en-IN");
+            saveEscrowState();
+            alert(`✔ वेंडर को ${formatINR(p.baseAmt)} का सेटलमेंट सफलतापूर्वक भेज दिया गया!`);
+            renderEscrowDashboard();
+        }
+
+        function refundWithPenalty(id) {
+            const p = escrowState.payments.find(x => x.id === id);
+            if (!p) return;
+
+            const penalty = Number((p.baseAmt * 0.15).toFixed(2));
+            p.status = `Refunded to Seeker (Vendor Penalty: ${formatINR(penalty)})`;
+            p.isHold = false;
+            saveEscrowState();
+            alert(`✔ ग्राहक को रिफंड प्रोसेस हुआ और वेंडर पर 15% पेनल्टी (${formatINR(penalty)}) दर्ज की गई।`);
+            renderEscrowDashboard();
+        }
+
+        function renderEscrowDashboard() {
+            const held = escrowState.payments.filter(p => p.status === "Held in Escrow").reduce((a, b) => a + Number(b.paidAmt || 0), 0);
+            const comm = escrowState.payments.reduce((a, b) => a + Number(b.commAmt || 0), 0);
+            const settled = escrowState.payments.filter(p => p.status.includes("Settled")).reduce((a, b) => a + Number(b.baseAmt || 0), 0);
+
+            document.getElementById("statEscrowHeld").innerText = formatINR(held);
+            document.getElementById("statAdminComm").innerText = formatINR(comm);
+            document.getElementById("statSettledTotal").innerText = formatINR(settled);
+
+            const container = document.getElementById("escrowListContainer");
+            if (!escrowState.payments.length) {
+                container.innerHTML = `<div class="hint">अभी कोई एस्क्रो लेन-देन रिकॉर्ड नहीं है।</div>`;
+                return;
+            }
+
+            container.innerHTML = escrowState.payments.map(p => `
+                <div class="item-box" style="${p.isHold ? 'border-color:var(--danger);' : ''}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                        <strong>${escapeHtml(p.invoiceNo)} (${escapeHtml(p.category)})</strong>
+                        <span class="badge ${p.isHold ? 'badge-hold' : 'badge-ok'}">${escapeHtml(p.status)}</span>
+                    </div>
+                    <div><strong>जमा राशि (एस्क्रो):</strong> ${formatINR(p.paidAmt)} | <strong>विधि:</strong> ${escapeHtml(p.method)}</div>
+                    <div class="hint">दिनांक: ${escapeHtml(p.createdAt)}</div>
+                    ${p.isHold ? `<div style="color:var(--danger);margin-top:4px;"><strong>आपत्ति:</strong> ${escapeHtml(p.holdReason)}</div>` : ''}
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+                        ${!p.isHold && p.status === 'Held in Escrow' ? `
+                            <button type="button" class="btn btn-sm btn-outline" onclick="releaseNextDaySettlement('${escapeHtml(p.id)}')">✅ Next-Day सेटलमेंट भेजें</button>
+                            <button type="button" class="btn btn-sm btn-danger" onclick="holdEscrowPayment('${escapeHtml(p.id)}')">🛑 पेमेंट होल्ड करें</button>
+                        ` : ''}
+                        ${p.isHold ? `
+                            <button type="button" class="btn btn-sm btn-danger" onclick="refundWithPenalty('${escapeHtml(p.id)}')">💸 ग्राहक रिफंड + 15% पेनल्टी</button>
+                            <button type="button" class="btn btn-sm btn-outline" onclick="releaseNextDaySettlement('${escapeHtml(p.id)}')">🔓 विवाद समाप्त / रिलीज़</button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        loadEscrowState();
+        syncPendingBookingsFromShared();
+        renderEscrowDashboard();
+    </script>
+</body>
+</html>
