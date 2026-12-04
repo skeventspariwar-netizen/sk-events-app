@@ -1,9 +1,35 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SK EVENTS PARIWAR — Master Admin</title>
+  <meta charset="UTF-8">
+  <title>SK Events - Admin Panel</title>
+
+  <!-- यह सुरक्षा कोड यहाँ पेस्ट करें -->
+  <script>
+    (function protectAdmin() {
+      const isAdminAuthenticated = sessionStorage.getItem("sk_admin_auth");
+
+      if (isAdminAuthenticated !== "true") {
+        const enteredKey = prompt("प्रशासनिक सुरक्षा: एडमिन एक्सेस पिन दर्ज करें");
+        
+        // अपना मनपसंद पिन यहाँ बदल सकते हैं
+        const ADMIN_SECRET = "SK@Events#2026"; 
+
+        if (enteredKey === ADMIN_SECRET) {
+          sessionStorage.setItem("sk_admin_auth", "true");
+        } else {
+          alert("गलत पिन! आपको मुख्य पेज पर भेजा जा रहा है।");
+          window.location.href = "index.html";
+        }
+      }
+    })();
+
+    function adminLogout() {
+      sessionStorage.removeItem("sk_admin_auth");
+      window.location.href = "index.html";
+    }
+  </script>
+  <!-- सुरक्षा कोड समाप्त, इसके नीचे आपकी बाकी CSS या स्टाइल रहेंगी -->
     <style>
         :root {
             --bg-main: #07080c;
