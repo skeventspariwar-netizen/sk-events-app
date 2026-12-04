@@ -14,7 +14,7 @@
       color: #1f2937;
     }
     .card {
-      max-width: 520px;
+      max-width: 550px;
       margin: 16px auto;
       background: #ffffff;
       border-radius: 12px;
@@ -28,8 +28,8 @@
     }
     .sub {
       font-size: 13px;
-      color: #6b7280;
-      margin-bottom: 16px;
+      color: #4b5563;
+      margin-bottom: 14px;
     }
     .field {
       margin-bottom: 12px;
@@ -77,13 +77,20 @@
     .summary-line {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       font-size: 14px;
+    }
+    .summary-line.grand {
+      border-top: 1px solid #bfdbfe;
+      padding-top: 8px;
+      margin-top: 6px;
+      font-size: 15px;
+      color: #111827;
     }
     .plan-options {
       display: flex;
       gap: 8px;
-      margin: 8px 0 10px;
+      margin: 10px 0;
     }
     .plan-options label {
       flex: 1;
@@ -162,8 +169,20 @@
 
     <div class="summary">
       <div class="summary-line">
+        <span>सेवाओं का जोड़:</span>
+        <strong>₹<span id="subtotalText">0</span></strong>
+      </div>
+      <div class="summary-line">
+        <span>प्लेटफॉर्म चार्जेस (2%):</span>
+        <strong>₹<span id="share2Text">0</span></strong>
+      </div>
+      <div class="summary-line">
+        <span>GST (सरकारी नियम अनुसार <span id="gstRateLabel">18</span>%):</span>
+        <strong>₹<span id="gstText">0</span></strong>
+      </div>
+      <div class="summary-line grand">
         <span>कुल बिल:</span>
-        <strong>₹<span id="totalAmountText">0</span></strong>
+        <strong>₹<span id="grandTotalText">0</span></strong>
       </div>
 
       <div class="plan-options">
@@ -192,23 +211,40 @@
 
   <script>
     const RAZORPAY_KEY_ID = "rzp_live_U7pz08nVj41xFn";
+    const MY_SHARE_RATE = 0.02; // शुरुआत से ही हर बिल पर 2% चार्जेस
+    const GST_RATE = 0.18;      // सरकारी नियम के अनुसार लागू दर सेट करें (उदाहरण: 0.18 या 0.05 या 0)
 
-    let totalBill = 0;
+    let subtotalAmount = 0;
+    let share2Amount = 0;
+    let gstAmount = 0;
+    let grandTotalAmount = 0;
     let payableNow = 0;
 
     function calculateTotals() {
-      totalBill = 0;
+      subtotalAmount = 0;
       document.querySelectorAll(".srv:checked").forEach((checkbox) => {
-        totalBill += Number(checkbox.dataset.price);
+        subtotalAmount += Number(checkbox.dataset.price);
       });
 
-      const isAdvance70 = document.querySelector('input[name="planType"]:checked').value === "70";
-      const advance70 = Math.round(totalBill * 0.70);
-      payableNow = isAdvance70 ? advance70 : totalBill;
+      // शुरुआत से ही 2% चार्जेस जुड़ेंगे
+      share2Amount = Math.round(subtotalAmount * MY_SHARE_RATE);
 
-      document.getElementById("totalAmountText").textContent = totalBill.toLocaleString("en-IN");
+      // GST सरकारी नियम के अनुसार लागू दर से
+      gstAmount = Math.round(subtotalAmount * GST_RATE);
+
+      grandTotalAmount = subtotalAmount + share2Amount + gstAmount;
+
+      const isAdvance70 = document.querySelector('input[name="planType"]:checked').value === "70";
+      const advance70 = Math.round(grandTotalAmount * 0.70);
+      payableNow = isAdvance70 ? advance70 : grandTotalAmount;
+
+      document.getElementById("gstRateLabel").textContent = Math.round(GST_RATE * 100);
+      document.getElementById("subtotalText").textContent = subtotalAmount.toLocaleString("en-IN");
+      document.getElementById("share2Text").textContent = share2Amount.toLocaleString("en-IN");
+      document.getElementById("gstText").textContent = gstAmount.toLocaleString("en-IN");
+      document.getElementById("grandTotalText").textContent = grandTotalAmount.toLocaleString("en-IN");
       document.getElementById("adv70Text").textContent = advance70.toLocaleString("en-IN");
-      document.getElementById("full100Text").textContent = totalBill.toLocaleString("en-IN");
+      document.getElementById("full100Text").textContent = grandTotalAmount.toLocaleString("en-IN");
       document.getElementById("payableNowText").textContent = payableNow.toLocaleString("en-IN");
       document.getElementById("btnAmountText").textContent = payableNow.toLocaleString("en-IN");
     }
@@ -239,14 +275,15 @@
           color: "#1d4ed8"
         },
         handler: function (response) {
-          const remaining = totalBill - payableNow;
+          const remaining = grandTotalAmount - payableNow;
           const receipt = document.getElementById("receiptBox");
           receipt.style.display = "block";
           receipt.innerHTML = `
             <strong>पेमेंट सफल हो गया!</strong><br/>
             बुकिंग ID: <strong>${bookingId}</strong><br/>
             Payment ID: <strong>${response.razorpay_payment_id}</strong><br/>
-            ग्राहक: ${name} (${phone})<br/>
+            सेवाएं: ₹${subtotalAmount.toLocaleString("en-IN")} | 2% चार्जेस: ₹${share2Amount.toLocaleString("en-IN")} | GST: ₹${gstAmount.toLocaleString("en-IN")}<br/>
+            कुल बिल: <strong>₹${grandTotalAmount.toLocaleString("en-IN")}</strong><br/>
             अभी चुकाई गई राशि: <strong>₹${payableNow.toLocaleString("en-IN")}</strong> (${planLabel})<br/>
             ${isAdvance70 ? `बाकी 30% राशि: <strong>₹${remaining.toLocaleString("en-IN")}</strong>` : "पूरा 100% पेमेंट प्राप्त हुआ।"}
           `;
