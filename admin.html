@@ -1,347 +1,203 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SK EVENTS PARIWAR - Master Admin</title>
-  <style>
-    :root {
-      --bg-dark: #0f172a;
-      --card-bg: #1e293b;
-      --gold: #f59e0b;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #334155;
-      --success: #10b981;
-      --danger: #ef4444;
-    }
-    body {
-      font-family: Arial, sans-serif;
-      background: var(--bg-dark);
-      color: var(--text);
-      margin: 0;
-      padding: 16px;
-    }
-    .auth-container {
-      max-width: 440px;
-      margin: 60px auto;
-      background: var(--card-bg);
-      border: 1px solid var(--gold);
-      border-radius: 12px;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      background: rgba(245, 158, 11, 0.2);
-      color: var(--gold);
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-    input, select {
-      width: 100%;
-      padding: 11px;
-      margin-top: 8px;
-      margin-bottom: 14px;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--text);
-      box-sizing: border-box;
-      font-size: 14px;
-    }
-    .btn {
-      width: 100%;
-      padding: 12px;
-      background: var(--gold);
-      color: #000;
-      border: none;
-      border-radius: 6px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .btn:hover { background: #d97706; }
-    .btn-danger {
-      background: var(--danger);
-      color: white;
-      padding: 6px 10px;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .admin-panel {
-      display: none;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .header-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-      margin-bottom: 20px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .stat-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
-    }
-    .stat-card h3 { margin: 0; font-size: 14px; color: var(--text-muted); }
-    .stat-card p { margin: 8px 0 0; font-size: 22px; font-weight: bold; color: var(--gold); }
-    .section-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 24px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 14px;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 10px;
-      text-align: left;
-    }
-    th { background: #0f172a; color: var(--gold); }
-    .status-ok { color: var(--success); font-weight: bold; }
-    .status-pending { color: var(--gold); font-weight: bold; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SK EVENTS PARIWAR — मुख्य पेज</title>
+    <style>
+        :root {
+            --bg-main: #07080c;
+            --bg-radial: radial-gradient(circle at top center, #241c09 0%, #07080c 62%);
+            --bg-elevated: #12141b;
+            --bg-card: linear-gradient(155deg, rgba(26, 23, 15, 0.96), rgba(13, 15, 22, 0.98));
+            --gold: #eab308;
+            --gold-bright: #fde047;
+            --gold-dark: #a16207;
+            --border-gold: rgba(234, 179, 8, 0.34);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --topbar-bg: rgba(9, 11, 16, 0.94);
+            --danger: #f87171;
+        }
+
+        body.light-theme {
+            --bg-main: #f8f7f3;
+            --bg-radial: radial-gradient(circle at top center, #f5e8c2 0%, #f8f7f3 64%);
+            --bg-elevated: #ffffff;
+            --bg-card: linear-gradient(160deg, #ffffff 0%, #fefaf0 100%);
+            --gold: #a16207;
+            --gold-bright: #854d0e;
+            --gold-dark: #713f12;
+            --border-gold: rgba(161, 98, 7, 0.32);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --topbar-bg: rgba(248, 247, 243, 0.95);
+            --danger: #dc2626;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background: var(--bg-radial);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .gold-bright { color: var(--gold-bright); }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 16px;
+            background: var(--topbar-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 8px; }
+        .brand-logo {
+            width: 30px; height: 30px; border-radius: 9px;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+            color: #111; font-weight: 900; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .brand-title { font-weight: 800; font-size: 15px; color: var(--gold-bright); }
+
+        .icon-btn {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 20px;
+            margin: 12px 0;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+        }
+
+        .badge {
+            font-size: 11px; font-weight: 700; padding: 4px 10px;
+            border-radius: 999px; display: inline-block;
+            background: rgba(234, 179, 8, 0.14); color: var(--gold-bright);
+            border: 1px solid var(--border-gold);
+        }
+
+        .nav-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin: 10px 0;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-card:hover {
+            border-color: var(--gold-bright);
+            transform: translateY(-1px);
+        }
+
+        .nav-title { font-weight: 700; font-size: 14px; color: var(--gold-bright); }
+        .nav-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .hint { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+    </style>
 </head>
 <body>
-
-  <!-- 1. एडमिन लॉगिन स्क्रीन -->
-  <div id="loginScreen" class="auth-container">
-    <span class="badge">MASTER ADMIN ACCESS</span>
-    <h2 style="margin-top:0;">एडमिन कंट्रोल रूम लॉगिन</h2>
-    <p style="font-size: 13px; color: var(--text-muted);">
-      डिफ़ॉल्ट पासकोड: <strong>SKADMIN2026</strong>
-    </p>
-
-    <input type="text" id="adminUser" placeholder="एडमिन ID (उदा. admin@skevents.in)" value="admin@skevents.in" />
-    <input type="password" id="adminPass" placeholder="एडमिन पासकोड दर्ज करें" />
-
-    <button class="btn" onclick="loginAdmin()">एडमिन पैनल खोलें</button>
-    <div id="loginError" style="color: var(--danger); font-size: 13px; margin-top: 10px; display: none;">
-      ❌ गलत पासकोड!
+    <div class="topbar">
+        <div class="brand-wrap">
+            <div class="brand-logo">SK</div>
+            <span class="brand-title">SK EVENTS PARIWAR</span>
+        </div>
+        <button id="themeBtn" class="icon-btn" onclick="toggleTheme()">☀️ Light</button>
     </div>
+
+    <div class="container">
+        <div class="card" style="text-align:center;">
+            <span class="badge">🏛️ मुख्य पेज (MAIN PAGE)</span>
+            <h1 class="gold-bright" style="margin:10px 0 6px 0;font-size:24px;">SK EVENTS PARIWAR</h1>
+            <p class="hint" style="margin:0;">
+                नीचे से अपना अलग पैनल चुनें — सर्विस लेने वाला, सर्विस देने वाला, एडमिन या पेमेंट व एस्क्रो।
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="nav-title" style="margin-bottom:6px;">📂 अलग-अलग पैनल</div>
+
+            <a href="seeker.html" class="nav-card">
+                <div>
+                    <div class="nav-title">🙋‍♂️ सर्विस लेने वाला पैनल (seeker.html)</div>
+                    <div class="nav-sub">बुकिंग, 5km रडार/पसंदीदा वेंडर, 70% एडवांस, बिल व पेमेंट होल्ड</div>
+                </div>
+                <span class="gold-bright">→</span>
+            </a>
+
+            <a href="provider.html" class="nav-card">
+                <div>
+                    <div class="nav-title">🛠️ सर्विस देने वाला पैनल (provider.html)</div>
+                    <div class="nav-sub">सेवा रजिस्ट्रेशन, मिसबिहेवियर 15% पेनल्टी व Next-Day ट्रांसफर</div>
+                </div>
+                <span class="gold-bright">→</span>
+            </a>
+
+            <a href="admin.html" class="nav-card" style="border-color:rgba(248,113,113,0.5);">
+                <div>
+                    <div class="nav-title" style="color:var(--danger);">⚙️ मास्टर एडमिन पैनल (admin.html)</div>
+                    <div class="nav-sub">वॉलेट, 10% कमीशन, स्टाफ पोस्ट, विवाद/पेनल्टी व Next-Day पेआउट</div>
+                </div>
+                <span style="color:var(--danger);">→</span><a href="features-hub.html" class="nav-card">
+  <div>
+    <div class="nav-title">स्मार्ट फीचर हब (features-hub.html)</div>
+    <div class="nav-sub">रेटिंग, फ़ोटो/वीडियो, AI सहायक व GPS हाज़िरी</div>
   </div>
+  <span class="gold-bright">→</span>
+</a>
+            </a>
 
-  <!-- 2. मास्टर एडमिन डैशबोर्ड -->
-  <div id="adminDashboard" class="admin-panel">
-    <div class="header-bar">
-      <div>
-        <h2 style="margin:0; color: var(--gold);">SK EVENTS PARIWAR — MASTER ADMIN</h2>
-        <span style="font-size: 13px; color: var(--text-muted);">कंपनी स्टाफ, सुरक्षा व पद प्रबंधन सिस्टम</span>
-      </div>
-      <div>
-        <button onclick="logoutAdmin()" class="btn-danger" style="padding: 8px 14px;">लॉगआउट</button>
-      </div>
+            <a href="escrow.html" class="nav-card">
+                <div>
+                    <div class="nav-title">💳 पेमेंट व एस्क्रो पेज (escrow.html)</div>
+                    <div class="nav-sub">UPI/कार्ड/नेटबैंकिंग, एस्क्रो होल्ड, रिफंड व सेटलमेंट</div>
+                </div>
+                <span class="gold-bright">→</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="hint">
+                सभी फ़ाइलों (`index.html`, `admin.html`, `seeker.html`, `provider.html`, `escrow.html`) को एक ही फ़ोल्डर में रखें। एडमिन डिफ़ॉल्ट पासकोड: <code>SKADMIN2026</code>।
+            </div>
+        </div>
     </div>
 
-    <!-- आंकड़े -->
-    <div class="grid">
-      <div class="stat-card">
-        <h3>कुल सक्रिय स्टाफ</h3>
-        <p id="totalStaffCount">0</p>
-      </div>
-      <div class="stat-card">
-        <h3>वेरिफाइड स्टाफ</h3>
-        <p id="verifiedStaffCount">0</p>
-      </div>
-      <div class="stat-card">
-        <h3>कंपनी प्लेटफॉर्म शेयर</h3>
-        <p>2% फिक्स</p>
-      </div>
-      <div class="stat-card">
-        <h3>सिस्टम स्टेटस</h3>
-        <p style="color: var(--success);">सुरक्षित (Live)</p>
-      </div>
-    </div>
-
-    <!-- नया स्टाफ जोड़ने का एडमिन फॉर्म -->
-    <div class="section-card">
-      <h3 style="margin-top:0; color: var(--gold);">+ नया स्टाफ / कर्मचारी जोड़ें (New Staff Registration)</h3>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
-        <div>
-          <label style="font-size: 12px; color: var(--text-muted);">कर्मचारी का नाम</label>
-          <input type="text" id="empName" placeholder="पूरा नाम दर्ज करें" />
-        </div>
-        <div>
-          <label style="font-size: 12px; color: var(--text-muted);">पद / भूमिका (Designation)</label>
-          <select id="empRole">
-            <option value="Operations Executive">Operations Executive</option>
-            <option value="Facility Manager">Facility Manager</option>
-            <option value="Vendor Coordinator">Vendor Coordinator</option>
-            <option value="Field Supervisor">Field Supervisor</option>
-            <option value="Accounts & Billing">Accounts & Billing</option>
-            <option value="Quality & Security Lead">Quality & Security Lead</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size: 12px; color: var(--text-muted);">मोबाइल नंबर (OTP / कॉल)</label>
-          <input type="tel" id="empPhone" placeholder="10 अंकों का मोबाइल नंबर" />
-        </div>
-        <div>
-          <label style="font-size: 12px; color: var(--text-muted);">पैन कार्ड नंबर (PAN)</label>
-          <input type="text" id="empPan" placeholder="ABCDE1234F" style="text-transform: uppercase;" />
-        </div>
-        <div>
-          <label style="font-size: 12px; color: var(--text-muted);">आधार स्टेटस</label>
-          <select id="empAadhaarStatus">
-            <option value="वेरिफाइड">वेरिफाइड (Docs Checked)</option>
-            <option value="पेंडिंग">पेंडिंग (Under Review)</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn" style="margin-top: 8px;" onclick="addStaffMember()">स्टाफ कोड जनरेट करें और जोड़ें</button>
-    </div>
-
-    <!-- स्टाफ लिस्ट टेबल -->
-    <div class="section-card">
-      <h3 style="margin-top:0; color: var(--gold);">सक्रिय कर्मचारी डायरेक्टरी (Authorized Staff List)</h3>
-      <div style="overflow-x: auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Employee ID</th>
-              <th>नाम</th>
-              <th>पद (Role)</th>
-              <th>मोबाइल</th>
-              <th>PAN कार्ड</th>
-              <th>आधार स्टेटस</th>
-              <th>एक्शन (सिर्फ एडमिन)</th>
-            </tr>
-          </thead>
-          <tbody id="staffTableBody">
-            <!-- डायनामिक स्टाफ यहाँ आएगा -->
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const DEFAULT_PASS = "SKADMIN2026";
-
-    // 1. लॉगिन चेक
-    function loginAdmin() {
-      const enteredPass = document.getElementById("adminPass").value.trim();
-      const errorDiv = document.getElementById("loginError");
-
-      if (enteredPass === DEFAULT_PASS) {
-        sessionStorage.setItem("sk_admin_logged", "true");
-        showDashboard();
-      } else {
-        errorDiv.style.display = "block";
-      }
-    }
-
-    function logoutAdmin() {
-      sessionStorage.removeItem("sk_admin_logged");
-      location.reload();
-    }
-
-    function showDashboard() {
-      document.getElementById("loginScreen").style.display = "none";
-      document.getElementById("adminDashboard").style.display = "block";
-      renderStaffTable();
-    }
-
-    // 2. स्टाफ डेटा स्टोरेज
-    let staffDirectory = JSON.parse(localStorage.getItem("sk_staff_data") || "[]");
-
-    if (staffDirectory.length === 0) {
-      // शुरुआती डिफ़ॉल्ट प्रोफाइल्स
-      staffDirectory = [
-        { id: "SKE-101", name: "Operations Lead", role: "Operations Executive", phone: "9876543210", pan: "ABCDE1234F", aadhaar: "वेरिफाइड" },
-        { id: "SKE-102", name: "Field Supervisor", role: "Field Supervisor", phone: "9876501234", pan: "FGHIJ5678K", aadhaar: "पेंडिंग" }
-      ];
-      localStorage.setItem("sk_staff_data", JSON.stringify(staffDirectory));
-    }
-
-    function renderStaffTable() {
-      const tbody = document.getElementById("staffTableBody");
-      tbody.innerHTML = "";
-
-      let verifiedCount = 0;
-
-      staffDirectory.forEach((emp, index) => {
-        if (emp.aadhaar === "वेरिफाइड") verifiedCount++;
-        const row = document.createElement("tr");
-        row.innerHTML = `
-          <td><strong>${emp.id}</strong></td>
-          <td>${emp.name}</td>
-          <td>${emp.role}</td>
-          <td>${emp.phone}</td>
-          <td>${emp.pan || "—"}</td>
-          <td><span class="${emp.aadhaar === 'वेरिफाइड' ? 'status-ok' : 'status-pending'}">${emp.aadhaar}</span></td>
-          <td>
-            <button class="btn-danger" onclick="removeStaff(${index})">हटाएं</button>
-          </td>
-        `;
-        tbody.appendChild(row);
-      });
-
-      document.getElementById("totalStaffCount").textContent = staffDirectory.length;
-      document.getElementById("verifiedStaffCount").textContent = verifiedCount;
-    }
-
-    function addStaffMember() {
-      const name = document.getElementById("empName").value.trim();
-      const role = document.getElementById("empRole").value;
-      const phone = document.getElementById("empPhone").value.trim();
-      const pan = document.getElementById("empPan").value.trim().toUpperCase();
-      const aadhaar = document.getElementById("empAadhaarStatus").value;
-
-      if (!name || !phone) {
-        alert("कृपया नाम और मोबाइल नंबर ज़रूर भरें।");
-        return;
-      }
-
-      const nextId = "SKE-" + (100 + staffDirectory.length + 1);
-      const newStaff = { id: nextId, name, role, phone, pan, aadhaar };
-
-      staffDirectory.push(newStaff);
-      localStorage.setItem("sk_staff_data", JSON.stringify(staffDirectory));
-
-      // फॉर्म रीसेट करें
-      document.getElementById("empName").value = "";
-      document.getElementById("empPhone").value = "";
-      document.getElementById("empPan").value = "";
-
-      renderStaffTable();
-      alert("नया कर्मचारी सफलतापूर्वक जोड़ा गया! Employee ID: " + nextId);
-    }
-
-    function removeStaff(index) {
-      if (confirm("क्या आप वाकई इस कर्मचारी रिकॉर्ड को हटाना चाहते हैं?")) {
-        staffDirectory.splice(index, 1);
-        localStorage.setItem("sk_staff_data", JSON.stringify(staffDirectory));
-        renderStaffTable();
-      }
-    }
-
-    // अगर पहले से लॉगिन है तो सीधे डैशबोर्ड दिखाएं
-    if (sessionStorage.getItem("sk_admin_logged") === "true") {
-      showDashboard();
-    }
-  </script>
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle("light-theme");
+            document.getElementById("themeBtn").innerText = document.body.classList.contains("light-theme") ? "🌙 Dark" : "☀️ Light";
+        }
+    </script>
 </body>
 </html>
