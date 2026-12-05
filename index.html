@@ -1,197 +1,215 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SK EVENTS PARIWAR — मुख्य पेज</title>
-    <style>
-        :root {
-            --bg-main: #07080c;
-            --bg-radial: radial-gradient(circle at top center, #241c09 0%, #07080c 62%);
-            --bg-elevated: #12141b;
-            --bg-card: linear-gradient(155deg, rgba(26, 23, 15, 0.96), rgba(13, 15, 22, 0.98));
-            --gold: #eab308;
-            --gold-bright: #fde047;
-            --gold-dark: #a16207;
-            --border-gold: rgba(234, 179, 8, 0.34);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --topbar-bg: rgba(9, 11, 16, 0.94);
-            --danger: #f87171;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SK EVENTS PARIWAR — मुख्य पेज</title>
+  <style>
+    :root {
+      --bg: #07080a;
+      --surface: #111318;
+      --surface-2: #171a22;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #eab308;
+      --gold-bright: #fde047;
+      --danger: #f87171;
+      --border: rgba(234, 179, 8, 0.25);
+    }
 
-        body.light-theme {
-            --bg-main: #f8f7f3;
-            --bg-radial: radial-gradient(circle at top center, #f5e8c2 0%, #f8f7f3 64%);
-            --bg-elevated: #ffffff;
-            --bg-card: linear-gradient(160deg, #ffffff 0%, #fefaf0 100%);
-            --gold: #a16207;
-            --gold-bright: #854d0e;
-            --gold-dark: #713f12;
-            --border-gold: rgba(161, 98, 7, 0.32);
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --topbar-bg: rgba(248, 247, 243, 0.95);
-            --danger: #dc2626;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
 
-        body {
-            background: var(--bg-radial);
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-        }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
 
-        .gold-bright { color: var(--gold-bright); }
+    .logo-box {
+      background: var(--gold);
+      color: #07080a;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
 
-        .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            padding: 12px 16px;
-            background: var(--topbar-bg);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-gold);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
+    .brand-name {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.4px;
+      color: var(--text);
+    }
 
-        .brand-wrap { display: flex; align-items: center; gap: 8px; }
-        .brand-logo {
-            width: 30px; height: 30px; border-radius: 9px;
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
-            color: #111; font-weight: 900; font-size: 13px;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .brand-title { font-weight: 800; font-size: 15px; color: var(--gold-bright); }
+    .container {
+      max-width: 780px;
+      margin: 24px auto;
+      padding: 0 14px 40px;
+    }
 
-        .icon-btn {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-gold);
-            color: var(--gold-bright);
-            border-radius: 999px;
-            padding: 6px 11px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
 
-        .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+    .badge {
+      display: inline-block;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
 
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            border-radius: 18px;
-            padding: 20px;
-            margin: 12px 0;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
-        }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+    }
 
-        .badge {
-            font-size: 11px; font-weight: 700; padding: 4px 10px;
-            border-radius: 999px; display: inline-block;
-            background: rgba(234, 179, 8, 0.14); color: var(--gold-bright);
-            border: 1px solid var(--border-gold);
-        }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-        .nav-card {
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-gold);
-            border-radius: 14px;
-            padding: 14px 16px;
-            margin: 10px 0;
-            text-decoration: none;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            transition: transform 0.15s ease, border-color 0.15s ease;
-        }
+    .nav-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface-2);
+      border: 1px solid rgba(234, 179, 8, 0.28);
+      border-radius: 12px;
+      padding: 15px 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
 
-        .nav-card:hover {
-            border-color: var(--gold-bright);
-            transform: translateY(-1px);
-        }
+    .nav-card:hover {
+      background: #1d212b;
+      border-color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
 
-        .nav-title { font-weight: 700; font-size: 14px; color: var(--gold-bright); }
-        .nav-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-        .hint { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
-    </style>
+    .nav-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .nav-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .arrow {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .admin-card {
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .admin-title {
+      color: var(--danger);
+    }
+
+    .admin-arrow {
+      color: var(--danger);
+    }
+  </style>
 </head>
 <body>
-    <div class="topbar">
-        <div class="brand-wrap">
-            <div class="brand-logo">SK</div>
-            <span class="brand-title">SK EVENTS PARIWAR</span>
-        </div>
-        <button id="themeBtn" class="icon-btn" onclick="toggleTheme()">☀️ Light</button>
-    </div>
+  <header class="topbar">
+    <span class="logo-box">SK</span>
+    <span class="brand-name">SK EVENTS PARIWAR</span>
+  </header>
 
-    <div class="container">
-        <div class="card" style="text-align:center;">
-            <span class="badge">🏛️ मुख्य पेज (MAIN PAGE)</span>
-            <h1 class="gold-bright" style="margin:10px 0 6px 0;font-size:24px;">SK EVENTS PARIWAR</h1>
-            <p class="hint" style="margin:0;">
-                नीचे से अपना अलग पैनल चुनें — सर्विस लेने वाला, सर्विस देने वाला, एडमिन या पेमेंट व एस्क्रो।
-            </p>
-        </div>
+  <main class="container">
+    <section class="card" style="text-align: center;">
+      <span class="badge">मुख्य पेज (MAIN PAGE)</span>
+      <h1 style="margin: 14px 0 6px; font-size: 24px; color: var(--gold-bright);">SK EVENTS PARIWAR</h1>
+      <p style="color: var(--muted); font-size: 14px;">
+        नीचे से अपना अलग पैनल चुनें — सर्विस लेने वाला, सर्विस देने वाला, स्मार्ट फीचर हब, एडमिन या पेमेंट व एस्क्रो।
+      </p>
+    </section>
 
-        <div class="card">
-            <div class="nav-title" style="margin-bottom:6px;">📂 अलग-अलग पैनल</div>
+    <section class="card">
+      <h2 class="section-title">अलग-अलग पैनल</h2>
 
-            <a href="seeker.html" class="nav-card">
-                <div>
-                    <div class="nav-title">🙋‍♂️ सर्विस लेने वाला पैनल (seeker.html)</div>
-                    <div class="nav-sub">बुकिंग, 5km रडार/पसंदीदा वेंडर, 70% एडवांस, बिल व पेमेंट होल्ड</div>
-                </div>
-                <span class="gold-bright">→</span>
-            </a>
+      <div class="nav-list">
+        <a href="seeker.html" class="nav-card">
+          <div>
+            <div class="nav-title">सर्विस लेने वाला पैनल (seeker.html)</div>
+            <div class="nav-sub">बुकिंग, 5km रडार/पसंदीदा वेंडर, 70% एडवांस, बिल व पेमेंट होल्ड</div>
+          </div>
+          <span class="arrow">→</span>
+        </a>
 
-            <a href="provider.html" class="nav-card">
-                <div>
-                    <div class="nav-title">🛠️ सर्विस देने वाला पैनल (provider.html)</div>
-                    <div class="nav-sub">सेवा रजिस्ट्रेशन, मिसबिहेवियर 15% पेनल्टी व Next-Day ट्रांसफर</div>
-                </div>
-                <span class="gold-bright">→</span>
-            </a>
+        <a href="provider.html" class="nav-card">
+          <div>
+            <div class="nav-title">सर्विस देने वाला पैनल (provider.html)</div>
+            <div class="nav-sub">सेवा रजिस्ट्रेशन, मिसबिहेवियर 15% पेनल्टी व Next-Day ट्रांसफर</div>
+          </div>
+          <span class="arrow">→</span>
+        </a>
 
-            <a href="admin.html" class="nav-card" style="border-color:rgba(248,113,113,0.5);">
-                <div>
-                    <div class="nav-title" style="color:var(--danger);">⚙️ मास्टर एडमिन पैनल (admin.html)</div>
-                    <div class="nav-sub">वॉलेट, 10% कमीशन, स्टाफ पोस्ट, विवाद/पेनल्टी व Next-Day पेआउट</div>
-                </div>
-                <span style="color:var(--danger);">→</span>
-            </a>
+        <a href="admin.html" class="nav-card admin-card">
+          <div>
+            <div class="nav-title admin-title">मास्टर एडमिन पैनल (admin.html)</div>
+            <div class="nav-sub">वॉलेट, 10% कमीशन, स्टाफ पोस्ट, विवाद/पेनल्टी व Next-Day पेआउट</div>
+          </div>
+          <span class="arrow admin-arrow">→</span>
+        </a>
 
-            <a href="escrow.html" class="nav-card">
-                <div>
-                    <div class="nav-title">💳 पेमेंट व एस्क्रो पेज (escrow.html)</div>
-                    <div class="nav-sub">UPI/कार्ड/नेटबैंकिंग, एस्क्रो होल्ड, रिफंड व सेटलमेंट</div>
-                </div>
-                <span class="gold-bright">→</span>
-            </a>
-        </div>
+        <a href="features-hub.html" class="nav-card">
+          <div>
+            <div class="nav-title">स्मार्ट फीचर हब (features-hub.html)</div>
+            <div class="nav-sub">रेटिंग, फ़ोटो/वीडियो, AI सहायक व GPS हाज़िरी</div>
+          </div>
+          <span class="arrow">→</span>
+        </a>
 
-        <div class="card">
-            <div class="hint">
-                सभी फ़ाइलों (`index.html`, `admin.html`, `seeker.html`, `provider.html`, `escrow.html`) को एक ही फ़ोल्डर में रखें। एडमिन डिफ़ॉल्ट पासकोड: <code>SKADMIN2026</code>।
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function toggleTheme() {
-            document.body.classList.toggle("light-theme");
-            document.getElementById("themeBtn").innerText = document.body.classList.contains("light-theme") ? "🌙 Dark" : "☀️ Light";
-        }
-    </script>
+        <a href="escrow.html" class="nav-card">
+          <div>
+            <div class="nav-title">पेमेंट व एस्क्रो पेज (escrow.html)</div>
+            <div class="nav-sub">UPI/कार्ड/नेटबैंकिंग, एस्क्रो होल्ड, रिफंड व सेटलमेंट</div>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
