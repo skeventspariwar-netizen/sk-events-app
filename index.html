@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SK Events — सुरक्षित पोर्टल प्रवेश</title>
+  <title>SK Events — सुरक्षित पोर्टल</title>
   <style>
     :root {
       --bg: #0b0d11;
@@ -26,19 +26,16 @@
       justify-content: center;
       padding: 16px;
     }
-    .login-container {
+    .auth-container {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       width: 100%;
-      max-width: 420px;
+      max-width: 460px;
       padding: 28px 24px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.5);
     }
-    .brand {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+    .brand { text-align: center; margin-bottom: 20px; }
     .badge {
       display: inline-block;
       background: var(--accent);
@@ -47,35 +44,68 @@
       font-size: 16px;
       padding: 6px 14px;
       border-radius: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     h1 { font-size: 20px; font-weight: 700; }
-    p.sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
-    .form-group {
-      margin-bottom: 16px;
+    p.sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    
+    .tab-switch {
+      display: flex;
+      background: #0f1117;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 20px;
+      gap: 4px;
     }
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #111;
+    }
+    
+    .form-group { margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     label {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       font-weight: 500;
     }
-    select, input {
+    input, select {
       width: 100%;
       background: #0f1117;
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 14px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 13px;
       outline: none;
-      transition: border-color 0.2s;
     }
-    select:focus, input:focus {
-      border-color: var(--accent);
+    input:focus, select:focus { border-color: var(--accent); }
+    
+    .file-input-box {
+      border: 1px dashed var(--border);
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      background: #0f1117;
     }
-    .btn {
+    .file-input-box input[type="file"] { border: none; padding: 4px; }
+    
+    .btn-submit {
       width: 100%;
       background: var(--accent);
       color: #111;
@@ -85,11 +115,11 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 10px;
     }
-    .btn:hover { background: var(--accent-hover); }
+    .btn-submit:hover { background: var(--accent-hover); }
     .msg {
-      margin-top: 14px;
+      margin-top: 12px;
       font-size: 13px;
       line-height: 1.4;
       text-align: center;
@@ -102,136 +132,226 @@
 </head>
 <body>
 
-  <div class="login-container">
+  <div class="auth-container">
     <div class="brand">
       <span class="badge">SK EVENTS</span>
-      <h1>सुरक्षित सिस्टम प्रवेश</h1>
-      <p class="sub">अपनी भूमिका चुनें और लॉगिन करें</p>
+      <h1 id="portalTitle">पोर्टल प्रवेश</h1>
+      <p class="sub" id="portalSub">लॉगिन करें या नया खाता बनाएं</p>
     </div>
 
-    <form id="portalLoginForm" onsubmit="handlePortalLogin(event)">
+    <!-- टैब चयन (लॉगिन बनाम नया खाता) -->
+    <div class="tab-switch">
+      <button class="tab-btn active" id="tabLogin" type="button" onclick="switchTab('login')">लॉगिन</button>
+      <button class="tab-btn" id="tabRegister" type="button" onclick="switchTab('register')">नया अकाउंट बनाएं</button>
+    </div>
+
+    <!-- 1. लॉगिन फॉर्म -->
+    <form id="loginForm" onsubmit="handleLogin(event)">
       <div class="form-group">
-        <label for="userRole">आप किस रूप में लॉगिन कर रहे हैं?</label>
-        <select id="userRole" onchange="onRoleChange()">
+        <label>मोबाइल नंबर / यूज़र ID</label>
+        <input type="text" id="loginId" placeholder="मोबाइल नंबर या ID दर्ज करें" required />
+      </div>
+
+      <div class="form-group">
+        <label>पासवर्ड</label>
+        <input type="password" id="loginPassword" placeholder="अपना पासवर्ड दर्ज करें" required />
+      </div>
+
+      <button type="submit" class="btn-submit">लॉगिन करें</button>
+    </form>
+
+    <!-- 2. रजिस्ट्रेशन फॉर्म (विस्तृत वेरिफिकेशन) -->
+    <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+      <div class="grid-2">
+        <div class="form-group">
+          <label>पहला नाम (First Name)</label>
+          <input type="text" id="regFirstName" placeholder="नाम" required />
+        </div>
+        <div class="form-group">
+          <label>उपनाम (Last Name)</label>
+          <input type="text" id="regLastName" placeholder="उपनाम" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>ईमेल ID (Gmail)</label>
+        <input type="email" id="regEmail" placeholder="example@gmail.com" required />
+      </div>
+
+      <div class="form-group">
+        <label>मोबाइल नंबर</label>
+        <input type="tel" id="regPhone" maxlength="10" placeholder="10 अंकों का नंबर" required />
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>आधार नंबर</label>
+          <input type="text" id="regAadhaar" maxlength="12" placeholder="12 अंकों का आधार" required />
+        </div>
+        <div class="form-group">
+          <label>पैन कार्ड नंबर</label>
+          <input type="text" id="regPan" maxlength="10" placeholder="PAN (ABCDE1234F)" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>पहचान हेतु लाइव सेल्फी / फोटो</label>
+        <div class="file-input-box">
+          <input type="file" id="regSelfie" accept="image/*" capture="user" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>नया पासवर्ड बनाएं</label>
+        <input type="password" id="regPassword" placeholder="कम से कम 6 अक्षर" required />
+      </div>
+
+      <div class="form-group">
+        <label>आप किस रूप में जुड़ना चाहते हैं?</label>
+        <select id="regRole" required>
           <option value="seeker">सेवा लेने वाले (ग्राहक)</option>
           <option value="provider">सेवा देने वाले (पार्टनर / वेंडर)</option>
-          <option value="employee">कंपनी एम्प्लॉई (स्टाफ)</option>
-          <option value="admin">सिस्टम एडमिन (प्रबंधक)</option>
         </select>
       </div>
 
-      <div class="form-group" id="identifierGroup">
-        <label id="identifierLabel" for="identifierInput">मोबाइल नंबर</label>
-        <input type="text" id="identifierInput" placeholder="10 अंकों का मोबाइल नंबर" required />
-      </div>
-
-      <!-- एडमिन पिन फ़ील्ड (सिर्फ एडमिन चुनने पर दिखेगा) -->
-      <div class="form-group hidden" id="pinGroup">
-        <label for="adminPinInput">सुरक्षा एडमिन पिन (Security PIN)</label>
-        <input type="password" id="adminPinInput" placeholder="एडमिन सुरक्षा कोड दर्ज करें" />
-      </div>
-
-      <button type="submit" class="btn" id="submitBtn">प्रवेश करें</button>
-      <div id="statusMsg" class="msg"></div>
+      <button type="submit" class="btn-submit">वेरिफाई करें व खाता बनाएं</button>
     </form>
+
+    <div id="statusMsg" class="msg"></div>
   </div>
 
   <script>
-    // डिफ़ॉल्ट एडमिन पिन (इसे एडमिन बदल सकता है)
-    const ADMIN_SECRET_PIN = "7713"; 
-    const APPROVED_EMPLOYEES_KEY = "sk_approved_employees_v1";
+    // एडमिन सीक्रेट क्रेडेंशियल (सिस्टम खुद पहचान करेगा)
+    const ADMIN_CREDENTIALS = {
+      id: "admin",
+      pass: "7713"
+    };
 
-    function onRoleChange() {
-      const role = document.getElementById("userRole").value;
-      const idLabel = document.getElementById("identifierLabel");
-      const idInput = document.getElementById("identifierInput");
-      const pinGroup = document.getElementById("pinGroup");
+    const USERS_STORAGE_KEY = "sk_registered_users_v1";
+
+    function switchTab(mode) {
+      const loginForm = document.getElementById("loginForm");
+      const regForm = document.getElementById("registerForm");
+      const tabLogin = document.getElementById("tabLogin");
+      const tabRegister = document.getElementById("tabRegister");
       const msg = document.getElementById("statusMsg");
       msg.style.display = "none";
 
-      if (role === "admin") {
-        idLabel.textContent = "एडमिन यूज़रनेम / ID";
-        idInput.placeholder = "जैसे: admin";
-        pinGroup.classList.remove("hidden");
-        document.getElementById("adminPinInput").required = true;
-      } else if (role === "employee") {
-        idLabel.textContent = "एम्प्लॉई ID या रजिस्टर्ड मोबाइल नंबर";
-        idInput.placeholder = "एडमिन द्वारा दिया गया ID या फ़ोन";
-        pinGroup.classList.add("hidden");
-        document.getElementById("adminPinInput").required = false;
+      if (mode === "login") {
+        loginForm.classList.remove("hidden");
+        regForm.classList.add("hidden");
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
       } else {
-        idLabel.textContent = "मोबाइल नंबर";
-        idInput.placeholder = "10 अंकों का मोबाइल नंबर";
-        pinGroup.classList.add("hidden");
-        document.getElementById("adminPinInput").required = false;
+        loginForm.classList.add("hidden");
+        regForm.classList.remove("hidden");
+        tabRegister.classList.add("active");
+        tabLogin.classList.remove("active");
       }
     }
 
-    function getApprovedEmployees() {
+    function getUsers() {
       try {
-        const raw = localStorage.getItem(APPROVED_EMPLOYEES_KEY);
+        const raw = localStorage.getItem(USERS_STORAGE_KEY);
         return raw ? JSON.parse(raw) : [];
       } catch (e) {
         return [];
       }
     }
 
-    function handlePortalLogin(e) {
+    function handleLogin(e) {
       e.preventDefault();
-      const role = document.getElementById("userRole").value;
-      const identifier = document.getElementById("identifierInput").value.trim();
-      const msg = document.getElementById("statusMsg");
+      const idVal = document.getElementById("loginId").value.trim().toLowerCase();
+      const passVal = document.getElementById("loginPassword").value.trim();
 
-      // 1. एडमिन सत्यापन
-      if (role === "admin") {
-        const enteredPin = document.getElementById("adminPinInput").value.trim();
-        if (identifier.toLowerCase() === "admin" && enteredPin === ADMIN_SECRET_PIN) {
-          sessionStorage.setItem("sk_auth_role", "admin");
-          window.location.href = "admin.html";
-        } else {
-          showError("गलत एडमिन ID या पिन! प्रवेश निषेध।");
+      // 1. क्या यह एडमिन है? (सिस्टम खुद ऑटो-डिटेक्ट करेगा)
+      if (idVal === ADMIN_CREDENTIALS.id && passVal === ADMIN_CREDENTIALS.pass) {
+        sessionStorage.setItem("sk_auth_role", "admin");
+        window.location.href = "admin.html";
+        return;
+      }
+
+      // 2. पंजीकृत ग्राहक या वेंडर की जांच
+      const users = getUsers();
+      const foundUser = users.find(u => (u.phone === idVal || u.email.toLowerCase() === idVal) && u.password === passVal);
+
+      if (foundUser) {
+        sessionStorage.setItem("sk_auth_role", foundUser.role);
+        sessionStorage.setItem("sk_user_session", JSON.stringify(foundUser));
+        if (foundUser.role === "seeker") {
+          window.location.href = "seeker.html";
+        } else if (foundUser.role === "provider") {
+          window.location.href = "provider.html";
         }
         return;
       }
 
-      // 2. कंपनी एम्प्लॉई सत्यापन (सिर्फ एडमिन द्वारा जोड़े गए स्टाफ को अनुमति)
-      if (role === "employee") {
-        const employees = getApprovedEmployees();
-        const staff = employees.find(emp => 
-          emp.active === true && 
-          (emp.phone === identifier || emp.id.toLowerCase() === identifier.toLowerCase())
-        );
-
-        if (staff) {
-          sessionStorage.setItem("sk_auth_role", "employee");
-          sessionStorage.setItem("sk_current_employee", JSON.stringify(staff));
-          window.location.href = "features-hub.html";
-        } else {
-          showError("आप कंपनी एम्प्लॉई लिस्ट में एक्टिव नहीं हैं। कृपया एडमिन से संपर्क करें।");
-        }
-        return;
-      }
-
-      // 3. सेवा लेने वाले (ग्राहक)
-      if (role === "seeker") {
-        sessionStorage.setItem("sk_auth_role", "seeker");
-        sessionStorage.setItem("sk_user_phone", identifier);
-        window.location.href = "seeker.html";
-        return;
-      }
-
-      // 4. सेवा देने वाले (वेंडर/पार्टनर)
-      if (role === "provider") {
-        sessionStorage.setItem("sk_auth_role", "provider");
-        sessionStorage.setItem("sk_user_phone", identifier);
-        window.location.href = "provider.html";
-        return;
-      }
+      showMessage("गलत ID/नंबर या पासवर्ड! कृपया दोबारा जांचें।", true);
     }
 
-    function showError(text) {
+    function handleRegister(e) {
+      e.preventDefault();
+      const firstName = document.getElementById("regFirstName").value.trim();
+      const lastName = document.getElementById("regLastName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const aadhaar = document.getElementById("regAadhaar").value.trim();
+      const pan = document.getElementById("regPan").value.trim().toUpperCase();
+      const password = document.getElementById("regPassword").value.trim();
+      const role = document.getElementById("regRole").value;
+      const selfieFile = document.getElementById("regSelfie").files[0];
+
+      if (phone.length !== 10) {
+        showMessage("कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।", true);
+        return;
+      }
+      if (aadhaar.length !== 12) {
+        showMessage("कृपया सही 12 अंकों का आधार नंबर दर्ज करें।", true);
+        return;
+      }
+      if (!selfieFile) {
+        showMessage("पहचान सत्यापन के लिए सेल्फी अपलोड करना अनिवार्य है।", true);
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some(u => u.phone === phone || u.email.toLowerCase() === email.toLowerCase())) {
+        showMessage("यह मोबाइल नंबर या ईमेल पहले से रजिस्टर्ड है। कृपया लॉगिन करें।", true);
+        return;
+      }
+
+      const newUser = {
+        name: `${firstName} ${lastName}`,
+        email: email,
+        phone: phone,
+        aadhaar: aadhaar,
+        pan: pan,
+        password: password,
+        role: role,
+        hasSelfie: true,
+        createdAt: new Date().toISOString()
+      };
+
+      users.push(newUser);
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+
+      sessionStorage.setItem("sk_auth_role", role);
+      sessionStorage.setItem("sk_user_session", JSON.stringify(newUser));
+
+      showMessage("अकाउंट सफलतापूर्वक बन गया! आपके पेज पर ले जाया जा रहा है...", false);
+
+      setTimeout(() => {
+        if (role === "seeker") {
+          window.location.href = "seeker.html";
+        } else {
+          window.location.href = "provider.html";
+        }
+      }, 1000);
+    }
+
+    function showMessage(text, isError) {
       const msg = document.getElementById("statusMsg");
-      msg.className = "msg err";
+      msg.className = isError ? "msg err" : "msg ok";
       msg.textContent = text;
       msg.style.display = "block";
     }
