@@ -2,214 +2,239 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SK EVENTS PARIWAR — मुख्य पेज</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SK Events — सुरक्षित पोर्टल प्रवेश</title>
   <style>
     :root {
-      --bg: #07080a;
-      --surface: #111318;
-      --surface-2: #171a22;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --gold: #eab308;
-      --gold-bright: #fde047;
-      --danger: #f87171;
-      --border: rgba(234, 179, 8, 0.25);
+      --bg: #0b0d11;
+      --card: #151821;
+      --accent: #f5b700;
+      --accent-hover: #d9a300;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #262b37;
+      --danger: #ef4444;
+      --success: #22c55e;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
       min-height: 100vh;
-    }
-
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      justify-content: center;
+      padding: 16px;
     }
-
-    .logo-box {
-      background: var(--gold);
-      color: #07080a;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 5px 8px;
-      border-radius: 6px;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-name {
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.4px;
-      color: var(--text);
-    }
-
-    .container {
-      max-width: 780px;
-      margin: 24px auto;
-      padding: 0 14px 40px;
-    }
-
-    .card {
-      background: var(--surface);
+    .login-container {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 18px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
     }
-
+    .brand {
+      text-align: center;
+      margin-bottom: 24px;
+    }
     .badge {
       display: inline-block;
-      background: rgba(234, 179, 8, 0.14);
-      border: 1px solid rgba(234, 179, 8, 0.4);
-      color: var(--gold-bright);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .section-title {
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
       font-size: 16px;
-      font-weight: 700;
-      color: var(--gold-bright);
-      margin-bottom: 12px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
     }
-
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    h1 { font-size: 20px; font-weight: 700; }
+    p.sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .form-group {
+      margin-bottom: 16px;
     }
-
-    .nav-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: var(--surface-2);
-      border: 1px solid rgba(234, 179, 8, 0.28);
-      border-radius: 12px;
-      padding: 15px 16px;
-      text-decoration: none;
-      color: var(--text);
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .nav-card:hover {
-      background: #1d212b;
-      border-color: var(--gold-bright);
-      transform: translateY(-1px);
-    }
-
-    .nav-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--gold-bright);
-      margin-bottom: 4px;
-    }
-
-    .nav-sub {
+    label {
+      display: block;
       font-size: 13px;
       color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
     }
-
-    .arrow {
-      font-size: 20px;
+    select, input {
+      width: 100%;
+      background: #0f1117;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    select:focus, input:focus {
+      border-color: var(--accent);
+    }
+    .btn {
+      width: 100%;
+      background: var(--accent);
+      color: #111;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
       font-weight: 700;
-      color: var(--gold-bright);
-      flex-shrink: 0;
+      cursor: pointer;
+      margin-top: 8px;
     }
-
-    .admin-card {
-      border-color: rgba(248, 113, 113, 0.45);
+    .btn:hover { background: var(--accent-hover); }
+    .msg {
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.4;
+      text-align: center;
+      display: none;
     }
-
-    .admin-title {
-      color: var(--danger);
-    }
-
-    .admin-arrow {
-      color: var(--danger);
-    }
+    .msg.err { color: var(--danger); display: block; }
+    .msg.ok { color: var(--success); display: block; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <span class="logo-box">SK</span>
-    <span class="brand-name">SK EVENTS PARIWAR</span>
-  </header>
 
-  <main class="container">
-    <section class="card" style="text-align: center;">
-      <span class="badge">मुख्य पेज (MAIN PAGE)</span>
-      <h1 style="margin: 14px 0 6px; font-size: 24px; color: var(--gold-bright);">SK EVENTS PARIWAR</h1>
-      <p style="color: var(--muted); font-size: 14px;">
-        नीचे से अपना अलग पैनल चुनें — सर्विस लेने वाला, सर्विस देने वाला, स्मार्ट फीचर हब, एडमिन या पेमेंट व एस्क्रो।
-      </p>
-    </section>
+  <div class="login-container">
+    <div class="brand">
+      <span class="badge">SK EVENTS</span>
+      <h1>सुरक्षित सिस्टम प्रवेश</h1>
+      <p class="sub">अपनी भूमिका चुनें और लॉगिन करें</p>
+    </div>
 
-    <section class="card">
-      <h2 class="section-title">अलग-अलग पैनल</h2>
-
-      <div class="nav-list">
-        <a href="seeker.html" class="nav-card">
-          <div>
-            <div class="nav-title">सर्विस लेने वाला पैनल (seeker.html)</div>
-            <div class="nav-sub">बुकिंग, 5km रडार/पसंदीदा वेंडर, 70% एडवांस, बिल व पेमेंट होल्ड</div>
-          </div>
-          <span class="arrow">→</span>
-        </a>
-
-        <a href="provider.html" class="nav-card">
-          <div>
-            <div class="nav-title">सर्विस देने वाला पैनल (provider.html)</div>
-            <div class="nav-sub">सेवा रजिस्ट्रेशन, मिसबिहेवियर 15% पेनल्टी व Next-Day ट्रांसफर</div>
-          </div>
-          <span class="arrow">→</span>
-        </a>
-
-        <a href="admin.html" class="nav-card admin-card">
-          <div>
-            <div class="nav-title admin-title">मास्टर एडमिन पैनल (admin.html)</div>
-            <div class="nav-sub">वॉलेट, 10% कमीशन, स्टाफ पोस्ट, विवाद/पेनल्टी व Next-Day पेआउट</div>
-          </div>
-          <span class="arrow admin-arrow">→</span>
-        </a>
-
-        <a href="features-hub.html" class="nav-card">
-          <div>
-            <div class="nav-title">स्मार्ट फीचर हब (features-hub.html)</div>
-            <div class="nav-sub">रेटिंग, फ़ोटो/वीडियो, AI सहायक व GPS हाज़िरी</div>
-          </div>
-          <span class="arrow">→</span>
-        </a>
-
-        <a href="escrow.html" class="nav-card">
-          <div>
-            <div class="nav-title">पेमेंट व एस्क्रो पेज (escrow.html)</div>
-            <div class="nav-sub">UPI/कार्ड/नेटबैंकिंग, एस्क्रो होल्ड, रिफंड व सेटलमेंट</div>
-          </div>
-          <span class="arrow">→</span>
-        </a>
+    <form id="portalLoginForm" onsubmit="handlePortalLogin(event)">
+      <div class="form-group">
+        <label for="userRole">आप किस रूप में लॉगिन कर रहे हैं?</label>
+        <select id="userRole" onchange="onRoleChange()">
+          <option value="seeker">सेवा लेने वाले (ग्राहक)</option>
+          <option value="provider">सेवा देने वाले (पार्टनर / वेंडर)</option>
+          <option value="employee">कंपनी एम्प्लॉई (स्टाफ)</option>
+          <option value="admin">सिस्टम एडमिन (प्रबंधक)</option>
+        </select>
       </div>
-    </section>
-  </main>
+
+      <div class="form-group" id="identifierGroup">
+        <label id="identifierLabel" for="identifierInput">मोबाइल नंबर</label>
+        <input type="text" id="identifierInput" placeholder="10 अंकों का मोबाइल नंबर" required />
+      </div>
+
+      <!-- एडमिन पिन फ़ील्ड (सिर्फ एडमिन चुनने पर दिखेगा) -->
+      <div class="form-group hidden" id="pinGroup">
+        <label for="adminPinInput">सुरक्षा एडमिन पिन (Security PIN)</label>
+        <input type="password" id="adminPinInput" placeholder="एडमिन सुरक्षा कोड दर्ज करें" />
+      </div>
+
+      <button type="submit" class="btn" id="submitBtn">प्रवेश करें</button>
+      <div id="statusMsg" class="msg"></div>
+    </form>
+  </div>
+
+  <script>
+    // डिफ़ॉल्ट एडमिन पिन (इसे एडमिन बदल सकता है)
+    const ADMIN_SECRET_PIN = "7713"; 
+    const APPROVED_EMPLOYEES_KEY = "sk_approved_employees_v1";
+
+    function onRoleChange() {
+      const role = document.getElementById("userRole").value;
+      const idLabel = document.getElementById("identifierLabel");
+      const idInput = document.getElementById("identifierInput");
+      const pinGroup = document.getElementById("pinGroup");
+      const msg = document.getElementById("statusMsg");
+      msg.style.display = "none";
+
+      if (role === "admin") {
+        idLabel.textContent = "एडमिन यूज़रनेम / ID";
+        idInput.placeholder = "जैसे: admin";
+        pinGroup.classList.remove("hidden");
+        document.getElementById("adminPinInput").required = true;
+      } else if (role === "employee") {
+        idLabel.textContent = "एम्प्लॉई ID या रजिस्टर्ड मोबाइल नंबर";
+        idInput.placeholder = "एडमिन द्वारा दिया गया ID या फ़ोन";
+        pinGroup.classList.add("hidden");
+        document.getElementById("adminPinInput").required = false;
+      } else {
+        idLabel.textContent = "मोबाइल नंबर";
+        idInput.placeholder = "10 अंकों का मोबाइल नंबर";
+        pinGroup.classList.add("hidden");
+        document.getElementById("adminPinInput").required = false;
+      }
+    }
+
+    function getApprovedEmployees() {
+      try {
+        const raw = localStorage.getItem(APPROVED_EMPLOYEES_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function handlePortalLogin(e) {
+      e.preventDefault();
+      const role = document.getElementById("userRole").value;
+      const identifier = document.getElementById("identifierInput").value.trim();
+      const msg = document.getElementById("statusMsg");
+
+      // 1. एडमिन सत्यापन
+      if (role === "admin") {
+        const enteredPin = document.getElementById("adminPinInput").value.trim();
+        if (identifier.toLowerCase() === "admin" && enteredPin === ADMIN_SECRET_PIN) {
+          sessionStorage.setItem("sk_auth_role", "admin");
+          window.location.href = "admin.html";
+        } else {
+          showError("गलत एडमिन ID या पिन! प्रवेश निषेध।");
+        }
+        return;
+      }
+
+      // 2. कंपनी एम्प्लॉई सत्यापन (सिर्फ एडमिन द्वारा जोड़े गए स्टाफ को अनुमति)
+      if (role === "employee") {
+        const employees = getApprovedEmployees();
+        const staff = employees.find(emp => 
+          emp.active === true && 
+          (emp.phone === identifier || emp.id.toLowerCase() === identifier.toLowerCase())
+        );
+
+        if (staff) {
+          sessionStorage.setItem("sk_auth_role", "employee");
+          sessionStorage.setItem("sk_current_employee", JSON.stringify(staff));
+          window.location.href = "features-hub.html";
+        } else {
+          showError("आप कंपनी एम्प्लॉई लिस्ट में एक्टिव नहीं हैं। कृपया एडमिन से संपर्क करें।");
+        }
+        return;
+      }
+
+      // 3. सेवा लेने वाले (ग्राहक)
+      if (role === "seeker") {
+        sessionStorage.setItem("sk_auth_role", "seeker");
+        sessionStorage.setItem("sk_user_phone", identifier);
+        window.location.href = "seeker.html";
+        return;
+      }
+
+      // 4. सेवा देने वाले (वेंडर/पार्टनर)
+      if (role === "provider") {
+        sessionStorage.setItem("sk_auth_role", "provider");
+        sessionStorage.setItem("sk_user_phone", identifier);
+        window.location.href = "provider.html";
+        return;
+      }
+    }
+
+    function showError(text) {
+      const msg = document.getElementById("statusMsg");
+      msg.className = "msg err";
+      msg.textContent = text;
+      msg.style.display = "block";
+    }
+  </script>
 </body>
 </html>
