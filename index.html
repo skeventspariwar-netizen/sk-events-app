@@ -119,6 +119,59 @@
       margin-top: 10px;
     }
     .btn-submit:hover { background: var(--accent-hover); }
+
+    .forgot-wrap {
+      text-align: right;
+      margin-top: 8px;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+      text-decoration: underline;
+    }
+    .link-btn:hover { color: var(--accent-hover); }
+
+    .reset-box {
+      background: #0f1117;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .reset-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .reset-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .btn-secondary {
+      width: 100%;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-secondary:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
     .msg {
       margin-top: 12px;
       font-size: 13px;
@@ -156,10 +209,51 @@
       <div class="form-group">
         <label>पासवर्ड</label>
         <input type="password" id="loginPassword" placeholder="अपना पासवर्ड दर्ज करें" required />
+        <div class="forgot-wrap">
+          <button type="button" class="link-btn" onclick="openForgotPassword()">पासवर्ड भूल गए? (Forgot Password)</button>
+        </div>
       </div>
 
       <button type="submit" class="btn-submit">लॉगिन करें</button>
     </form>
+
+    <!-- 1B. पासवर्ड भूल गए / रीसेट सेक्शन -->
+    <div id="forgotSection" class="reset-box hidden">
+      <div class="reset-title">पासवर्ड रीसेट करें</div>
+      <p class="reset-hint">अपना रजिस्टर्ड मोबाइल नंबर या ईमेल दर्ज करें। यदि पैन नंबर याद है तो वह भी डालें, वरना खाली छोड़ दें।</p>
+
+      <div id="forgotStep1">
+        <div class="form-group">
+          <label>रजिस्टर्ड मोबाइल नंबर या ईमेल ID</label>
+          <input type="text" id="forgotIdentifier" placeholder="मोबाइल नंबर या example@gmail.com" />
+        </div>
+
+        <div class="form-group">
+          <label>पैन कार्ड नंबर (वैकल्पिक — यदि याद हो)</label>
+          <input type="text" id="forgotPan" maxlength="10" placeholder="PAN (जैसे ABCDE1234F)" />
+        </div>
+
+        <button type="button" class="btn-submit" onclick="verifyAccountForReset()">खाता खोजें व आगे बढ़ें</button>
+      </div>
+
+      <div id="forgotStep2" class="hidden">
+        <p class="reset-hint" id="matchedUserInfo" style="color: var(--success);"></p>
+
+        <div class="form-group">
+          <label>नया पासवर्ड बनाएं</label>
+          <input type="password" id="newResetPassword" placeholder="नया पासवर्ड दर्ज करें" />
+        </div>
+
+        <div class="form-group">
+          <label>नया पासवर्ड दोबारा दर्ज करें</label>
+          <input type="password" id="confirmResetPassword" placeholder="पासवर्ड की पुष्टि करें" />
+        </div>
+
+        <button type="button" class="btn-submit" onclick="saveNewPassword()">नया पासवर्ड सेव करें</button>
+      </div>
+
+      <button type="button" class="btn-secondary" onclick="closeForgotPassword()">← वापस लॉगिन पर जाएं</button>
+    </div>
 
     <!-- 2. रजिस्ट्रेशन फॉर्म (विस्तृत वेरिफिकेशन) -->
     <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
@@ -229,10 +323,12 @@
     };
 
     const USERS_STORAGE_KEY = "sk_registered_users_v1";
+    let matchedUserIndex = -1;
 
     function switchTab(mode) {
       const loginForm = document.getElementById("loginForm");
       const regForm = document.getElementById("registerForm");
+      const forgotSection = document.getElementById("forgotSection");
       const tabLogin = document.getElementById("tabLogin");
       const tabRegister = document.getElementById("tabRegister");
       const msg = document.getElementById("statusMsg");
@@ -240,15 +336,112 @@
 
       if (mode === "login") {
         loginForm.classList.remove("hidden");
+        forgotSection.classList.add("hidden");
         regForm.classList.add("hidden");
         tabLogin.classList.add("active");
         tabRegister.classList.remove("active");
       } else {
         loginForm.classList.add("hidden");
+        forgotSection.classList.add("hidden");
         regForm.classList.remove("hidden");
         tabRegister.classList.add("active");
         tabLogin.classList.remove("active");
       }
+    }
+
+    function openForgotPassword() {
+      matchedUserIndex = -1;
+      document.getElementById("loginForm").classList.add("hidden");
+      document.getElementById("registerForm").classList.add("hidden");
+      document.getElementById("forgotSection").classList.remove("hidden");
+      document.getElementById("forgotStep1").classList.remove("hidden");
+      document.getElementById("forgotStep2").classList.add("hidden");
+      document.getElementById("forgotIdentifier").value = document.getElementById("loginId").value.trim();
+      document.getElementById("forgotPan").value = "";
+      document.getElementById("newResetPassword").value = "";
+      document.getElementById("confirmResetPassword").value = "";
+      document.getElementById("statusMsg").style.display = "none";
+    }
+
+    function closeForgotPassword() {
+      matchedUserIndex = -1;
+      document.getElementById("forgotSection").classList.add("hidden");
+      document.getElementById("loginForm").classList.remove("hidden");
+      document.getElementById("statusMsg").style.display = "none";
+    }
+
+    function verifyAccountForReset() {
+      const identifier = document.getElementById("forgotIdentifier").value.trim().toLowerCase();
+      const panInput = document.getElementById("forgotPan").value.trim().toUpperCase();
+
+      if (!identifier) {
+        showMessage("कृपया अपना रजिस्टर्ड मोबाइल नंबर या ईमेल ID दर्ज करें।", true);
+        return;
+      }
+
+      if (identifier === ADMIN_CREDENTIALS.id) {
+        showMessage("एडमिन पासवर्ड कोड में निर्धारित है।", true);
+        return;
+      }
+
+      const users = getUsers();
+      const idx = users.findIndex(u =>
+        (u.phone && u.phone.toLowerCase() === identifier) ||
+        (u.email && u.email.toLowerCase() === identifier)
+      );
+
+      if (idx === -1) {
+        showMessage("इस मोबाइल नंबर या ईमेल से कोई खाता नहीं मिला।", true);
+        return;
+      }
+
+      const user = users[idx];
+      if (panInput && user.pan && user.pan.toUpperCase() !== panInput) {
+        showMessage("दर्ज किया गया पैन कार्ड नंबर इस खाते से मेल नहीं खाता।", true);
+        return;
+      }
+
+      matchedUserIndex = idx;
+      document.getElementById("matchedUserInfo").textContent =
+        `खाता मिल गया: ${user.name || "यूज़र"} (${user.phone || user.email})। अब नया पासवर्ड सेट करें।`;
+      document.getElementById("forgotStep1").classList.add("hidden");
+      document.getElementById("forgotStep2").classList.remove("hidden");
+      document.getElementById("statusMsg").style.display = "none";
+    }
+
+    function saveNewPassword() {
+      if (matchedUserIndex < 0) {
+        showMessage("पहले खाता सत्यापित करें।", true);
+        return;
+      }
+
+      const newPass = document.getElementById("newResetPassword").value.trim();
+      const confirmPass = document.getElementById("confirmResetPassword").value.trim();
+
+      if (!newPass) {
+        showMessage("कृपया नया पासवर्ड दर्ज करें।", true);
+        return;
+      }
+      if (newPass !== confirmPass) {
+        showMessage("दोनों पासवर्ड मेल नहीं खा रहे हैं। कृपया दोबारा जांचें।", true);
+        return;
+      }
+
+      const users = getUsers();
+      if (!users[matchedUserIndex]) {
+        showMessage("खाता अपडेट करने में समस्या आई। कृपया दोबारा कोशिश करें।", true);
+        return;
+      }
+
+      users[matchedUserIndex].password = newPass;
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+
+      const updatedPhoneOrEmail = users[matchedUserIndex].phone || users[matchedUserIndex].email || "";
+      document.getElementById("loginId").value = updatedPhoneOrEmail;
+      document.getElementById("loginPassword").value = newPass;
+
+      closeForgotPassword();
+      showMessage("नया पासवर्ड सफलतापूर्वक सेव हो गया है! आप अब लॉगिन कर सकते हैं।", false);
     }
 
     function getUsers() {
