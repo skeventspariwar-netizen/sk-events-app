@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SK Events — सुरक्षित पोर्टल</title> 
+  <title>SK Events — सुरक्षित पोर्टल</title>
   <link rel="manifest" href="/manifest.json" />
   <style>
     :root {
@@ -32,31 +32,31 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       width: 100%;
-      max-width: 460px;
-      padding: 28px 24px;
+      max-width: 450px;
+      padding: 22px 18px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.5);
     }
-    .brand { text-align: center; margin-bottom: 20px; }
+    .brand { text-align: center; margin-bottom: 14px; }
     .badge {
       display: inline-block;
       background: var(--accent);
       color: #111;
       font-weight: 800;
-      font-size: 16px;
-      padding: 6px 14px;
+      font-size: 14px;
+      padding: 5px 12px;
       border-radius: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    h1 { font-size: 20px; font-weight: 700; }
-    p.sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
-    
+    h1 { font-size: 18px; font-weight: 700; }
+    p.sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
     .tab-switch {
       display: flex;
       background: #0f1117;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 4px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       gap: 4px;
     }
     .tab-btn {
@@ -64,10 +64,10 @@
       background: transparent;
       color: var(--muted);
       border: none;
-      padding: 10px;
+      padding: 8px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
       transition: 0.2s;
     }
@@ -75,106 +75,181 @@
       background: var(--accent);
       color: #111;
     }
-    
-    .form-group { margin-bottom: 14px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .form-group { margin-bottom: 11px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     label {
       display: block;
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       font-weight: 500;
     }
-    input, select {
+    input, select, textarea {
       width: 100%;
       background: #0f1117;
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 11px 12px;
+      padding: 9px 11px;
       border-radius: 8px;
       font-size: 13px;
       outline: none;
     }
-    input:focus, select:focus { border-color: var(--accent); }
-    
-    .file-input-box {
-      border: 1px dashed var(--border);
-      padding: 10px;
-      border-radius: 8px;
-      text-align: center;
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    /* अतिरिक्त विवरण व साइड-पैनल के लिए 3-लाइन कॉम्पैक्ट ब्लॉक */
+    .compact-3line {
       background: #0f1117;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 11px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
     }
-    .file-input-box input[type="file"] { border: none; padding: 4px; }
-    
+    .compact-3line .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+    .compact-3line input,
+    .compact-3line .mini-file {
+      padding: 6px 8px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+    .compact-3line .mini-file {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .compact-3line .mini-file input[type="file"] {
+      border: none;
+      padding: 0;
+      width: 105px;
+      font-size: 10px;
+    }
+    .compact-3line .note-line {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* नीचे के त्वरित बटन (शेयर / कूपन / शिकायत / वॉलिट-नियम) */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .mini-btn {
+      background: #0f1117;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .side-drawer {
+      background: #0f1117;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .drawer-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .complaint-3line {
+      resize: none;
+      min-height: 66px;
+      max-height: 76px;
+      line-height: 1.35;
+      font-size: 12px;
+    }
+
+    .offer-strip {
+      background: rgba(245, 183, 0, 0.08);
+      border: 1px dashed rgba(245, 183, 0, 0.45);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
     .btn-submit {
       width: 100%;
       background: var(--accent);
       color: #111;
       border: none;
-      padding: 12px;
+      padding: 10px;
       border-radius: 10px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 6px;
     }
     .btn-submit:hover { background: var(--accent-hover); }
 
     .forgot-wrap {
       text-align: right;
-      margin-top: 8px;
+      margin-top: 5px;
     }
     .link-btn {
       background: none;
       border: none;
       color: var(--accent);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      padding: 4px 2px;
+      padding: 2px;
       text-decoration: underline;
-    }
-    .link-btn:hover { color: var(--accent-hover); }
-
-    .reset-box {
-      background: #0f1117;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 14px;
-    }
-    .reset-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-    .reset-hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 12px;
-      line-height: 1.4;
     }
     .btn-secondary {
       width: 100%;
       background: transparent;
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 10px;
+      padding: 8px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 7px;
     }
-    .btn-secondary:hover {
-      color: var(--text);
-      border-color: var(--accent);
-    }
+    .btn-secondary:hover { color: var(--text); border-color: var(--accent); }
 
     .msg {
-      margin-top: 12px;
-      font-size: 13px;
+      margin-top: 10px;
+      font-size: 12px;
       line-height: 1.4;
       text-align: center;
       display: none;
@@ -193,7 +268,6 @@
       <p class="sub" id="portalSub">लॉगिन करें या नया खाता बनाएं</p>
     </div>
 
-    <!-- टैब चयन (लॉगिन बनाम नया खाता) -->
     <div class="tab-switch">
       <button class="tab-btn active" id="tabLogin" type="button" onclick="switchTab('login')">लॉगिन</button>
       <button class="tab-btn" id="tabRegister" type="button" onclick="switchTab('register')">नया अकाउंट बनाएं</button>
@@ -210,7 +284,7 @@
         <label>पासवर्ड</label>
         <input type="password" id="loginPassword" placeholder="अपना पासवर्ड दर्ज करें" required />
         <div class="forgot-wrap">
-          <button type="button" class="link-btn" onclick="openForgotPassword()">पासवर्ड भूल गए? (Forgot Password)</button>
+          <button type="button" class="link-btn" onclick="openForgotPassword()">पासवर्ड भूल गए?</button>
         </div>
       </div>
 
@@ -218,111 +292,169 @@
     </form>
 
     <!-- 1B. पासवर्ड भूल गए / रीसेट सेक्शन -->
-    <div id="forgotSection" class="reset-box hidden">
-      <div class="reset-title">पासवर्ड रीसेट करें</div>
-      <p class="reset-hint">अपना रजिस्टर्ड मोबाइल नंबर या ईमेल दर्ज करें। यदि पैन नंबर याद है तो वह भी डालें, वरना खाली छोड़ दें।</p>
+    <div id="forgotSection" class="side-drawer hidden">
+      <div class="drawer-title">
+        <span>पासवर्ड रीसेट करें</span>
+        <button type="button" class="drawer-close" onclick="closeForgotPassword()">✕</button>
+      </div>
+      <p class="sub" style="margin-bottom:8px;">रजिस्टर्ड मोबाइल नंबर या ईमेल दर्ज करें (पैन वैकल्पिक है)।</p>
 
       <div id="forgotStep1">
         <div class="form-group">
-          <label>रजिस्टर्ड मोबाइल नंबर या ईमेल ID</label>
+          <label>मोबाइल नंबर या ईमेल ID</label>
           <input type="text" id="forgotIdentifier" placeholder="मोबाइल नंबर या example@gmail.com" />
         </div>
-
         <div class="form-group">
-          <label>पैन कार्ड नंबर (वैकल्पिक — यदि याद हो)</label>
-          <input type="text" id="forgotPan" maxlength="10" placeholder="PAN (जैसे ABCDE1234F)" />
+          <label>पैन नंबर (वैकल्पिक)</label>
+          <input type="text" id="forgotPan" maxlength="10" placeholder="PAN (वैकल्पिक)" />
         </div>
-
-        <button type="button" class="btn-submit" onclick="verifyAccountForReset()">खाता खोजें व आगे बढ़ें</button>
+        <button type="button" class="btn-submit" onclick="verifyAccountForReset()">खाता खोजें</button>
       </div>
 
       <div id="forgotStep2" class="hidden">
-        <p class="reset-hint" id="matchedUserInfo" style="color: var(--success);"></p>
-
+        <p class="sub" id="matchedUserInfo" style="color: var(--success); margin-bottom:8px;"></p>
         <div class="form-group">
-          <label>नया पासवर्ड बनाएं</label>
+          <label>नया पासवर्ड</label>
           <input type="password" id="newResetPassword" placeholder="नया पासवर्ड दर्ज करें" />
         </div>
-
         <div class="form-group">
-          <label>नया पासवर्ड दोबारा दर्ज करें</label>
-          <input type="password" id="confirmResetPassword" placeholder="पासवर्ड की पुष्टि करें" />
+          <label>पासवर्ड दोबारा दर्ज करें</label>
+          <input type="password" id="confirmResetPassword" placeholder="पुष्टि करें" />
         </div>
-
-        <button type="button" class="btn-submit" onclick="saveNewPassword()">नया पासवर्ड सेव करें</button>
+        <button type="button" class="btn-submit" onclick="saveNewPassword()">पासवर्ड सेव करें</button>
       </div>
 
-      <button type="button" class="btn-secondary" onclick="closeForgotPassword()">← वापस लॉगिन पर जाएं</button>
+      <button type="button" class="btn-secondary" onclick="closeForgotPassword()">← वापस लॉगिन</button>
     </div>
 
-    <!-- 2. रजिस्ट्रेशन फॉर्म (विस्तृत वेरिफिकेशन) -->
+    <!-- 2. रजिस्ट्रेशन फॉर्म -->
     <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
       <div class="grid-2">
         <div class="form-group">
-          <label>पहला नाम (First Name)</label>
+          <label>पहला नाम</label>
           <input type="text" id="regFirstName" placeholder="नाम" required />
         </div>
         <div class="form-group">
-          <label>उपनाम (Last Name)</label>
+          <label>उपनाम</label>
           <input type="text" id="regLastName" placeholder="उपनाम" required />
         </div>
       </div>
 
-      <div class="form-group">
-        <label>ईमेल ID (Gmail)</label>
-        <input type="email" id="regEmail" placeholder="example@gmail.com" required />
-      </div>
-
-      <div class="form-group">
-        <label>मोबाइल नंबर</label>
-        <input type="tel" id="regPhone" maxlength="10" placeholder="10 अंकों का नंबर" required />
+      <div class="grid-2">
+        <div class="form-group">
+          <label>मोबाइल नंबर</label>
+          <input type="tel" id="regPhone" maxlength="10" placeholder="10 अंकों का नंबर" required />
+        </div>
+        <div class="form-group">
+          <label>ईमेल ID</label>
+          <input type="email" id="regEmail" placeholder="example@gmail.com" required />
+        </div>
       </div>
 
       <div class="grid-2">
         <div class="form-group">
-          <label>आधार नंबर</label>
-          <input type="text" id="regAadhaar" maxlength="12" placeholder="12 अंकों का आधार" required />
+          <label>नया पासवर्ड</label>
+          <input type="password" id="regPassword" placeholder="पासवर्ड बनाएं" required />
         </div>
         <div class="form-group">
-          <label>पैन कार्ड नंबर</label>
-          <input type="text" id="regPan" maxlength="10" placeholder="PAN (ABCDE1234F)" required />
+          <label>भूमिका (Role)</label>
+          <select id="regRole" required>
+            <option value="seeker">ग्राहक (Seeker)</option>
+            <option value="provider">पार्टनर / वेंडर (Provider)</option>
+          </select>
         </div>
       </div>
 
-      <div class="form-group">
-        <label>पहचान हेतु लाइव सेल्फी / फोटो</label>
-        <div class="file-input-box">
-          <input type="file" id="regSelfie" accept="image/*" capture="user" required />
+      <!-- 3-लाइन कॉम्पैक्ट अतिरिक्त विवरण ब्लॉक -->
+      <div class="compact-3line" aria-label="अतिरिक्त विवरण">
+        <div class="row-3">
+          <input type="text" id="regReferralCode" placeholder="रेफरल / कूपन कोड (वैकल्पिक)" />
+          <input type="text" id="regPan" maxlength="10" placeholder="पैन नंबर (वैकल्पिक)" />
         </div>
+        <div class="row-3" style="margin-bottom: 4px;">
+          <input type="text" id="regAadhaar" maxlength="12" placeholder="आधार नंबर (वैकल्पिक)" />
+          <div class="mini-file">
+            <span>सेल्फी</span>
+            <input type="file" id="regSelfie" accept="image/*" capture="user" />
+          </div>
+        </div>
+        <div class="note-line">कूपन कोड से जुड़ने पर दोनों को लाभ व पहली बुकिंग पर विशेष छूट उपलब्ध।</div>
       </div>
 
-      <div class="form-group">
-        <label>नया पासवर्ड बनाएं</label>
-        <input type="password" id="regPassword" placeholder="कम से कम 6 अक्षर" required />
-      </div>
+      <button type="submit" class="btn-submit">खाता बनाएं</button>
+    </form>
 
+    <!-- त्वरित साइड-फीचर्स (शेयर व कूपन / शिकायत / वॉलिट व नियम) -->
+    <div class="quick-actions">
+      <button type="button" class="mini-btn" onclick="toggleDrawer('shareDrawer')">शेयर व कूपन</button>
+      <button type="button" class="mini-btn" onclick="toggleDrawer('complaintDrawer')">शिकायत (3 लाइन)</button>
+      <button type="button" class="mini-btn" onclick="toggleDrawer('sideWalletDrawer')">वॉलिट / नियम</button>
+    </div>
+
+    <!-- शेयर व रेफरल कूपन बॉक्स -->
+    <div id="shareDrawer" class="side-drawer hidden">
+      <div class="drawer-title">
+        <span>शेयर करें व कूपन लाभ पाएं</span>
+        <button type="button" class="drawer-close" onclick="closeAllDrawers()">✕</button>
+      </div>
+      <div class="offer-strip">
+        <strong>रेफरल लाभ:</strong> आपके कूपन कोड से लॉगिन करने पर <strong>भेजने वाले और जुड़ने वाले—दोनों</strong> को लाभ मिलेगा।<br />
+        <strong>पहली बुकिंग छूट:</strong> पहली बुकिंग पर <strong>सेवा लेने वाले और सेवा देने वाले</strong> दोनों को अच्छा डिस्काउंट मिलेगा।
+      </div>
       <div class="form-group">
-        <label>आप किस रूप में जुड़ना चाहते हैं?</label>
-        <select id="regRole" required>
-          <option value="seeker">सेवा लेने वाले (ग्राहक)</option>
-          <option value="provider">सेवा देने वाले (पार्टनर / वेंडर)</option>
+        <label>आपका रेफरल / कूपन कोड</label>
+        <input type="text" id="myReferralCode" value="SKEVENTS100" readonly />
+      </div>
+      <div class="grid-2">
+        <button type="button" class="mini-btn" style="padding:9px;" onclick="copyReferralCode()">कोड कॉपी करें</button>
+        <button type="button" class="mini-btn" style="padding:9px;" onclick="sharePortalApp()">ऐप शेयर करें</button>
+      </div>
+    </div>
+
+    <!-- 3-लाइन शिकायत (Complaint) बॉक्स -->
+    <div id="complaintDrawer" class="side-drawer hidden">
+      <div class="drawer-title">
+        <span>शिकायत दर्ज करें (3 लाइन)</span>
+        <button type="button" class="drawer-close" onclick="closeAllDrawers()">✕</button>
+      </div>
+      <div class="form-group">
+        <label>गंभीरता स्तर (ताकि टीम सही निर्णय ले सके)</label>
+        <select id="complaintSeverity">
+          <option value="सामान्य (Normal)">सामान्य (Normal)</option>
+          <option value="महत्वपूर्ण (High)">महत्वपूर्ण (High)</option>
+          <option value="अत्यंत गंभीर / तुरंत कार्रवाई (Critical)">अत्यंत गंभीर / तुरंत कार्रवाई (Critical)</option>
         </select>
       </div>
+      <div class="form-group">
+        <label>अपनी शिकायत लिखें (अधिकतम 3 लाइन)</label>
+        <textarea id="complaintText" class="complaint-3line" rows="3" maxlength="240" placeholder="लाइन 1: समस्या क्या हुई...&#10;लाइन 2: बुकिंग/प्रभाव क्या पड़ा...&#10;लाइन 3: आप क्या समाधान चाहते हैं..."></textarea>
+      </div>
+      <button type="button" class="btn-submit" onclick="submitComplaint()">शिकायत भेजें</button>
+    </div>
 
-      <button type="submit" class="btn-submit">वेरिफाई करें व खाता बनाएं</button>
-    </form>
+    <!-- वॉलिट व बुकिंग PDF नियम (साइड में) -->
+    <div id="sideWalletDrawer" class="side-drawer hidden">
+      <div class="drawer-title">
+        <span>वॉलिट व बुकिंग नियम (साइड)</span>
+        <button type="button" class="drawer-close" onclick="closeAllDrawers()">✕</button>
+      </div>
+      <p class="sub" style="line-height:1.5;">
+        वॉलिट व सेटलमेंट विवरण डैशबोर्ड/PDF में उपलब्ध रहेगा। बुकिंग पक्की होने पर अगले पक्ष को जाने वाली <strong>PDF</strong> में प्लेटफ़ॉर्म/सेवा शुल्क (15% लागू होने पर) स्पष्ट रूप से लिखित में दिखाया जाएगा, ताकि पहले से देखकर कोई गलत लाभ न उठा सके।
+      </p>
+    </div>
 
     <div id="statusMsg" class="msg"></div>
   </div>
 
   <script>
-    // एडमिन सीक्रेट क्रेडेंशियल (सिस्टम खुद पहचान करेगा)
     const ADMIN_CREDENTIALS = {
       id: "admin",
       pass: "7713"
     };
 
     const USERS_STORAGE_KEY = "sk_registered_users_v1";
+    const COMPLAINTS_STORAGE_KEY = "sk_complaints_v1";
+    const REFERRALS_STORAGE_KEY = "sk_referrals_v1";
     let matchedUserIndex = -1;
 
     function switchTab(mode) {
@@ -333,6 +465,7 @@
       const tabRegister = document.getElementById("tabRegister");
       const msg = document.getElementById("statusMsg");
       msg.style.display = "none";
+      closeAllDrawers();
 
       if (mode === "login") {
         loginForm.classList.remove("hidden");
@@ -349,8 +482,29 @@
       }
     }
 
+    function closeAllDrawers() {
+      ["shareDrawer", "complaintDrawer", "sideWalletDrawer", "forgotSection"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+    }
+
+    function toggleDrawer(drawerId) {
+      const target = document.getElementById(drawerId);
+      const wasHidden = target.classList.contains("hidden");
+      closeAllDrawers();
+      document.getElementById("statusMsg").style.display = "none";
+      if (wasHidden) {
+        target.classList.remove("hidden");
+      } else {
+        const isRegActive = document.getElementById("tabRegister").classList.contains("active");
+        document.getElementById(isRegActive ? "registerForm" : "loginForm").classList.remove("hidden");
+      }
+    }
+
     function openForgotPassword() {
       matchedUserIndex = -1;
+      closeAllDrawers();
       document.getElementById("loginForm").classList.add("hidden");
       document.getElementById("registerForm").classList.add("hidden");
       document.getElementById("forgotSection").classList.remove("hidden");
@@ -366,7 +520,8 @@
     function closeForgotPassword() {
       matchedUserIndex = -1;
       document.getElementById("forgotSection").classList.add("hidden");
-      document.getElementById("loginForm").classList.remove("hidden");
+      const isRegActive = document.getElementById("tabRegister").classList.contains("active");
+      document.getElementById(isRegActive ? "registerForm" : "loginForm").classList.remove("hidden");
       document.getElementById("statusMsg").style.display = "none";
     }
 
@@ -397,13 +552,13 @@
 
       const user = users[idx];
       if (panInput && user.pan && user.pan.toUpperCase() !== panInput) {
-        showMessage("दर्ज किया गया पैन कार्ड नंबर इस खाते से मेल नहीं खाता।", true);
+        showMessage("दर्ज किया गया पैन नंबर इस खाते से मेल नहीं खाता।", true);
         return;
       }
 
       matchedUserIndex = idx;
       document.getElementById("matchedUserInfo").textContent =
-        `खाता मिल गया: ${user.name || "यूज़र"} (${user.phone || user.email})। अब नया पासवर्ड सेट करें।`;
+        `खाता मिल गया: ${user.name || "यूज़र"} (${user.phone || user.email})। नया पासवर्ड सेट करें।`;
       document.getElementById("forgotStep1").classList.add("hidden");
       document.getElementById("forgotStep2").classList.remove("hidden");
       document.getElementById("statusMsg").style.display = "none";
@@ -423,13 +578,13 @@
         return;
       }
       if (newPass !== confirmPass) {
-        showMessage("दोनों पासवर्ड मेल नहीं खा रहे हैं। कृपया दोबारा जांचें।", true);
+        showMessage("दोनों पासवर्ड मेल नहीं खा रहे हैं।", true);
         return;
       }
 
       const users = getUsers();
       if (!users[matchedUserIndex]) {
-        showMessage("खाता अपडेट करने में समस्या आई। कृपया दोबारा कोशिश करें।", true);
+        showMessage("खाता अपडेट करने में समस्या आई।", true);
         return;
       }
 
@@ -441,7 +596,7 @@
       document.getElementById("loginPassword").value = newPass;
 
       closeForgotPassword();
-      showMessage("नया पासवर्ड सफलतापूर्वक सेव हो गया है! आप अब लॉगिन कर सकते हैं।", false);
+      showMessage("नया पासवर्ड सेव हो गया है! अब लॉगिन कर सकते हैं।", false);
     }
 
     function getUsers() {
@@ -458,14 +613,12 @@
       const idVal = document.getElementById("loginId").value.trim().toLowerCase();
       const passVal = document.getElementById("loginPassword").value.trim();
 
-      // 1. क्या यह एडमिन है? (सिस्टम खुद ऑटो-डिटेक्ट करेगा)
       if (idVal === ADMIN_CREDENTIALS.id && passVal === ADMIN_CREDENTIALS.pass) {
         sessionStorage.setItem("sk_auth_role", "admin");
         window.location.href = "admin.html";
         return;
       }
 
-      // 2. पंजीकृत ग्राहक या वेंडर की जांच
       const users = getUsers();
       const foundUser = users.find(u => (u.phone === idVal || u.email.toLowerCase() === idVal) && u.password === passVal);
 
@@ -489,6 +642,7 @@
       const lastName = document.getElementById("regLastName").value.trim();
       const email = document.getElementById("regEmail").value.trim();
       const phone = document.getElementById("regPhone").value.trim();
+      const referralCode = document.getElementById("regReferralCode").value.trim().toUpperCase();
       const aadhaar = document.getElementById("regAadhaar").value.trim();
       const pan = document.getElementById("regPan").value.trim().toUpperCase();
       const password = document.getElementById("regPassword").value.trim();
@@ -499,20 +653,14 @@
         showMessage("कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।", true);
         return;
       }
-      if (aadhaar.length !== 12) {
-        showMessage("कृपया सही 12 अंकों का आधार नंबर दर्ज करें।", true);
-        return;
-      }
-      if (!selfieFile) {
-        showMessage("पहचान सत्यापन के लिए सेल्फी अपलोड करना अनिवार्य है।", true);
-        return;
-      }
 
       const users = getUsers();
       if (users.some(u => u.phone === phone || u.email.toLowerCase() === email.toLowerCase())) {
-        showMessage("यह मोबाइल नंबर या ईमेल पहले से रजिस्टर्ड है। कृपया लॉगिन करें।", true);
+        showMessage("यह मोबाइल नंबर या ईमेल पहले से रजिस्टर्ड है। कृपया लॉगिन करें या 'पासवर्ड भूल गए?' से रीसेट करें।", true);
         return;
       }
+
+      const ownReferralCode = `SK${phone.slice(-4)}${Math.floor(10 + Math.random() * 89)}`;
 
       const newUser = {
         name: `${firstName} ${lastName}`,
@@ -522,17 +670,40 @@
         pan: pan,
         password: password,
         role: role,
-        hasSelfie: true,
+        referralCode: ownReferralCode,
+        usedReferralCode: referralCode || "",
+        referralBonusEligible: Boolean(referralCode),
+        firstBookingDiscountEligible: true,
+        pdfShowFeeClause: true,
+        hasSelfie: Boolean(selfieFile),
         createdAt: new Date().toISOString()
       };
 
       users.push(newUser);
       localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
 
+      if (referralCode) {
+        const refs = JSON.parse(localStorage.getItem(REFERRALS_STORAGE_KEY) || "[]");
+        refs.push({
+          referredByCode: referralCode,
+          newUserPhone: phone,
+          newUserRole: role,
+          bothPartiesBenefit: true,
+          firstBookingDiscount: true,
+          createdAt: new Date().toISOString()
+        });
+        localStorage.setItem(REFERRALS_STORAGE_KEY, JSON.stringify(refs));
+      }
+
       sessionStorage.setItem("sk_auth_role", role);
       sessionStorage.setItem("sk_user_session", JSON.stringify(newUser));
 
-      showMessage("अकाउंट सफलतापूर्वक बन गया! आपके पेज पर ले जाया जा रहा है...", false);
+      showMessage(
+        referralCode
+          ? `खाता बन गया! कूपन (${referralCode}) से दोनों को लाभ व पहली बुकिंग छूट लागू।`
+          : "अकाउंट सफलतापूर्वक बन गया! पहली बुकिंग छूट लागू। आगे ले जाया जा रहा है...",
+        false
+      );
 
       setTimeout(() => {
         if (role === "seeker") {
@@ -540,7 +711,46 @@
         } else {
           window.location.href = "provider.html";
         }
-      }, 1000);
+      }, 1100);
+    }
+
+    function copyReferralCode() {
+      const code = document.getElementById("myReferralCode").value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      showMessage(`कूपन कोड "${code}" कॉपी हो गया! भेजने व जुड़ने वाले दोनों को लाभ मिलेगा।`, false);
+    }
+
+    function sharePortalApp() {
+      const code = document.getElementById("myReferralCode").value;
+      const shareText = `SK Events पोर्टल से जुड़ें और कूपन कोड ${code} इस्तेमाल करें—हम दोनों को लाभ और पहली बुकिंग पर विशेष डिस्काउंट मिलेगा! ${window.location.origin}`;
+      if (navigator.share) {
+        navigator.share({ title: "SK Events", text: shareText, url: window.location.origin }).catch(() => {});
+      } else {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText).catch(() => {});
+        }
+        showMessage("शेयर संदेश कॉपी हो गया है—WhatsApp या अन्य ऐप पर भेज सकते हैं।", false);
+      }
+    }
+
+    function submitComplaint() {
+      const severity = document.getElementById("complaintSeverity").value;
+      const text = document.getElementById("complaintText").value.trim();
+      if (!text) {
+        showMessage("कृपया शिकायत का विवरण लिखें।", true);
+        return;
+      }
+      const list = JSON.parse(localStorage.getItem(COMPLAINTS_STORAGE_KEY) || "[]");
+      list.push({
+        severity: severity,
+        complaint: text,
+        createdAt: new Date().toISOString()
+      });
+      localStorage.setItem(COMPLAINTS_STORAGE_KEY, JSON.stringify(list));
+      document.getElementById("complaintText").value = "";
+      showMessage(`शिकायत (${severity}) दर्ज हो गई है—टीम गंभीरता के अनुसार निर्णय लेगी।`, false);
     }
 
     function showMessage(text, isError) {
