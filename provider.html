@@ -52,8 +52,8 @@
       color: #111;
       border: none;
       border-radius: 10px;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       font-size: 20px;
       font-weight: 800;
       cursor: pointer;
@@ -202,7 +202,7 @@
       top: 0;
       right: 0;
       width: 100%;
-      max-width: 360px;
+      max-width: 375px;
       height: 100vh;
       background: var(--card);
       border-left: 1px solid var(--border);
@@ -229,7 +229,21 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .avatar-preview {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: #1f2430;
     }
     .wallet-num {
       font-size: 24px;
@@ -317,6 +331,34 @@
       <button type="button" class="btn-outline" onclick="toggleProfileDrawer()">✕</button>
     </div>
 
+    <!-- 0. प्रोफ़ाइल व KYC अपडेट (फ़ोटो, आधार, पैन) -->
+    <div class="drawer-box">
+      <div class="box-title">प्रोफ़ाइल व KYC अपडेट करें</div>
+      <div class="avatar-row">
+        <img id="profilePhotoPreview" class="avatar-preview" alt="प्रोफ़ाइल फ़ोटो" />
+        <div style="flex:1;">
+          <label style="margin-bottom:3px;">प्रोफ़ाइल फ़ोटो / सेल्फी बदलें</label>
+          <input type="file" id="editProfilePhoto" accept="image/*" onchange="previewAndLoadPhoto(this)" style="padding:6px;font-size:11px;" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>पूरा नाम</label>
+        <input type="text" id="editFullName" placeholder="आपका नाम" />
+      </div>
+      <div class="form-group">
+        <label>आधार नंबर (12 अंक)</label>
+        <input type="text" id="editAadhaar" maxlength="12" placeholder="12 अंकों का आधार नंबर" />
+      </div>
+      <div class="form-group">
+        <label>पैन कार्ड नंबर (PAN)</label>
+        <input type="text" id="editPan" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase;" />
+      </div>
+
+      <button type="button" class="btn-primary" onclick="saveProfileKycUpdates()">प्रोफ़ाइल व KYC सेव करें</button>
+    </div>
+
+    <!-- 1. वॉलिट व पेमेंट विड्रॉल -->
     <div class="drawer-box">
       <div class="box-title">वॉलिट व पेमेंट विड्रॉल</div>
       <div style="font-size:11px;color:var(--muted);">कमाई व वॉलिट बैलेंस</div>
@@ -331,6 +373,7 @@
       <button type="button" class="btn-primary" onclick="submitWithdraw()">पेमेंट विड्रॉल करें</button>
     </div>
 
+    <!-- 2. शेयरिंग व कूपन कोड -->
     <div class="drawer-box">
       <div class="box-title">शेयर करें व कूपन लाभ पाएं</div>
       <p style="font-size:12px;color:#d1d5db;line-height:1.45;margin-bottom:8px;">
@@ -342,6 +385,7 @@
       <button type="button" class="btn-outline" style="width:100%;" onclick="shareAppWithCoupon()">कूपन व ऐप शेयर करें</button>
     </div>
 
+    <!-- 3. शिकायत बॉक्स (सिर्फ लिखकर / बोलकर / वीडियो) -->
     <div class="drawer-box">
       <div class="box-title">शिकायत भेजें</div>
       <div class="form-group">
@@ -370,7 +414,10 @@
     const WITHDRAWALS_KEY = "sk_withdrawals_v1";
     const APP_WALLET_KEY = "sk_app_cancellation_wallet_v1";
 
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect width='64' height='64' fill='%23262b37'/><text x='32' y='40' font-size='24' text-anchor='middle' fill='%23f5b700'>SK</text></svg>";
+
     let currentUser = null;
+    let pendingPhotoDataUrl = "";
 
     (function initProviderPage() {
       const role = sessionStorage.getItem("sk_auth_role");
@@ -379,14 +426,76 @@
         window.location.href = "index.html";
         return;
       }
-      currentUser = JSON.parse(raw);
+      const sessionUser = JSON.parse(raw);
+      const users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+      const freshUser = users.find(u => u.phone === sessionUser.phone) || sessionUser;
+      currentUser = freshUser;
+      sessionStorage.setItem("sk_user_session", JSON.stringify(currentUser));
+
+      populateProviderProfileUI();
+      refreshProviderWalletUI();
+      renderProviderOrders();
+    })();
+
+    function populateProviderProfileUI() {
       document.getElementById("topProviderName").textContent = currentUser.name || "पार्टनर";
       document.getElementById("drawerProviderName").textContent = currentUser.name || "SK पार्टनर";
       document.getElementById("drawerProviderMeta").textContent = `${currentUser.phone || ""} • वेंडर (Provider)`;
-      refreshProviderWalletUI();
+      document.getElementById("editFullName").value = currentUser.name || "";
+      document.getElementById("editAadhaar").value = currentUser.aadhaar || "";
+      document.getElementById("editPan").value = currentUser.pan || "";
+      document.getElementById("profilePhotoPreview").src = currentUser.profilePhoto || DEFAULT_AVATAR;
       document.getElementById("userCouponInput").value = currentUser.referralCode || "SKEVENTS100";
-      renderProviderOrders();
-    })();
+    }
+
+    function previewAndLoadPhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        pendingPhotoDataUrl = ev.target.result;
+        document.getElementById("profilePhotoPreview").src = pendingPhotoDataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileKycUpdates() {
+      const nameVal = document.getElementById("editFullName").value.trim();
+      const aadhaarVal = document.getElementById("editAadhaar").value.trim();
+      const panVal = document.getElementById("editPan").value.trim().toUpperCase();
+      const msg = document.getElementById("drawerMsg");
+
+      if (!nameVal) {
+        msg.style.color = "var(--danger)";
+        msg.textContent = "कृपया नाम दर्ज करें।";
+        return;
+      }
+      if (aadhaarVal && aadhaarVal.length !== 12) {
+        msg.style.color = "var(--danger)";
+        msg.textContent = "आधार नंबर 12 अंकों का होना चाहिए।";
+        return;
+      }
+      if (panVal && panVal.length !== 10) {
+        msg.style.color = "var(--danger)";
+        msg.textContent = "पैन कार्ड नंबर 10 अक्षरों/अंकों का होना चाहिए।";
+        return;
+      }
+
+      currentUser.name = nameVal;
+      currentUser.aadhaar = aadhaarVal;
+      currentUser.pan = panVal;
+      if (pendingPhotoDataUrl) {
+        currentUser.profilePhoto = pendingPhotoDataUrl;
+        pendingPhotoDataUrl = "";
+      }
+      currentUser.updatedAt = new Date().toISOString();
+
+      syncUserStorage();
+      populateProviderProfileUI();
+
+      msg.style.color = "var(--success)";
+      msg.textContent = "प्रोफ़ाइल फ़ोटो, आधार और पैन विवरण सफलतापूर्वक अपडेट हो गए हैं!";
+    }
 
     function refreshProviderWalletUI() {
       document.getElementById("walletBalanceDisplay").textContent = `₹${Number(currentUser.walletBalance || 0)}`;
@@ -410,8 +519,10 @@
       const idx = users.findIndex(u => u.phone === currentUser.phone);
       if (idx !== -1) {
         users[idx] = currentUser;
-        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      } else {
+        users.push(currentUser);
       }
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
     }
 
     function addToAppWallet(amount, meta) {
@@ -609,7 +720,6 @@
       renderProviderOrders();
     }
 
-    // PDF में ऐप का आंतरिक वॉलिट/अमाउंट विवरण नहीं दिखाया जाता; नीचे नियम, रूल्स और रेगुलेशन के पेज जुड़ते हैं
     function openProviderPdf(bookingId) {
       const allBookings = JSON.parse(localStorage.getItem(BOOKINGS_KEY) || "[]");
       const b = allBookings.find(item => item.id === bookingId);
