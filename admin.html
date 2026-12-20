@@ -2,303 +2,171 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SK Events — एडमिन एम्प्लॉई प्रबंधन</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>Admin Panel — SK Events Pariwar</title>
   <style>
-    :root {
-      --bg: #0b0d11;
-      --card: #151821;
-      --accent: #f5b700;
-      --accent-hover: #d9a300;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --border: #262b37;
-      --danger: #ef4444;
-      --success: #22c55e;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 18px; }
-    .wrap { max-width: 980px; margin: 0 auto; }
-    header {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
-    .badge {
-      background: var(--accent); color: #111; font-weight: 800;
-      padding: 6px 12px; border-radius: 8px; font-size: 14px;
-    }
-    h1 { font-size: 20px; }
-    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
-    .btn {
-      background: var(--accent); color: #111; border: none; padding: 10px 14px;
-      border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer;
-    }
-    .btn:hover { background: var(--accent-hover); }
-    .btn-ghost {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
-      padding: 9px 12px; border-radius: 9px; font-size: 13px; cursor: pointer;
-    }
-    .btn-small {
-      padding: 6px 10px; font-size: 12px; border-radius: 7px; border: none;
-      cursor: pointer; font-weight: 600;
-    }
-    .btn-edit { background: #3b82f6; color: #fff; }
-    .btn-toggle { background: #374151; color: #fff; }
-    .btn-del { background: var(--danger); color: #fff; }
-
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 20px; margin-bottom: 20px;
-    }
-    .card h2 { font-size: 17px; margin-bottom: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    input, select {
-      width: 100%; background: #0f1117; border: 1px solid var(--border);
-      color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 13px;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
-
-    .share-box {
-      margin-top: 14px; background: #0f1117; border: 1px solid var(--success);
-      border-radius: 10px; padding: 12px; display: none; font-size: 13px; line-height: 1.5;
-    }
-    .list-item {
-      background: #0f1117; border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between;
-      align-items: flex-start; flex-wrap: wrap; gap: 12px;
-    }
-    .item-meta { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
-    .status-ok { color: var(--success); font-weight: 700; }
-    .status-off { color: var(--danger); font-weight: 700; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    :root { --bg:#0B0B0E; --grad:radial-gradient(circle at top,#241d0b 0%,#0B0B0E 62%); --card:#141318; --el:#1B1A20; --gold:#D5AA36; --gb:#F7EDCB; --bd:rgba(213,170,54,.35); --bds:rgba(255,255,255,.12); --txt:#F4F2EC; --mut:#A39E93; --ok:#4ade80; --bad:#f87171; }
+    body.light-theme { --bg:#F8F6F1; --grad:radial-gradient(circle at top,#f4e7c1 0%,#F8F6F1 62%); --card:#fff; --el:#FAF8F4; --gold:#B88C1E; --gb:#725013; --bd:rgba(184,140,30,.38); --bds:#E5DEC9; --txt:#171614; --mut:#6E675C; --ok:#15803d; --bad:#dc2626; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; min-height:100dvh; background:var(--grad); background-color:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-size:15px; line-height:1.45; overflow-x:hidden; }
+    .hidden { display:none !important; }
+    .topbar { position:sticky; top:0; z-index:99; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--bd); }
+    .brand { font-weight:800; color:var(--gb); text-decoration:none; font-size:15px; }
+    .ctl { background:var(--card); color:var(--txt); border:1px solid var(--bd); border-radius:9px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer; }
+    .wrap { max-width:720px; margin:0 auto; padding:12px 14px calc(32px + env(safe-area-inset-bottom,0px)); }
+    .card { background:var(--card); border:1px solid var(--bds); border-radius:14px; padding:15px; margin:11px 0; }
+    .gold-card { border-color:var(--bd); }
+    .gb { color:var(--gb); } .gold { color:var(--gold); } .mut { color:var(--mut); } .mono { font-family:ui-monospace,Menlo,monospace; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .g2 { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    @media (max-width:520px) { .g2 { grid-template-columns:1fr; } }
+    label { display:block; font-size:12px; font-weight:600; color:var(--mut); margin-top:8px; }
+    input { width:100%; padding:10px 12px; margin-top:4px; background:var(--el); color:var(--txt); border:1px solid var(--bds); border-radius:10px; font-size:14px; outline:none; }
+    .btn { width:100%; border:none; border-radius:10px; padding:11px 14px; margin-top:10px; background:var(--gold); color:#11100C; font-weight:700; font-size:14px; cursor:pointer; }
+    .btn-g { background:#15803d; color:#fff; }
+    .btn-d { background:transparent; color:var(--bad); border:1px solid color-mix(in srgb,var(--bad) 45%,transparent); }
+    .btn-sm { width:auto; margin-top:0; padding:7px 11px; font-size:12px; }
+    .item { background:var(--el); border:1px solid var(--bds); border-radius:10px; padding:11px; margin-top:8px; font-size:13px; }
+    .badge { font-size:11px; font-weight:700; text-transform:uppercase; }
+    .toast { position:fixed; bottom:calc(16px + env(safe-area-inset-bottom,0px)); left:50%; transform:translateX(-50%); background:#171614; color:#F7EDCB; border:1px solid var(--gold); border-radius:10px; padding:10px 16px; font-size:13px; font-weight:600; z-index:999; max-width:92vw; text-align:center; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <span class="badge">ADMIN</span>
-        <h1 style="display:inline-block; margin-left:8px;">एम्प्लॉई रिकॉर्ड व अनुमति पैनल</h1>
-        <p class="sub">यहाँ जोड़े गए एम्प्लॉई ही अपने नाम और Employee ID से हाज़िरी लॉगिन कर पाएंगे</p>
-      </div>
-      <button class="btn-ghost" type="button" onclick="logoutAdmin()">लॉगआउट / बाहर निकलें</button>
-    </header>
+  <header class="topbar">
+    <a class="brand" href="./index.html">← होम · Admin</a>
+    <button type="button" class="ctl" id="themeBtn" onclick="toggleTheme()">Light</button>
+  </header>
 
-    <div class="card">
-      <h2 id="formHeading">नया एम्प्लॉई जोड़ें / विवरण सुधारें</h2>
-      <form id="empForm" onsubmit="saveEmployee(event)">
-        <input type="hidden" id="editIndex" value="-1" />
+  <main class="wrap">
+    <section id="lockBox" class="card gold-card">
+      <h1 class="gb" style="margin:0 0 6px; font-size:18px;" id="authTitle">एडमिन सुरक्षा लॉक</h1>
+      <p class="mut" style="font-size:12px; margin:0 0 8px;">पहली बार अपना सुरक्षित पासकोड सेट करें (6+ अक्षर)। 5 गलत प्रयास पर 15 मिनट लॉक।</p>
+      <input type="password" id="p1" placeholder="Admin पासकोड" maxlength="64" />
+      <input type="password" id="p2" class="hidden" placeholder="पासकोड दोबारा दर्ज करें" maxlength="64" />
+      <button type="button" class="btn" onclick="unlock()">अनलॉक करें</button>
+    </section>
 
-        <div class="grid-3">
-          <div class="form-group">
-            <label>एम्प्लॉई का पूरा नाम *</label>
-            <input type="text" id="empName" placeholder="जैसे: गजेंद्र सिंह" required />
-          </div>
-          <div class="form-group">
-            <label>Employee ID *</label>
-            <input type="text" id="empId" placeholder="जैसे: EMP101" required />
-          </div>
-          <div class="form-group">
-            <label>मोबाइल नंबर *</label>
-            <input type="tel" id="empPhone" maxlength="10" placeholder="10 अंकों का नंबर" required />
-          </div>
+    <div id="adminBody" class="hidden">
+      <section class="card gold-card">
+        <div class="row"><h2 class="gb" style="margin:0; font-size:17px;">व्यापार, WhatsApp व UPI सेटिंग्स</h2><button type="button" class="ctl" onclick="lock()">लॉक</button></div>
+        <label>बिजनेस नाम</label><input type="text" id="sBiz" maxlength="80" />
+        <label>WhatsApp नंबर (91 सहित, जैसे 9198XXXXXXXX)</label><input type="tel" id="sWa" maxlength="15" />
+        <div class="g2">
+          <div><label>आधिकारिक UPI ID</label><input type="text" id="sUpi" placeholder="name@okaxis" maxlength="80" /></div>
+          <div><label>UPI नाम</label><input type="text" id="sUpiName" maxlength="80" /></div>
         </div>
+        <label>सपोर्ट ईमेल</label><input type="email" id="sEmail" maxlength="120" />
+        <button type="button" class="btn" onclick="saveSet()">सेटिंग्स सेव करें</button>
+      </section>
 
-        <div class="grid-3">
-          <div class="form-group">
-            <label>आधार नंबर *</label>
-            <input type="text" id="empAadhaar" maxlength="12" placeholder="12 अंकों का आधार" required />
-          </div>
-          <div class="form-group">
-            <label>पैन कार्ड नंबर *</label>
-            <input type="text" id="empPan" maxlength="10" placeholder="ABCDE1234F" required />
-          </div>
-          <div class="form-group">
-            <label>पद / काम *</label>
-            <input type="text" id="empRole" placeholder="जैसे: फील्ड स्टाफ / साउंड टीम" required />
-          </div>
+      <section class="card">
+        <h3 class="gb" style="margin:0 0 6px; font-size:16px;">वॉलेट बैलेंस (Admin Verified)</h3>
+        <div style="display:flex; gap:8px;">
+          <input type="number" id="wVal" min="0" style="margin:0;" />
+          <button type="button" class="btn btn-sm" onclick="setWallet()">अपडेट</button>
         </div>
+      </section>
 
-        <div class="grid-3">
-          <div class="form-group">
-            <label>बैंक खाता नंबर *</label>
-            <input type="text" id="empBankAcc" placeholder="बैंक अकाउंट नंबर" required />
-          </div>
-          <div class="form-group">
-            <label>IFSC कोड *</label>
-            <input type="text" id="empIfsc" placeholder="जैसे: SBIN0001234" required />
-          </div>
-          <div class="form-group">
-            <label>बैंक डायरी / पासबुक विवरण *</label>
-            <input type="text" id="empBankDiary" placeholder="बैंक का नाम व शाखा/डायरी विवरण" required />
-          </div>
-        </div>
+      <section class="card">
+        <div class="row"><h3 class="gb" style="margin:0; font-size:16px;">70% एडवांस UTR सत्यापन</h3><button type="button" class="ctl" onclick="exportCsv()">CSV डाउनलोड</button></div>
+        <div id="bkList"></div>
+      </section>
 
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
-          <button type="submit" class="btn" id="saveEmpBtn">एम्प्लॉई सेव करें</button>
-          <button type="button" class="btn-ghost" onclick="resetForm()">फ़ॉर्म साफ़ करें</button>
-        </div>
-      </form>
+      <section class="card">
+        <h3 class="gb" style="margin:0 0 6px; font-size:16px;">पार्टनर KYC सत्यापन</h3>
+        <div id="kycList"></div>
+      </section>
 
-      <div id="empShareBox" class="share-box"></div>
+      <section class="card">
+        <h3 class="gb" style="margin:0 0 6px; font-size:16px;">शिकायत समाधान</h3>
+        <div id="cmpList"></div>
+      </section>
     </div>
+  </main>
 
-    <div class="card">
-      <h2>पंजीकृत कंपनी एम्प्लॉई सूची</h2>
-      <div id="empList"></div>
-    </div>
-  </div>
-
+  <div id="toast" class="toast hidden"></div>
   <script>
-    // सुरक्षा जांच: बिना एडमिन लॉगिन के यह पेज न खुले
-    if (sessionStorage.getItem("sk_auth_role") !== "admin") {
-      window.location.href = "index.html";
+    const KEY = 'sk_events_pariwar_merged_v1';
+    function def() { return { theme:'dark', wallet:0, settings:{ bizName:'SK Events Pariwar', wa:'', upi:'', upiName:'SK Events Pariwar', email:'skeventspariwar@gmail.com' }, adminHash:'', adminSalt:'', adminFails:0, adminLockUntil:0, providers:[], bookings:[], complaints:[] }; }
+    function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); return p ? { ...def(), ...p, settings:{ ...def().settings, ...(p.settings||{}) } } : def(); } catch { return def(); } }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+    function inr(n) { return '₹ ' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
+    function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 3000); }
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
-
-    const APPROVED_EMPLOYEES_KEY = "sk_approved_employees_v1";
-
-    function getEmployees() {
-      try {
-        const raw = localStorage.getItem(APPROVED_EMPLOYEES_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
+    let S = load(), open = false;
+    function applyTheme() { document.body.classList.toggle('light-theme', S.theme === 'light'); document.getElementById('themeBtn').textContent = S.theme === 'light' ? 'Dark' : 'Light'; }
+    function toggleTheme() { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); applyTheme(); }
+    function renderGate() {
+      document.getElementById('lockBox').classList.toggle('hidden', open);
+      document.getElementById('adminBody').classList.toggle('hidden', !open);
+      if (open) { renderBody(); return; }
+      const first = !S.adminHash;
+      document.getElementById('authTitle').textContent = first ? 'पहली बार एडमिन पासकोड सेट करें' : 'एडमिन अनलॉक करें';
+      document.getElementById('p2').classList.toggle('hidden', !first);
+      document.getElementById('p1').value = ''; document.getElementById('p2').value = '';
+    }
+    async function unlock() {
+      if (S.adminLockUntil && Date.now() < S.adminLockUntil) { toast('बहुत बार गलत पासकोड — 15 मिनट बाद प्रयास करें।'); return; }
+      const a = document.getElementById('p1').value.trim();
+      if (!S.adminHash) {
+        const b = document.getElementById('p2').value.trim();
+        if (a.length < 6 || a !== b) { toast('कम से कम 6 अक्षर और दोनों पासकोड समान रखें।'); return; }
+        const rnd = new Uint8Array(16); crypto.getRandomValues(rnd);
+        S.adminSalt = Array.from(rnd).map(x => x.toString(16).padStart(2, '0')).join('');
+        S.adminHash = await sha256(S.adminSalt + ':' + a); S.adminFails = 0; save(); open = true; renderGate(); toast('पासकोड सेट हो गया!'); return;
       }
+      if ((await sha256(S.adminSalt + ':' + a)) === S.adminHash) { S.adminFails = 0; S.adminLockUntil = 0; save(); open = true; renderGate(); toast('अनलॉक हो गया।'); }
+      else { S.adminFails = (S.adminFails || 0) + 1; if (S.adminFails >= 5) { S.adminLockUntil = Date.now() + 900000; S.adminFails = 0; } save(); toast('गलत पासकोड!'); }
     }
-
-    function setEmployees(list) {
-      localStorage.setItem(APPROVED_EMPLOYEES_KEY, JSON.stringify(list));
+    function lock() { open = false; renderGate(); }
+    function renderBody() {
+      document.getElementById('sBiz').value = S.settings.bizName || '';
+      document.getElementById('sWa').value = S.settings.wa || '';
+      document.getElementById('sUpi').value = S.settings.upi || '';
+      document.getElementById('sUpiName').value = S.settings.upiName || '';
+      document.getElementById('sEmail').value = S.settings.email || '';
+      document.getElementById('wVal').value = S.wallet || 0;
+      document.getElementById('bkList').innerHTML = (S.bookings || []).map(b =>
+        '<div class="item"><div class="row"><strong class="mono">' + esc(b.invoice) + '</strong><span class="badge">' + esc(b.payStatus) + ' · ' + esc(b.status) + '</span></div>' +
+        '<div>' + esc(b.pkg) + ' — ' + inr(b.total) + ' (70% Adv: ' + inr(b.advReq) + ')</div>' +
+        (b.utr ? '<div class="mono gold" style="font-size:12px;">UTR: ' + esc(b.utr) + '</div>' : '') +
+        '<div style="display:flex; gap:6px; margin-top:6px;">' +
+        '<button type="button" class="btn btn-g btn-sm" onclick="vPay(\'' + esc(b.id) + '\',true)">Verify &amp; Confirm</button>' +
+        '<button type="button" class="btn btn-d btn-sm" onclick="vPay(\'' + esc(b.id) + '\',false)">Reject</button></div></div>'
+      ).join('') || '<p class="mut" style="font-size:12px;">कोई बुकिंग नहीं।</p>';
+      document.getElementById('kycList').innerHTML = (S.providers || []).map(p =>
+        '<div class="item"><div class="row"><strong>' + esc(p.firm) + '</strong><span class="badge">' + esc(p.kycStatus) + '</span></div>' +
+        '<div class="mut" style="font-size:12px;">' + esc(p.city) + ' · ' + esc(p.docType) + ': ' + esc(p.docNo) + '</div>' +
+        '<div style="display:flex; gap:6px; margin-top:6px;">' +
+        '<button type="button" class="btn btn-g btn-sm" onclick="vKyc(\'' + esc(p.id) + '\',true)">Verify KYC</button>' +
+        '<button type="button" class="btn btn-d btn-sm" onclick="vKyc(\'' + esc(p.id) + '\',false)">Reject</button></div></div>'
+      ).join('') || '<p class="mut" style="font-size:12px;">कोई KYC अनुरोध नहीं।</p>';
+      document.getElementById('cmpList').innerHTML = (S.complaints || []).map(c =>
+        '<div class="item"><div class="row"><strong class="mono">' + esc(c.ticket) + '</strong><span class="badge">' + esc(c.status) + '</span></div><div>' + esc(c.text) + '</div>' +
+        '<div style="display:flex; gap:6px; margin-top:6px;"><input type="text" id="r_' + esc(c.id) + '" value="' + esc(c.reply) + '" placeholder="जवाब..." style="margin:0;" /><button type="button" class="btn btn-sm" onclick="rCmp(\'' + esc(c.id) + '\')">हल करें</button></div></div>'
+      ).join('') || '<p class="mut" style="font-size:12px;">कोई शिकायत नहीं।</p>';
     }
-
-    function saveEmployee(e) {
-      e.preventDefault();
-      const idx = parseInt(document.getElementById("editIndex").value, 10);
-      const name = document.getElementById("empName").value.trim();
-      const id = document.getElementById("empId").value.trim();
-      const phone = document.getElementById("empPhone").value.trim();
-      const aadhaar = document.getElementById("empAadhaar").value.trim();
-      const pan = document.getElementById("empPan").value.trim().toUpperCase();
-      const role = document.getElementById("empRole").value.trim();
-      const bankAcc = document.getElementById("empBankAcc").value.trim();
-      const ifsc = document.getElementById("empIfsc").value.trim().toUpperCase();
-      const bankDiary = document.getElementById("empBankDiary").value.trim();
-
-      const list = getEmployees();
-      const record = {
-        name,
-        id,
-        phone,
-        aadhaar,
-        pan,
-        role,
-        bankAcc,
-        ifsc,
-        bankDiary,
-        active: idx >= 0 && list[idx] ? list[idx].active : true
-      };
-
-      if (idx >= 0 && list[idx]) {
-        list[idx] = record;
-      } else {
-        list.push(record);
-      }
-
-      setEmployees(list);
-      renderEmployees();
-
-      const shareBox = document.getElementById("empShareBox");
-      shareBox.style.display = "block";
-      shareBox.innerHTML =
-        `<strong>एम्प्लॉई सेव हो गया!</strong><br>` +
-        `एम्प्लॉई को देने की जानकारी — <strong>नाम:</strong> ${name} | <strong>Employee ID:</strong> ${id}<br>` +
-        `<span style="color:#9ca3af;">वह इन्हीं नाम और Employee ID से लॉगिन करके हाज़िरी पेज खोल सकेगा।</span>`;
-
-      resetForm();
+    function saveSet() {
+      S.settings = { bizName:document.getElementById('sBiz').value.trim() || 'SK Events Pariwar', wa:document.getElementById('sWa').value.replace(/\D/g, ''), upi:document.getElementById('sUpi').value.trim(), upiName:document.getElementById('sUpiName').value.trim() || 'SK Events Pariwar', email:document.getElementById('sEmail').value.trim() || 'skeventspariwar@gmail.com' };
+      save(); toast('सेटिंग्स सेव हो गईं!');
     }
-
-    function editEmployee(index) {
-      const list = getEmployees();
-      const emp = list[index];
-      if (!emp) return;
-
-      document.getElementById("editIndex").value = index;
-      document.getElementById("empName").value = emp.name || "";
-      document.getElementById("empId").value = emp.id || "";
-      document.getElementById("empPhone").value = emp.phone || "";
-      document.getElementById("empAadhaar").value = emp.aadhaar || "";
-      document.getElementById("empPan").value = emp.pan || "";
-      document.getElementById("empRole").value = emp.role || "";
-      document.getElementById("empBankAcc").value = emp.bankAcc || "";
-      document.getElementById("empIfsc").value = emp.ifsc || "";
-      document.getElementById("empBankDiary").value = emp.bankDiary || "";
-      document.getElementById("formHeading").textContent = "एम्प्लॉई विवरण सुधारें";
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function setWallet() { const v = Number(document.getElementById('wVal').value); if (Number.isFinite(v) && v >= 0) { S.wallet = v; save(); toast('वॉलेट अपडेट: ' + inr(v)); } }
+    function vPay(id, ok) { const b = S.bookings.find(x => x.id === id); if (!b) return; b.payStatus = ok ? 'verified' : 'rejected'; b.advPaid = ok ? b.advReq : 0; b.status = ok ? 'confirmed' : 'pending'; save(); renderBody(); toast(ok ? '70% एडवांस Verified!' : 'Rejected.'); }
+    function vKyc(id, ok) { const p = S.providers.find(x => x.id === id); if (!p) return; p.kycStatus = ok ? 'verified' : 'rejected'; save(); renderBody(); toast(ok ? 'KYC Verified!' : 'KYC Rejected.'); }
+    function rCmp(id) { const c = S.complaints.find(x => x.id === id); if (!c) return; c.reply = document.getElementById('r_' + id).value.trim(); c.status = 'resolved'; save(); renderBody(); toast('शिकायत हल।'); }
+    function exportCsv() {
+      const rows = [['Invoice','Package','Date','Location','Total','AdvReq','AdvPaid','PayStatus','UTR','Status']];
+      (S.bookings || []).forEach(b => rows.push([b.invoice, '"' + b.pkg.replace(/"/g,'""') + '"', b.date, '"' + b.location.replace(/"/g,'""') + '"', b.total, b.advReq, b.advPaid, b.payStatus, b.utr, b.status]));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(',')).join('\n')], { type:'text/csv;charset=utf-8;' })); a.download = 'sk-events-bookings.csv'; a.click();
     }
-
-    function toggleActive(index) {
-      const list = getEmployees();
-      if (!list[index]) return;
-      list[index].active = !list[index].active;
-      setEmployees(list);
-      renderEmployees();
-    }
-
-    function deleteEmployee(index) {
-      const list = getEmployees();
-      if (!list[index]) return;
-      list.splice(index, 1);
-      setEmployees(list);
-      renderEmployees();
-    }
-
-    function resetForm() {
-      document.getElementById("empForm").reset();
-      document.getElementById("editIndex").value = "-1";
-      document.getElementById("formHeading").textContent = "नया एम्प्लॉई जोड़ें / विवरण सुधारें";
-    }
-
-    function renderEmployees() {
-      const list = getEmployees();
-      const container = document.getElementById("empList");
-
-      if (!list.length) {
-        container.innerHTML = `<p class="sub">अभी कोई एम्प्लॉई नहीं जोड़ा गया है।</p>`;
-        return;
-      }
-
-      container.innerHTML = list.map((emp, i) => `
-        <div class="list-item">
-          <div>
-            <strong>${emp.name}</strong> (${emp.id}) —
-            <span class="${emp.active ? "status-ok" : "status-off"}">
-              ${emp.active ? "Active (हाज़िरी चालू)" : "Inactive (बंद)"}
-            </span>
-            <div class="item-meta">
-              पद: ${emp.role || "-"} | फ़ोन: ${emp.phone || "-"}<br>
-              आधार: ${emp.aadhaar || "-"} | पैन: ${emp.pan || "-"}<br>
-              बैंक खाता: ${emp.bankAcc || "-"} | IFSC: ${emp.ifsc || "-"} | डायरी: ${emp.bankDiary || "-"}
-            </div>
-          </div>
-          <div class="actions">
-            <button class="btn-small btn-edit" type="button" onclick="editEmployee(${i})">सुधारें</button>
-            <button class="btn-small btn-toggle" type="button" onclick="toggleActive(${i})">
-              ${emp.active ? "बंद करें" : "चालू करें"}
-            </button>
-            <button class="btn-small btn-del" type="button" onclick="deleteEmployee(${i})">हटाएं</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function logoutAdmin() {
-      sessionStorage.removeItem("sk_auth_role");
-      window.location.href = "index.html";
-    }
-
-    renderEmployees();
+    applyTheme(); renderGate();
   </script>
 </body>
 </html>
