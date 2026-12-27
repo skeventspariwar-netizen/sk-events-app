@@ -550,12 +550,13 @@
         '<div class="mut" style="font-size:12px;">' + esc(pk.cat || pk.category || '') + ' · ' + esc(pk.label || (inr(pk.price || pk.basePrice || pk.base || 0))) + (pk.mediaCount ? ' · ' + pk.mediaCount + ' मीडिया' : (pk.hasVideo ? ' · वीडियो संलग्न' : '')) + '</div></div>'
       ).join('') || '<p class="mut" style="font-size:12px;">कोई कस्टम पैकेज नहीं।</p>';
 
-      document.getElementById('trkList').innerHTML = (S.tracking || []).map(u =>
-        '<div class="item"><div class="row"><strong>' + esc(u.unitName || u.unit || 'Dispatch') + '</strong>' +
-        '<select style="width:auto; margin:0; padding:5px 8px; font-size:12px;" onchange="setTrkStage(\'' + safeId(u.id) + '\',this.value)">' +
-        ['packed','dispatched','en_route','arrived','setup_done'].map(s => '<option value="' + s + '"' + (u.stage === s ? ' selected' : '') + '>' + s + '</option>').join('') +
-        '</select></div><div class="mut" style="font-size:12px;">' + esc(u.driverName || '') + ' · ' + esc(u.vehicleNo || u.vehicle || '') + ' · ' + esc(u.locationLabel || u.location || '') + '</div></div>'
-      ).join('') || '<p class="mut" style="font-size:12px;">कोई ट्रैकिंग यूनिट नहीं।</p>';
+      document.getElementById('trkList').innerHTML = (S.tracking || []).map(u => {
+        const curStage = String(u.stage || 'packed').toLowerCase().replace(/\s+/g, '_');
+        return '<div class="item"><div class="row"><strong>' + esc(u.unitName || u.unit || 'Dispatch') + '</strong>' +
+          '<select style="width:auto; margin:0; padding:5px 8px; font-size:12px;" onchange="setTrkStage(\'' + safeId(u.id) + '\',this.value)">' +
+          ['packed','dispatched','en_route','arrived','setup_done'].map(s => '<option value="' + s + '"' + (curStage === s ? ' selected' : '') + '>' + s + '</option>').join('') +
+          '</select></div><div class="mut" style="font-size:12px;">' + esc(u.driverName || '') + (u.driverPhone ? ' · ' + esc(u.driverPhone) : '') + ' · ' + esc(u.vehicleNo || u.vehicle || '') + ' · ' + esc(u.locationLabel || u.location || '') + '</div></div>';
+      }).join('') || '<p class="mut" style="font-size:12px;">कोई ट्रैकिंग यूनिट नहीं।</p>';
     }
 
     function renderComplaints() {
