@@ -16,7 +16,11 @@
     .topbar { position:sticky; top:0; z-index:99; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--bd); }
     .brand { font-weight:800; color:var(--gb); text-decoration:none; font-size:15px; }
     .ctl { background:var(--card); color:var(--txt); border:1px solid var(--bd); border-radius:9px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer; text-decoration:none; }
-    .wrap { max-width:720px; margin:0 auto; padding:12px 14px calc(32px + env(safe-area-inset-bottom,0px)); }
+    .wrap { position:relative; z-index:1; max-width:720px; margin:0 auto; padding:12px 14px calc(32px + env(safe-area-inset-bottom,0px)); }
+    .sk-watermark { position:fixed; inset:0; z-index:0; pointer-events:none; user-select:none; display:flex; align-items:center; justify-content:center; color:#D5AA36; opacity:.09; }
+    body.light-theme .sk-watermark { color:#9A721A; opacity:.10; }
+    .sk-watermark svg { width:min(82vw,500px); height:min(82vw,500px); }
+    @media print { .sk-watermark { display:none !important; } }
     .card { background:var(--card); border:1px solid var(--bds); border-radius:14px; padding:15px; margin:11px 0; }
     .gold-card { border-color:var(--bd); }
     .gb { color:var(--gb); } .gold { color:var(--gold); } .mut { color:var(--mut); } .mono { font-family:ui-monospace,Menlo,monospace; }
@@ -50,6 +54,33 @@
   </style>
 </head>
 <body>
+  <div class="sk-watermark" aria-hidden="true">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" stroke-width="1.2">
+        <circle cx="200" cy="200" r="184" stroke-dasharray="4 6"/>
+        <circle cx="200" cy="200" r="170"/>
+        <circle cx="200" cy="200" r="144" stroke-width="0.9"/>
+        <circle cx="200" cy="200" r="112" stroke-dasharray="2 5"/>
+        <circle cx="200" cy="200" r="64" stroke-width="0.9"/>
+        <path d="M200 30 Q222 86 200 136 Q178 86 200 30Z"/>
+        <path d="M200 370 Q222 314 200 264 Q178 314 200 370Z"/>
+        <path d="M30 200 Q86 178 136 200 Q86 222 30 200Z"/>
+        <path d="M370 200 Q314 178 264 200 Q314 222 370 200Z"/>
+        <path d="M80 80 Q135 102 155 155 Q102 135 80 80Z"/>
+        <path d="M320 80 Q265 102 245 155 Q298 135 320 80Z"/>
+        <path d="M80 320 Q135 298 155 245 Q102 265 80 320Z"/>
+        <path d="M320 320 Q265 298 245 245 Q298 265 320 320Z"/>
+        <path d="M138 250 V192 Q138 158 200 126 Q262 158 262 192 V250" stroke-width="1.6"/>
+        <path d="M152 250 V198 Q152 170 200 144 Q248 170 248 198 V250" stroke-width="0.9"/>
+        <path d="M126 250 H274" stroke-width="1.5"/>
+        <path d="M136 258 H264" stroke-width="0.9"/>
+        <circle cx="200" cy="116" r="6"/>
+        <path d="M200 100 L204 110 H196 Z"/>
+        <text x="200" y="216" text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia,serif" font-size="38" font-weight="700" letter-spacing="4">SK</text>
+        <text x="200" y="236" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui,sans-serif" font-size="9" font-weight="600" letter-spacing="4">EVENTS PARIWAR</text>
+      </g>
+    </svg>
+  </div>
   <header class="topbar">
     <a class="brand" href="./index.html">← होम · Customer</a>
     <div style="display:flex; gap:6px;">
@@ -182,7 +213,7 @@
       { id:'v9', cat:'venue', name:'हेरिटेज हवेली / शाही पैलेस', desc:'रॉयल डेस्टिनेशन शादी', base:300000, label:'₹3,00,000 – ₹9,00,000' },
       { id:'v10', cat:'venue', name:'5-स्टार लग्जरी डेस्टिनेशन रिसॉर्ट', desc:'50+ सुइट्स + फुल buyout', base:500000, label:'₹5,00,000 – ₹25,00,000+' }
     ];
-    function def() { return { user:null, theme:'dark', wallet:0, location:'Bikaner', settings:{ bizName:'SK Events Pariwar', wa:'', upi:'', upiName:'SK Events Pariwar', email:'skeventspariwar@gmail.com' }, customPackages:[], bookings:[], reviews:[], complaints:[] }; }
+    function def() { return { user:null, theme:'dark', wallet:0, location:'Your Location', settings:{ bizName:'SK Events Pariwar', wa:'', upi:'', upiName:'SK Events Pariwar', email:'skeventspariwar@gmail.com' }, customPackages:[], bookings:[], reviews:[], complaints:[] }; }
     function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); return p ? { ...def(), ...p, settings:{ ...def().settings, ...(p.settings||{}) } } : def(); } catch { return def(); } }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('Storage full'); } }
     function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
@@ -237,7 +268,7 @@
       const days = Math.max(1, Number(document.getElementById('bkDays').value) || 1);
       const total = Math.round(Math.max(500, Number(document.getElementById('bkRate').value) || 0) * days * (Number(document.getElementById('bkSpace').value) || 1));
       const advReq = Math.round(total * ADV), photos = await readImgs(document.getElementById('bkPhotos'));
-      const rec = { id:'bk_' + Date.now(), invoice:'SKE-' + String(Date.now()).slice(-6), cat, pkg, date, days, guests:Number(document.getElementById('bkGuests').value) || 100, rateNote:document.getElementById('bkRateNote').value.trim(), notes:document.getElementById('bkNotes').value.trim(), location:S.location || 'Bikaner', total, advReq, advPaid:0, utr:'', payStatus:'unpaid', status:'pending', photos };
+      const rec = { id:'bk_' + Date.now(), invoice:'SKE-' + String(Date.now()).slice(-6), cat, pkg, date, days, guests:Number(document.getElementById('bkGuests').value) || 100, rateNote:document.getElementById('bkRateNote').value.trim(), notes:document.getElementById('bkNotes').value.trim(), location:S.location || 'Your Location', total, advReq, advPaid:0, utr:'', payStatus:'unpaid', status:'pending', photos };
       S.bookings.unshift(rec); save(); document.getElementById('bkPhotos').value = ''; renderBookings();
       toast('बुकिंग ' + rec.invoice + ' सेव! अब Escrow पेज पर 70% UPI पेमेंट करें।');
     }
