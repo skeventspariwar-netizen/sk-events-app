@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0B0B0E" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://ipapi.co https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Customer Booking — SK Events Pariwar</title>
@@ -18,26 +18,28 @@
     .topbar { position:sticky; top:0; z-index:99; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--bd); }
     .brand { font-weight:800; color:var(--gb); text-decoration:none; font-size:15px; }
     .ctl { background:var(--card); color:var(--txt); border:1px solid var(--bd); border-radius:9px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer; text-decoration:none; }
-    .wrap { position:relative; z-index:1; max-width:780px; margin:0 auto; padding:12px 14px calc(32px + env(safe-area-inset-bottom,0px)); }
+    .wrap { position:relative; z-index:1; max-width:860px; margin:0 auto; padding:14px 14px calc(92px + env(safe-area-inset-bottom,0px)); }
     .sk-watermark { position:fixed; inset:0; z-index:50; pointer-events:none; user-select:none; display:flex; align-items:center; justify-content:center; color:#D5AA36; opacity:.075; }
     body.light-theme .sk-watermark { color:#8A6414; opacity:.07; }
     .sk-watermark svg { width:min(82vw,500px); height:min(82vw,500px); }
-    @media print { .sk-watermark { display:none !important; } }
-    .card { background:var(--card); border:1px solid var(--bds); border-radius:14px; padding:15px; margin:11px 0; }
+    @media print { .sk-watermark, .bag-bar { display:none !important; } }
+    .card { background:var(--card); border:1px solid var(--bds); border-radius:16px; padding:17px; margin:14px 0; }
     .gold-card { border-color:var(--bd); }
     .gb { color:var(--gb); } .gold { color:var(--gold); } .mut { color:var(--mut); } .mono { font-family:ui-monospace,Menlo,monospace; }
     .row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
     .g2 { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
     .g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-    .bgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin-top:10px; }
+    .bgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-top:10px; }
     @media (max-width:540px) { .g2, .g3 { grid-template-columns:1fr; } }
     .tabs, .chips { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; -webkit-overflow-scrolling:touch; }
-    .tab, .chip { white-space:nowrap; background:var(--el); color:var(--txt); border:1px solid var(--bds); border-radius:9px; padding:7px 11px; font-size:12px; font-weight:700; cursor:pointer; }
+    .tab, .chip { white-space:nowrap; background:var(--el); color:var(--txt); border:1px solid var(--bds); border-radius:10px; padding:8px 12px; font-size:12px; font-weight:700; cursor:pointer; }
     .tab.active, .chip.active { border-color:var(--gold); color:var(--gb); background:color-mix(in srgb,var(--gold) 16%,var(--el)); }
-    .bundle { padding:10px; background:var(--el); border:1px solid var(--bd); border-radius:10px; cursor:pointer; text-align:left; color:var(--txt); }
+    .bundle { padding:11px; background:var(--el); border:1px solid var(--bd); border-radius:12px; cursor:pointer; text-align:left; color:var(--txt); }
     .bundle:hover { background:color-mix(in srgb,var(--gold) 14%,var(--el)); }
-    .pkg { background:var(--el); border:1px solid var(--bds); border-radius:12px; padding:11px; margin-top:8px; cursor:pointer; }
+    .pkg { background:var(--el); border:1px solid var(--bds); border-radius:14px; padding:13px; margin-top:10px; cursor:pointer; transition:border-color .15s, background .15s; }
     .pkg:hover { border-color:var(--gold); }
+    .pkg.selected { border-color:var(--gold); background:color-mix(in srgb,var(--gold) 11%,var(--el)); }
+    .bag-bar { position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px)); max-width:832px; margin:0 auto; z-index:90; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; border-radius:14px; background:var(--gold); color:#11100C; font-weight:800; font-size:13px; box-shadow:0 12px 30px rgba(0,0,0,.45); cursor:pointer; border:none; }
     .pkg-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
     .thumb { width:62px; height:62px; object-fit:cover; border-radius:8px; flex-shrink:0; border:1px solid var(--bds); display:block; }
     .gallery { display:flex; gap:7px; flex-wrap:wrap; margin-top:8px; }
@@ -106,6 +108,33 @@
   </header>
 
   <main class="wrap">
+    <!-- Rapido / Uber Style Venue Location & ETA Card -->
+    <section class="card gold-card">
+      <div class="row">
+        <div>
+          <div class="gold" style="font-size:12px; font-weight:700;">कार्यक्रम लोकेशन, दूरी व ETA (Rapido / Uber स्टाइल)</div>
+          <div style="font-size:15px; font-weight:800; margin-top:2px;" id="locLabelTxt">Your Location</div>
+          <div class="mut mono" style="font-size:12px;" id="locEtaTxt">~6.5 km · ~23 mins</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="ctl" onclick="useGpsSeeker()">लाइव GPS</button>
+          <a id="gmapSeeker" class="ctl" target="_blank" rel="noreferrer" style="color:var(--gold);" href="https://www.google.com/maps/search/?api=1&query=Bikaner+Rajasthan">Google Maps ↗</a>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; margin-top:8px;">
+        <input type="text" id="locInput" placeholder="वेन्यू, मैरिज गार्डन, गाँव या शहर लिखें..." style="margin:0; flex:1;" />
+        <button type="button" class="btn btn-sm" style="margin:0;" onclick="applyLocInput()">सेट करें</button>
+      </div>
+      <div class="chips" style="margin-top:8px;">
+        <button type="button" class="chip" onclick="quickLoc('Bikaner')">Bikaner</button>
+        <button type="button" class="chip" onclick="quickLoc('Jaipur')">Jaipur</button>
+        <button type="button" class="chip" onclick="quickLoc('Jodhpur')">Jodhpur</button>
+        <button type="button" class="chip" onclick="quickLoc('Udaipur')">Udaipur</button>
+        <button type="button" class="chip" onclick="quickLoc('Delhi')">Delhi</button>
+        <button type="button" class="chip" onclick="quickLoc('Mumbai')">Mumbai</button>
+      </div>
+    </section>
+
     <!-- Quick Presets (5 Bundles) -->
     <section class="card gold-card">
       <div class="row">
@@ -197,10 +226,13 @@
       <div id="itemSummary" class="rule hidden"></div>
     </section>
 
-    <!-- Ready Packages + Partner Uploaded Packages -->
+    <!-- Ready Packages + Partner Uploaded Packages (Multi-Select!) -->
     <section class="card">
-      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">तैयार पैकेज व पार्टनर सेवाएं (फोटो/वीडियो सहित)</h2>
-      <div class="tabs" style="margin-top:6px;">
+      <div class="row">
+        <h2 class="gb" style="margin:0; font-size:17px;">तैयार पैकेज व पार्टनर सेवाएं (एक साथ कई चुनें)</h2>
+        <button type="button" class="btn btn-o btn-sm" onclick="clearSelPkgs()">पैकेज रीसेट</button>
+      </div>
+      <div class="tabs" style="margin-top:8px;">
         <button type="button" class="tab ptab active" data-cat="tent" onclick="setCat('tent')">टेंट</button>
         <button type="button" class="tab ptab" data-cat="dj" onclick="setCat('dj')">DJ/साउंड</button>
         <button type="button" class="tab ptab" data-cat="band" onclick="setCat('band')">बैंड बाजा</button>
@@ -212,17 +244,18 @@
       </div>
       <input type="text" id="qBox" placeholder="सर्च करें (प्री-वेडिंग, दादिया, पंडित, कार्ड, मेकअप, ढोल, होटल...)" oninput="renderPkgs()" />
       <div id="pkgList"></div>
+      <div id="selPkgSummary" class="rule hidden"></div>
     </section>
 
     <!-- Booking Form -->
-    <section class="card gold-card">
-      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">बुकिंग दर्ज करें (100% पूरा भुगतान नीति)</h2>
+    <section id="bookingFormSec" class="card gold-card">
+      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">बुकिंग बैग व कन्फर्मेशन (100% पूरा भुगतान नीति)</h2>
       <div class="g2">
         <div><label>ग्राहक का नाम (Admin रिकॉर्ड हेतु)</label><input type="text" id="bkCustName" placeholder="आपका नाम" maxlength="80" /></div>
         <div><label>मोबाइल नंबर (संपर्क / WhatsApp)</label><input type="tel" id="bkCustPhone" placeholder="10-digit mobile" maxlength="10" /></div>
       </div>
       <label>चुना हुआ पैकेज / शादी ऑर्डर नाम</label>
-      <input type="text" id="bkPkg" placeholder="पैकेज चुनें या अपना ऑर्डर नाम लिखें" maxlength="160" />
+      <input type="text" id="bkPkg" placeholder="ऊपर से एक या अधिक पैकेज चुनें या ऑर्डर नाम लिखें" maxlength="160" />
       <div class="g2">
         <div><label>इवेंट तारीख</label><input type="date" id="bkDate" /></div>
         <div><label>कितने दिन?</label><input type="number" id="bkDays" value="1" min="1" max="30" oninput="calcTotals()" /></div>
@@ -300,6 +333,10 @@
     </section>
   </main>
 
+  <button type="button" id="bagBar" class="bag-bar hidden" onclick="scrollToForm()">
+    <span id="bagBarLeft">0 सेवाएँ चुनी गईं</span>
+    <span class="mono" id="bagBarRight">₹ 0 · बुक करें ↓</span>
+  </button>
   <div id="toast" class="toast hidden"></div>
   <script>
     const KEY = 'sk_events_pariwar_merged_v1';
@@ -491,7 +528,7 @@
     function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 3200); }
     function waUrl(txt) { const d = String(S.settings.wa || '').replace(/\D/g, ''); return d.length >= 10 ? 'https://wa.me/' + (d.length === 10 ? '91' + d : d) + '?text=' + encodeURIComponent(txt) : ''; }
 
-    let S = load(), cat = 'tent', icat = 'tent', star = 5, qty = {};
+    let S = load(), cat = 'tent', icat = 'tent', star = 5, qty = {}, selPkgs = {};
 
     function upsertDir(entry) {
       S.directory = Array.isArray(S.directory) ? S.directory : [];
@@ -593,27 +630,105 @@
       el.innerHTML = (imgs.length ? '<div class="gallery">' + imgs.map(m => '<img class="thumb" src="' + safeImg(m.url) + '" alt="' + esc(m.name) + '" />').join('') + '</div>' : '') +
         (vids.length ? '<div class="vgrid">' + vids.map(m => '<video class="vid" src="' + safeImg(m.url) + '" controls playsinline></video>').join('') + '</div>' : '');
     }
+    function allPkgs() { return [...(S.customPackages || []), ...PKGS]; }
     function renderPkgs() {
       const list = listCat();
       document.getElementById('pkgList').innerHTML = list.map(p => {
         const img = safeImg(p.photo || (p.photos && p.photos[0]));
-        return '<div class="pkg" onclick="pickPkg(\'' + safeId(p.id) + '\')"><div class="pkg-top">' +
+        const cnt = selPkgs[p.id] || 0;
+        return '<div class="pkg' + (cnt > 0 ? ' selected' : '') + '" onclick="pickPkg(\'' + safeId(p.id) + '\')"><div class="pkg-top">' +
           (img ? '<img class="thumb" src="' + img + '" alt="pkg" />' : '') +
-          '<div style="flex:1; min-width:0;"><div style="font-weight:700; font-size:14px;">' + esc(p.name) + '</div><div class="mut" style="font-size:11px;">' + esc(p.desc || '') + '</div></div>' +
-          '<span class="ptag">' + esc(p.label) + '</span></div>' +
-          '<div id="pm_' + safeId(p.id) + '" onclick="event.stopPropagation()"></div></div>';
+          '<div style="flex:1; min-width:0;"><div style="font-weight:700; font-size:14px;">' + esc(p.name) + '</div><div class="mut" style="font-size:11px;">' + esc(p.desc || '') + '</div><div class="gold mono" style="font-size:12px; font-weight:700; margin-top:3px;">' + esc(p.label) + '</div></div>' +
+          (cnt > 0
+            ? '<div class="qty-ctl" onclick="event.stopPropagation()"><button type="button" class="qbtn" onclick="chgPkgQty(\'' + safeId(p.id) + '\',-1)">−</button><span class="mono" style="min-width:22px; text-align:center; font-weight:800;">' + cnt + '</span><button type="button" class="qbtn" onclick="chgPkgQty(\'' + safeId(p.id) + '\',1)">+</button></div>'
+            : '<button type="button" class="ctl" onclick="event.stopPropagation();pickPkg(\'' + safeId(p.id) + '\')" style="color:var(--gold);">+ जोड़ें</button>') +
+          '</div><div id="pm_' + safeId(p.id) + '" onclick="event.stopPropagation()"></div></div>';
       }).join('') || '<p class="mut" style="font-size:12px;">कोई पैकेज नहीं मिला।</p>';
       list.filter(p => String(p.id).startsWith('c_')).forEach(p => hydratePkgMedia(p.id));
     }
-    function pickPkg(id) {
-      const p = [...(S.customPackages || []), ...PKGS].find(x => x.id === id);
-      if (!p) return;
-      document.getElementById('bkPkg').value = p.name;
-      document.getElementById('bkRate').value = p.base;
+    function syncSelPkgsToForm() {
+      const picked = allPkgs().filter(p => (selPkgs[p.id] || 0) > 0);
+      const sumEl = document.getElementById('selPkgSummary');
+      if (picked.length) {
+        const sumBase = picked.reduce((s, p) => s + p.base * selPkgs[p.id], 0);
+        document.getElementById('bkRate').value = sumBase;
+        document.getElementById('bkPkg').value = picked.length === 1
+          ? picked[0].name + (selPkgs[picked[0].id] > 1 ? ' × ' + selPkgs[picked[0].id] : '')
+          : picked[0].name + ' + ' + (picked.length - 1) + ' और पैकेज';
+        sumEl.classList.remove('hidden');
+        sumEl.innerHTML = '<b class="gb">बैग में चुने पैकेज (' + picked.length + '):</b> ' + picked.map(p => esc(p.name) + ' × ' + selPkgs[p.id]).join(' · ');
+      } else {
+        sumEl.classList.add('hidden');
+      }
+      renderPkgs();
       calcTotals();
-      toast('चुना गया: ' + p.name);
+    }
+    function pickPkg(id) {
+      const p = allPkgs().find(x => x.id === id);
+      if (!p) return;
+      selPkgs[id] = (selPkgs[id] || 0) + 1;
+      syncSelPkgsToForm();
+      toast('बैग में जुड़ा: ' + p.name);
+    }
+    function chgPkgQty(id, delta) {
+      const next = Math.max(0, (selPkgs[id] || 0) + delta);
+      if (next === 0) delete selPkgs[id]; else selPkgs[id] = next;
+      if (Object.keys(selPkgs).length === 0) document.getElementById('bkRate').value = 0;
+      syncSelPkgsToForm();
+    }
+    function clearSelPkgs() {
+      selPkgs = {};
+      document.getElementById('bkRate').value = 0;
+      syncSelPkgsToForm();
+      toast('चुने हुए पैकेज हटा दिए गए।');
     }
     function nudge(d) { const el = document.getElementById('bkRate'); el.value = Math.max(0, (Number(el.value) || 0) + d); calcTotals(); }
+    function scrollToForm() { document.getElementById('bookingFormSec').scrollIntoView({ behavior:'smooth', block:'start' }); }
+
+    function renderLocSeeker() {
+      const lbl = S.location || 'Your Location';
+      document.getElementById('locLabelTxt').textContent = lbl;
+      document.getElementById('locEtaTxt').textContent = '~' + (S.distKm || 6.5) + ' km · ' + (S.eta || '~23 mins');
+      const gm = document.getElementById('gmapSeeker');
+      if (gm) gm.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(lbl !== 'Your Location' ? lbl : 'Bikaner Rajasthan');
+    }
+    function quickLoc(city) {
+      document.getElementById('locInput').value = city;
+      applyLocInput();
+    }
+    function applyLocInput() {
+      const v = document.getElementById('locInput').value.trim();
+      if (!v) return;
+      S.location = v; S.locManual = true;
+      let h = 0; for (let i = 0; i < v.length; i++) h = (h * 31 + v.charCodeAt(i)) % 28;
+      S.distKm = Number((2.5 + h * 0.85).toFixed(1));
+      const mins = Math.max(8, Math.round((S.distKm / 25) * 60 + 8));
+      S.eta = mins >= 60 ? '~' + Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm' : '~' + mins + ' mins';
+      save(); renderLocSeeker(); toast('लोकेशन सेट: ' + v);
+    }
+    function useGpsSeeker() {
+      if (!navigator.geolocation) { toast('GPS उपलब्ध नहीं है।'); return; }
+      toast('लाइव GPS खोजा जा रहा है...');
+      navigator.geolocation.getCurrentPosition(async p => {
+        let label = '';
+        try {
+          const res = await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(p.coords.latitude) + '&lon=' + encodeURIComponent(p.coords.longitude) + '&zoom=12&accept-language=en');
+          if (res.ok) {
+            const j = await res.json();
+            const a = j.address || {};
+            const c = a.city || a.town || a.village || a.county || a.state_district || '';
+            label = [c, a.state].filter(Boolean).join(', ') || '';
+          }
+        } catch {}
+        S.location = label || ('GPS (' + p.coords.latitude.toFixed(2) + ', ' + p.coords.longitude.toFixed(2) + ')');
+        S.locManual = true;
+        S.distKm = Math.max(1.8, Number((Math.abs(p.coords.latitude % 1) * 14 + 2).toFixed(1)));
+        const mins = Math.max(8, Math.round((S.distKm / 25) * 60 + 8));
+        S.eta = mins >= 60 ? '~' + Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm' : '~' + mins + ' mins';
+        document.getElementById('locInput').value = S.location;
+        save(); renderLocSeeker(); toast('GPS अपडेट: ' + S.location);
+      }, () => toast('GPS अनुमति नहीं मिली।'), { timeout:10000 });
+    }
 
     function calcBreakdown() {
       const days = Math.max(1, Number(document.getElementById('bkDays').value) || 1);
@@ -636,11 +751,21 @@
       document.getElementById('bdItems').textContent = inr(b.itemsCost);
       document.getElementById('totDisp').textContent = inr(b.total);
       const picked = ITEMS.filter(x => (qty[x.id] || 0) > 0);
+      const pickedPkgCount = Object.keys(selPkgs).length;
       const box = document.getElementById('itemSummary');
       if (picked.length) {
         box.classList.remove('hidden');
         box.innerHTML = '<b class="gb">चुने गए आइटम (' + picked.length + '):</b> ' + picked.map(x => esc(x.name) + ' × ' + qty[x.id]).join(' · ');
       } else box.classList.add('hidden');
+      const totalSelections = picked.length + pickedPkgCount;
+      const bar = document.getElementById('bagBar');
+      if (bar) {
+        if (totalSelections > 0 || b.total > 0) {
+          bar.classList.remove('hidden');
+          document.getElementById('bagBarLeft').textContent = totalSelections + ' सेवाएँ बैग में';
+          document.getElementById('bagBarRight').textContent = inr(b.total) + ' · बुक करें ↓';
+        } else bar.classList.add('hidden');
+      }
     }
 
     async function addBkDraft(input, kind) {
@@ -669,8 +794,10 @@
       const customer = document.getElementById('bkCustName').value.trim() || (S.user && S.user.name) || 'Customer';
       const phone = document.getElementById('bkCustPhone').value.replace(/\D/g, '').slice(0, 10) || (S.user && S.user.phone) || '';
       const email = (S.user && S.user.email) || '';
+      const pkgLines = allPkgs().filter(p => (selPkgs[p.id] || 0) > 0).map(p => p.name + ' × ' + selPkgs[p.id]).join(', ');
       const itemLines = ITEMS.filter(x => (qty[x.id] || 0) > 0).map(x => x.name + ' × ' + qty[x.id] + ' ' + x.unit).join(', ');
       const extraNote = [
+        pkgLines ? 'Packages: ' + pkgLines : '',
         b.sqft ? 'Area: ' + b.sqft + ' sq.ft (₹' + b.sqRate + '/sq.ft)' : '',
         itemLines ? 'Items: ' + itemLines : '',
         document.getElementById('bkNotes').value.trim()
@@ -679,11 +806,11 @@
       const mediaCount = await moveScope(DRAFT_SCOPE, id);
       const advReq = Math.round(b.total * ADV);
       const rec = {
-        id, invoice:'SKE-' + String(Date.now()).slice(-6), cat, pkg, date, days:b.days,
-        customer, phone, email, sqft:b.sqft, items: { ...qty },
+        id, invoice:'SKE-' + String(Date.now()).slice(-6), cat: Object.keys(selPkgs).length > 1 ? 'combo' : cat, pkg, date, days:b.days,
+        customer, phone, email, sqft:b.sqft, items: { ...qty }, packages: { ...selPkgs },
         guests:Number(document.getElementById('bkGuests').value) || 100,
         rateNote:document.getElementById('bkRateNote').value.trim(),
-        notes:extraNote.slice(0, 900),
+        notes:extraNote.slice(0, 1200),
         location:S.location || 'Your Location',
         total:b.total, advReq, advPaid:0, utr:'', payStatus:'unpaid', status:'pending', mediaCount
       };
@@ -739,6 +866,7 @@
       document.getElementById('cmpList').innerHTML = (S.complaints || []).map(c => '<div class="item"><div class="row"><strong class="mono">' + esc(c.ticket) + '</strong><span class="badge ' + (c.status === 'resolved' ? 'b-ok' : 'b-warn') + '">' + esc(c.status) + '</span></div><div>' + esc(c.text) + '</div>' + (c.reply ? '<div class="gold" style="font-size:12px;">Admin: ' + esc(c.reply) + '</div>' : '') + '</div>').join('');
     }
     applyTheme();
+    renderLocSeeker();
     document.getElementById('userInfo').textContent = S.user ? (S.user.name + ' · ' + S.user.email) : 'Guest Mode';
     if (S.user) {
       document.getElementById('bkCustName').value = S.user.name || '';
@@ -746,7 +874,12 @@
     }
     document.getElementById('walletMini').textContent = inr(S.wallet);
     const d = new Date(); d.setDate(d.getDate() + 3); document.getElementById('bkDate').value = d.toISOString().split('T')[0];
-    renderItems(); setCat('tent'); setStar(5); calcTotals(); renderBkDraft(); renderBookings(); renderFeedback();
+    const urlCat = new URLSearchParams(location.search).get('cat');
+    const validPkgCats = ['tent','dj','band','catering','venue','photo','rituals','extras'];
+    const validItemCats = ['tent','dj','band','catering','photo','rituals','extras'];
+    const startCat = validPkgCats.includes(urlCat) ? urlCat : 'tent';
+    if (validItemCats.includes(urlCat)) setItemCat(urlCat); else renderItems();
+    setCat(startCat); setStar(5); calcTotals(); renderBkDraft(); renderBookings(); renderFeedback();
   </script>
 </body>
 </html>
