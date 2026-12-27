@@ -2,583 +2,231 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SK EVENTS PARIWAR — स्मार्ट फीचर हब</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>Features Hub — SK Events Pariwar</title>
   <style>
-    :root {
-      --bg: #07080a;
-      --surface: #111318;
-      --surface-2: #171a22;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --gold: #eab308;
-      --gold-bright: #fde047;
-      --ok: #4ade80;
-      --err: #f87171;
-      --border: rgba(234, 179, 8, 0.25);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
-      min-height: 100vh;
-    }
-
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .brand { display: flex; align-items: center; gap: 10px; }
-
-    .logo-box {
-      background: var(--gold);
-      color: #07080a;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 5px 8px;
-      border-radius: 6px;
-    }
-
-    .brand-name { font-weight: 700; font-size: 15px; }
-
-    .back-link {
-      color: var(--gold-bright);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: var(--surface-2);
-    }
-
-    .container {
-      max-width: 820px;
-      margin: 22px auto;
-      padding: 0 14px 48px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    .title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--gold-bright);
-      margin-bottom: 12px;
-    }
-
-    .sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--gold-bright);
-    }
-
-    textarea { min-height: 76px; resize: vertical; }
-
-    .btn {
-      background: var(--gold);
-      color: #07080a;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn:hover { background: var(--gold-bright); }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--gold-bright);
-      border: 1px solid var(--border);
-    }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-
-    .status { font-size: 13px; margin-top: 10px; color: var(--muted); }
-    .ok { color: var(--ok); }
-    .err { color: var(--err); }
-
-    .list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-
-    .item {
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 14px;
-    }
-
-    .item-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-weight: 700;
-      color: var(--gold-bright);
-      margin-bottom: 4px;
-    }
-
-    .item-meta { font-size: 12px; color: var(--muted); }
-
-    .media-preview {
-      margin-top: 8px;
-      max-width: 100%;
-      max-height: 240px;
-      border-radius: 10px;
-      display: block;
-    }
-
-    .map-link {
-      display: inline-block;
-      margin-top: 6px;
-      color: var(--gold-bright);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: underline;
-    }
+    :root { --bg:#0B0B0E; --grad:radial-gradient(circle at top,#241d0b 0%,#0B0B0E 62%); --card:#141318; --el:#1B1A20; --gold:#D5AA36; --gb:#F7EDCB; --bd:rgba(213,170,54,.35); --bds:rgba(255,255,255,.12); --txt:#F4F2EC; --mut:#A39E93; --ok:#4ade80; }
+    body.light-theme { --bg:#F8F6F1; --grad:radial-gradient(circle at top,#f4e7c1 0%,#F8F6F1 62%); --card:#fff; --el:#FAF8F4; --gold:#B88C1E; --gb:#725013; --bd:rgba(184,140,30,.38); --bds:#E5DEC9; --txt:#171614; --mut:#6E675C; --ok:#15803d; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; min-height:100dvh; background:var(--grad); background-color:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-size:15px; line-height:1.45; overflow-x:hidden; }
+    .hidden { display:none !important; }
+    .topbar { position:sticky; top:0; z-index:99; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--bd); }
+    .brand { font-weight:800; color:var(--gb); text-decoration:none; font-size:15px; }
+    .ctl { background:var(--card); color:var(--txt); border:1px solid var(--bd); border-radius:9px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer; }
+    .wrap { position:relative; z-index:1; max-width:720px; margin:0 auto; padding:12px 14px calc(32px + env(safe-area-inset-bottom,0px)); }
+    .sk-watermark { position:fixed; inset:0; z-index:0; pointer-events:none; user-select:none; display:flex; align-items:center; justify-content:center; color:#D5AA36; opacity:.09; }
+    body.light-theme .sk-watermark { color:#9A721A; opacity:.10; }
+    .sk-watermark svg { width:min(82vw,500px); height:min(82vw,500px); }
+    @media print { .sk-watermark { display:none !important; } }
+    .card { background:var(--card); border:1px solid var(--bds); border-radius:14px; padding:15px; margin:11px 0; }
+    .gold-card { border-color:var(--bd); }
+    .gb { color:var(--gb); } .gold { color:var(--gold); } .mut { color:var(--mut); } .mono { font-family:ui-monospace,Menlo,monospace; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .g2 { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    @media (max-width:520px) { .g2 { grid-template-columns:1fr; } }
+    .stat { background:var(--el); border:1px solid var(--bds); border-radius:10px; padding:10px; text-align:center; }
+    .sv { font-size:20px; font-weight:800; color:var(--gb); } .sl { font-size:11px; color:var(--mut); }
+    label { display:block; font-size:12px; font-weight:600; color:var(--mut); margin-top:8px; }
+    input, select, textarea { width:100%; padding:10px 12px; margin-top:4px; background:var(--el); color:var(--txt); border:1px solid var(--bds); border-radius:10px; font-size:14px; font-family:inherit; outline:none; }
+    .btn { width:100%; border:none; border-radius:10px; padding:11px 14px; margin-top:10px; background:var(--gold); color:#11100C; font-weight:700; font-size:14px; cursor:pointer; }
+    .btn-o { background:transparent; color:var(--gb); border:1px solid var(--bd); }
+    .btn-sm { width:auto; margin-top:0; padding:7px 11px; font-size:12px; }
+    .rule { background:color-mix(in srgb,var(--gold) 10%,var(--card)); border:1px solid var(--bd); border-radius:12px; padding:11px; font-size:12px; margin-top:10px; }
+    .toast { position:fixed; bottom:calc(16px + env(safe-area-inset-bottom,0px)); left:50%; transform:translateX(-50%); background:#171614; color:#F7EDCB; border:1px solid var(--gold); border-radius:10px; padding:10px 16px; font-size:13px; font-weight:600; z-index:999; max-width:92vw; text-align:center; }
   </style>
 </head>
 <body>
+  <div class="sk-watermark" aria-hidden="true">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" stroke-width="1.2">
+        <circle cx="200" cy="200" r="184" stroke-dasharray="4 6"/>
+        <circle cx="200" cy="200" r="170"/>
+        <circle cx="200" cy="200" r="144" stroke-width="0.9"/>
+        <circle cx="200" cy="200" r="112" stroke-dasharray="2 5"/>
+        <circle cx="200" cy="200" r="64" stroke-width="0.9"/>
+        <path d="M200 30 Q222 86 200 136 Q178 86 200 30Z"/>
+        <path d="M200 370 Q222 314 200 264 Q178 314 200 370Z"/>
+        <path d="M30 200 Q86 178 136 200 Q86 222 30 200Z"/>
+        <path d="M370 200 Q314 178 264 200 Q314 222 370 200Z"/>
+        <path d="M80 80 Q135 102 155 155 Q102 135 80 80Z"/>
+        <path d="M320 80 Q265 102 245 155 Q298 135 320 80Z"/>
+        <path d="M80 320 Q135 298 155 245 Q102 265 80 320Z"/>
+        <path d="M320 320 Q265 298 245 245 Q298 265 320 320Z"/>
+        <path d="M138 250 V192 Q138 158 200 126 Q262 158 262 192 V250" stroke-width="1.6"/>
+        <path d="M152 250 V198 Q152 170 200 144 Q248 170 248 198 V250" stroke-width="0.9"/>
+        <path d="M126 250 H274" stroke-width="1.5"/>
+        <path d="M136 258 H264" stroke-width="0.9"/>
+        <circle cx="200" cy="116" r="6"/>
+        <path d="M200 100 L204 110 H196 Z"/>
+        <text x="200" y="216" text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia,serif" font-size="38" font-weight="700" letter-spacing="4">SK</text>
+        <text x="200" y="236" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui,sans-serif" font-size="9" font-weight="600" letter-spacing="4">EVENTS PARIWAR</text>
+      </g>
+    </svg>
+  </div>
   <header class="topbar">
-    <div class="brand">
-      <span class="logo-box">SK</span>
-      <span class="brand-name">स्मार्ट फीचर हब</span>
-    </div>
-    <a href="index.html" class="back-link">← मुख्य पेज</a>
+    <a class="brand" href="./index.html">← होम · Features Hub</a>
+    <button type="button" class="ctl" id="themeBtn" onclick="toggleTheme()">Light</button>
   </header>
 
-  <main class="container">
-    <!-- 1. रेटिंग व फ़ोटो/वीडियो -->
-    <section class="card">
-      <h2 class="title">1. रेटिंग व फ़ोटो/वीडियो अपलोड</h2>
-      <p class="sub">रेटिंग डेटाबेस में सेव होगी और फ़ोटो/वीडियो क्लाउड स्टोरेज में जाकर लिंक के साथ दिखेगी।</p>
-
-      <div class="grid">
-        <div>
-          <label for="ratingType">किसकी रेटिंग है?</label>
-          <select id="ratingType">
-            <option value="provider">सर्विस देने वाला (Provider)</option>
-            <option value="seeker">सर्विस लेने वाला (Seeker)</option>
-          </select>
-        </div>
-        <div>
-          <label for="ratingTarget">नाम / सेवा का नाम</label>
-          <input id="ratingTarget" type="text" placeholder="जैसे: DJ / साउंड या ग्राहक का नाम" />
-        </div>
-        <div>
-          <label for="ratingStars">स्टार (1 से 5)</label>
-          <select id="ratingStars">
-            <option value="5">★★★★★ (5)</option>
-            <option value="4">★★★★☆ (4)</option>
-            <option value="3">★★★☆☆ (3)</option>
-            <option value="2">★★☆☆☆ (2)</option>
-            <option value="1">★☆☆☆☆ (1)</option>
-          </select>
+  <main class="wrap">
+    <section class="card gold-card">
+      <div class="row"><h2 class="gb" style="margin:0; font-size:17px;">लोकेशन, GPS, ETA व सरकारी नियम</h2><span class="mut" id="locSt" style="font-size:12px;">Ready</span></div>
+      <div class="g2" style="margin-top:6px;">
+        <input type="text" id="cityIn" placeholder="अपना शहर / गाँव लिखें (e.g. जयपुर, दिल्ली, मुंबई...)" />
+        <div style="display:flex; gap:6px; margin-top:4px;">
+          <button type="button" class="btn btn-sm" style="flex:1;" onclick="setCity()">सेट करें</button>
+          <button type="button" class="btn btn-o btn-sm" style="flex:1;" onclick="useGps()">लाइव GPS</button>
         </div>
       </div>
-
-      <div class="grid">
-        <div>
-          <label for="ratingComment">टिप्पणी / रिव्यू</label>
-          <textarea id="ratingComment" placeholder="अनुभव लिखें..."></textarea>
-        </div>
-        <div>
-          <label for="ratingMedia">फ़ोटो या वीडियो चुनें (वैकल्पिक, अधिकतम 20 MB)</label>
-          <input id="ratingMedia" type="file" accept="image/*,video/*" />
-        </div>
+      <div class="g2" style="margin-top:10px;">
+        <div class="stat"><div class="sv mono" id="dKm">~6.5 km</div><div class="sl">दूरी</div></div>
+        <div class="stat"><div class="sv mono" id="dEta">~23 mins</div><div class="sl">ETA समय</div></div>
       </div>
-
-      <button id="saveRatingBtn" class="btn" type="button">रेटिंग व मीडिया सेव करें</button>
-      <div id="ratingStatus" class="status"></div>
-      <div id="ratingsList" class="list"></div>
+      <div id="rulesBox" class="rule"></div>
     </section>
 
-    <!-- 2. GPS हाज़िरी व Google Maps -->
-    <section class="card">
-      <h2 class="title">2. GPS हाज़िरी व Google Maps लोकेशन</h2>
-      <p class="sub">लाइव GPS लोकेशन लेकर Google Maps लिंक के साथ हाज़िरी रिकॉर्ड सेव करें।</p>
-
-      <div class="grid">
-        <div>
-          <label for="staffName">स्टाफ / वेंडर का नाम या ID</label>
-          <input id="staffName" type="text" placeholder="जैसे: मंदीप / स्टाफ-01" />
-        </div>
-        <div>
-          <label for="attendanceAction">प्रकार</label>
-          <select id="attendanceAction">
-            <option value="check_in">Check-In (आने की हाज़िरी)</option>
-            <option value="check_out">Check-Out (जाने की हाज़िरी)</option>
-          </select>
-        </div>
+    <section class="card gold-card">
+      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">इलाके के अनुसार रेट कैलकुलेटर</h2>
+      <div class="g2">
+        <div><label>इलाका श्रेणी</label><select id="cTier" onchange="calc()"><option value="0.9">ग्रामीण (0.9x)</option><option value="1" selected>मध्यम शहर (1.0x)</option><option value="1.35">मेट्रो (1.35x)</option></select></div>
+        <div><label>जगह संख्या</label><select id="cSpace" onchange="calc()"><option value="1">1 जगह</option><option value="1.25">2 जगह (+25%)</option><option value="1.5">3+ जगह (+50%)</option></select></div>
+        <div><label>टेंट हाउस</label><select id="cTent" onchange="calc()"><option value="0">नहीं</option><option value="10000">कुर्सी/टेबल (₹10k)</option><option value="12000">शामियाना (₹12k)</option><option value="40000" selected>शाही मंडप (₹40k)</option><option value="120000">जर्मन हैंगर (₹1.2L)</option></select></div>
+        <div><label>DJ व साउंड</label><select id="cDj" onchange="calc()"><option value="0">नहीं</option><option value="7500">पार्टी साउंड (₹7.5k)</option><option value="18000" selected>5000W+ DJ (₹18k)</option><option value="45000">मेगा कॉन्सर्ट (₹45k)</option></select></div>
+        <div><label>बैंड बाजा</label><select id="cBand" onchange="calc()"><option value="0">नहीं</option><option value="2500">ढोल (₹2.5k)</option><option value="7000">ब्रास (₹7k)</option><option value="20000">वेडिंग बैंड (₹20k)</option><option value="45000">रॉयल बैंड (₹45k)</option></select></div>
+        <div><label>होटल / मैरिज गार्डन</label><select id="cVenue" onchange="calc()"><option value="0">नहीं</option><option value="15000">पार्टी हॉल (₹15k)</option><option value="30000">मैरिज लॉन (₹30k)</option><option value="120000">ग्रैंड गार्डन (₹1.2L)</option><option value="300000">पैलेस (₹3L)</option></select></div>
       </div>
-
-      <div class="btn-row">
-        <button id="markAttendanceBtn" class="btn" type="button">GPS लोकेशन के साथ हाज़िरी लगाएं</button>
-        <button id="refreshAttendanceBtn" class="btn btn-secondary" type="button">हाज़िरी लिस्ट रीफ़्रेश करें</button>
+      <label>कितने दिन?</label><input type="number" id="cDays" value="1" min="1" max="30" oninput="calc()" />
+      <div class="rule" style="text-align:center;">
+        <div class="mut">कुल अनुमानित बजट</div>
+        <div class="sv mono" style="font-size:26px;" id="cTot">₹ 58,000</div>
+        <div class="gold" id="cAdv">70% एडवांस: ₹ 40,600</div>
       </div>
-
-      <div id="attendanceStatus" class="status"></div>
-      <div id="attendanceList" class="list"></div>
     </section>
 
-    <!-- 3. AI सहायक -->
     <section class="card">
-      <h2 class="title">3. स्मार्ट AI सहायक</h2>
-      <p class="sub">बुकिंग, 70% एडवांस, 10% कमीशन या हाज़िरी नियम से जुड़ा त्वरित जवाब पाएं।</p>
-      <div class="grid">
-        <input id="aiQuestion" type="text" placeholder="जैसे: एडवांस और कमीशन का हिसाब क्या है?" />
-      </div>
-      <button id="askAiBtn" class="btn btn-secondary" type="button">सहायता पूछें</button>
-      <div id="aiAnswer" class="item" style="margin-top: 12px; display: none;"></div>
+      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">स्मार्ट इवेंट प्लानर</h2>
+      <textarea id="plIn" placeholder="जैसे: शादी 2 जगह मंडप + DJ + रॉयल बैंड..."></textarea>
+      <button type="button" class="btn" onclick="plan()">प्लान बनाएं</button>
+      <div id="plOut" class="rule hidden" style="white-space:pre-line;"></div>
+    </section>
+
+    <section id="privacy" class="card">
+      <h2 class="gb" style="margin:0 0 6px; font-size:16px;">Privacy Policy</h2>
+      <p class="mut" style="font-size:13px; margin:0;">आपका नाम, ईमेल और बुकिंग जानकारी केवल सेवा प्रदान करने के लिए उपयोग होती है। इस फ्री ऑफ़लाइन संस्करण में डेटा केवल आपके ब्राउज़र में सेव रहता है। हम कभी भी बैंक पासवर्ड या UPI PIN नहीं मांगते। संपर्क: <b id="supEmail">skeventspariwar@gmail.com</b></p>
+    </section>
+
+    <section id="terms" class="card">
+      <h2 class="gb" style="margin:0 0 6px; font-size:16px;">Terms &amp; Conditions</h2>
+      <p class="mut" style="font-size:13px; margin:0;">सभी बुकिंग 70% सत्यापित एडवांस के बाद ही कन्फर्म मानी जाएंगी। DJ, बैंड बाजा और वेन्यू के लिए स्थानीय पुलिस/सरकारी समय-सीमा (10 PM कटऑफ / NOC) का पालन अनिवार्य है।</p>
     </section>
   </main>
 
+  <div id="toast" class="toast hidden"></div>
   <script>
-    const SUPABASE_URL = "https://uvcregwshuqwrqbhicxh.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_ZzKDaKtR6IlSdIQPbCK4Cg_Khjfyj5n";
-
-    const hasValidConfig =
-      SUPABASE_URL.startsWith("https://") &&
-      SUPABASE_KEY &&
-      SUPABASE_KEY !== "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
-
-    const sbClient = hasValidConfig && window.supabase
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-      : null;
-
-    const LOCAL_RATINGS_KEY = "sk_local_ratings_v1";
-    const LOCAL_ATTENDANCE_KEY = "sk_local_attendance_v1";
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    const KEY = 'sk_events_pariwar_merged_v1';
+    const RULES = {
+      rajasthan: { r:'Rajasthan', c:'10:00 PM', p:'SDM/Police loudspeaker permission & marriage garden registration' },
+      delhi: { r:'Delhi NCR', c:'10:00 PM', p:'Delhi Police NOC, DPCC sound limit & fire safety exit' },
+      maharashtra: { r:'Maharashtra', c:'10:00 PM', p:'Local police permit; extended nights only on notified festival days' },
+      gujarat: { r:'Gujarat', c:'10:00 PM', p:'Police loudspeaker NOC & baraat traffic clearance' },
+      uttar: { r:'Uttar Pradesh', c:'10:00 PM', p:'DM/Police permission; strict limit near hospitals/schools' },
+      def: { r:'India (CPCB Central Rules)', c:'10:00 PM', p:'Local police loudspeaker NOC, fire safety & 112 emergency access' }
+    };
+    function getRule(loc) {
+      const l = (loc || '').toLowerCase();
+      if (/bikaner|jaipur|jodhpur|udaipur|sikar|rajasthan|ajmer|kota/.test(l)) return RULES.rajasthan;
+      if (/delhi|noida|gurgaon|gurugram|ncr/.test(l)) return RULES.delhi;
+      if (/mumbai|pune|nagpur|nashik|maharashtra/.test(l)) return RULES.maharashtra;
+      if (/ahmedabad|surat|vadodara|rajkot|gujarat/.test(l)) return RULES.gujarat;
+      if (/lucknow|kanpur|varanasi|agra|uttar/.test(l)) return RULES.uttar;
+      return RULES.def;
     }
-
-    function readLocal(key) {
+    function def() { return { theme:'dark', location:'Your Location', locManual:false, distKm:6.5, eta:'~23 mins', settings:{ email:'skeventspariwar@gmail.com' } }; }
+    function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); return p ? { ...def(), ...p, settings:{ ...def().settings, ...(p.settings||{}) } } : def(); } catch { return def(); } }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+    function inr(n) { return '₹ ' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
+    function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 3000); }
+    let S = load();
+    function applyTheme() { document.body.classList.toggle('light-theme', S.theme === 'light'); document.getElementById('themeBtn').textContent = S.theme === 'light' ? 'Dark' : 'Light'; }
+    function toggleTheme() { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); applyTheme(); }
+    function renderLoc() {
+      const cleanLoc = (S.location && S.location !== 'Your Location' && S.location !== 'Live GPS' && (S.locManual || S.location !== 'Bikaner')) ? S.location : '';
+      document.getElementById('cityIn').value = cleanLoc;
+      document.getElementById('dKm').textContent = '~' + (S.distKm || 6.5) + ' km';
+      document.getElementById('dEta').textContent = S.eta || '~23 mins';
+      const r = getRule(cleanLoc);
+      document.getElementById('rulesBox').innerHTML = '<b class="gb">' + esc(r.r) + ' सरकारी नियम:</b> DJ कटऑफ <b>' + esc(r.c) + '</b> · 55/45 dB · ' + esc(r.p) + ' · आपातकाल: <b>112</b>';
+      document.getElementById('supEmail').textContent = S.settings.email || 'skeventspariwar@gmail.com';
+    }
+    function updateEta(city, lat) {
+      S.location = city || 'Your Location';
+      let dist = 6.5;
+      if (lat != null) dist = Math.max(1.8, Number((Math.abs(lat % 1) * 14 + 2).toFixed(1)));
+      else { let h = 0; for (let i = 0; i < S.location.length; i++) h = (h * 31 + S.location.charCodeAt(i)) % 28; dist = Number((2.5 + h * 0.85).toFixed(1)); }
+      const mins = Math.max(8, Math.round((dist / 25) * 60 + 8));
+      S.distKm = dist; S.eta = mins >= 60 ? '~' + Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm' : '~' + mins + ' mins';
+      save(); renderLoc();
+    }
+    async function detectCity() {
+      if (S.locManual && S.location && S.location !== 'Your Location') return;
+      if (S.location && S.location !== 'Bikaner' && S.location !== 'Your Location' && S.location !== 'Live GPS') return;
+      document.getElementById('locSt').textContent = 'Detecting...';
       try {
-        return JSON.parse(localStorage.getItem(key) || "[]");
-      } catch {
-        return [];
-      }
+        const res = await fetch('https://ipapi.co/json/', { cache:'no-store' });
+        if (!res.ok) throw new Error('ip');
+        const d = await res.json();
+        const label = [d.city, d.region].filter(Boolean).join(', ');
+        if (label) { S.locManual = false; document.getElementById('locSt').textContent = 'Auto'; updateEta(label, d.latitude); return; }
+      } catch {}
+      document.getElementById('locSt').textContent = 'Ready';
     }
-
-    function writeLocal(key, data) {
-      localStorage.setItem(key, JSON.stringify(data));
+    function setCity() {
+      const v = document.getElementById('cityIn').value.trim(); if (!v) return;
+      S.locManual = true; document.getElementById('locSt').textContent = 'Set'; updateEta(v, null); toast('लोकेशन अपडेट: ' + v);
     }
-
-    async function uploadMediaFile(file) {
-      if (!file) return null;
-      const maxBytes = 20 * 1024 * 1024;
-      if (file.size > maxBytes) {
-        throw new Error("फ़ाइल 20 MB से बड़ी है। कृपया छोटी फ़ाइल चुनें।");
-      }
-
-      if (!sbClient) {
-        return await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = () => reject(new Error("फ़ाइल पढ़ने में समस्या आई।"));
-          reader.readAsDataURL(file);
-        });
-      }
-
-      const safeName = (file.name || "media").replace(/[^a-zA-Z0-9._-]/g, "_");
-      const filePath = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${safeName}`;
-
-      const { error: uploadError } = await sbClient.storage
-        .from("event-media")
-        .upload(filePath, file, { upsert: false });
-
-      if (uploadError) {
-        throw new Error("मीडिया अपलोड नहीं हो सका: " + uploadError.message);
-      }
-
-      const { data: urlData } = sbClient.storage
-        .from("event-media")
-        .getPublicUrl(filePath);
-
-      return urlData.publicUrl;
+    function useGps() {
+      if (!navigator.geolocation) { toast('GPS उपलब्ध नहीं है।'); return; }
+      document.getElementById('locSt').textContent = 'GPS...';
+      navigator.geolocation.getCurrentPosition(async p => {
+        let label = '';
+        try {
+          const url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(p.coords.latitude) + '&lon=' + encodeURIComponent(p.coords.longitude) + '&zoom=12&accept-language=en';
+          const res = await fetch(url);
+          if (res.ok) {
+            const j = await res.json();
+            const a = j.address || {};
+            const city = a.city || a.town || a.village || a.county || a.state_district || '';
+            label = [city, a.state].filter(Boolean).join(', ') || (j.display_name || '').split(',').slice(0, 2).join(', ').trim();
+          }
+        } catch {}
+        S.locManual = true;
+        document.getElementById('locSt').textContent = 'GPS Active';
+        updateEta(label || 'Your Location', p.coords.latitude);
+        toast('GPS अपडेट: ' + (label || 'Location saved'));
+      }, () => { document.getElementById('locSt').textContent = 'Denied'; toast('GPS अनुमति नहीं मिली।'); }, { timeout:10000 });
     }
-
-    function renderMediaHtml(url) {
-      if (!url) return "";
-      const isVideo = url.startsWith("data:video/") || /\.(mp4|webm|ogg|mov)(\?|$)/i.test(url);
-      if (isVideo) {
-        return `<video class="media-preview" controls src="${escapeHtml(url)}"></video>`;
-      }
-      return `<img class="media-preview" src="${escapeHtml(url)}" alt="Event media" />`;
+    function calc() {
+      const sum = Number(document.getElementById('cTent').value) + Number(document.getElementById('cDj').value) + Number(document.getElementById('cBand').value) + Number(document.getElementById('cVenue').value);
+      const tot = Math.round(sum * Number(document.getElementById('cTier').value) * Number(document.getElementById('cSpace').value) * Math.max(1, Number(document.getElementById('cDays').value) || 1));
+      document.getElementById('cTot').textContent = inr(tot);
+      document.getElementById('cAdv').textContent = '70% एडवांस: ' + inr(Math.round(tot * 0.7));
     }
-
-    function renderRatings(rows) {
-      const box = document.getElementById("ratingsList");
-      if (!rows || rows.length === 0) {
-        box.innerHTML = `<div class="item-meta">अभी तक कोई रेटिंग दर्ज नहीं है।</div>`;
-        return;
-      }
-
-      box.innerHTML = rows.map((r) => {
-        const starsText = "★".repeat(Number(r.stars) || 5) + "☆".repeat(5 - (Number(r.stars) || 5));
-        const roleLabel = r.target_type === "seeker" ? "Seeker" : "Provider";
-        const timeStr = r.created_at ? new Date(r.created_at).toLocaleString("hi-IN") : "";
-        return `
-          <div class="item">
-            <div class="item-head">
-              <span>${escapeHtml(r.target_name)} (${escapeHtml(roleLabel)})</span>
-              <span>${starsText}</span>
-            </div>
-            ${r.comment ? `<div>${escapeHtml(r.comment)}</div>` : ""}
-            ${renderMediaHtml(r.media_url)}
-            <div class="item-meta">${escapeHtml(timeStr)}</div>
-          </div>
-        `;
-      }).join("");
+    function plan() {
+      const q = document.getElementById('plIn').value.toLowerCase();
+      const sp = /2|दो/.test(q) ? 1.25 : (/3|तीन/.test(q) ? 1.5 : 1);
+      const tent = /जर्मन|hangar/.test(q) ? 120000 : (/शादी|मंडप|wedding/.test(q) ? 40000 : 12000);
+      const dj = /मेगा|mega/.test(q) ? 45000 : 18000;
+      const band = /रॉयल|royal/.test(q) ? 45000 : (/बैंड|ढोल|band|dhol/.test(q) ? 7000 : 0);
+      const venue = /गार्डन|garden|रिसॉर्ट/.test(q) ? 120000 : 0;
+      const tot = Math.round((tent + dj + band + venue) * sp), r = getRule(S.location);
+      const out = document.getElementById('plOut'); out.classList.remove('hidden');
+      out.textContent = 'अनुमानित बजट (' + S.location + '):\n• टेंट: ' + inr(tent) + '\n• DJ/साउंड: ' + inr(dj) + (band ? '\n• बैंड बाजा: ' + inr(band) : '') + (venue ? '\n• मैरिज गार्डन: ' + inr(venue) : '') + '\n• कुल: ' + inr(tot) + '\n• 70% एडवांस: ' + inr(Math.round(tot * 0.7)) + '\n• नियम (' + r.r + '): कटऑफ ' + r.c + ', ' + r.p;
     }
-
-    async function loadRatings() {
-      if (sbClient) {
-        const { data, error } = await sbClient
-          .from("ratings")
-          .select("*")
-          .order("created_at", { ascending: false })
-          .limit(20);
-
-        if (!error && data) {
-          renderRatings(data);
-          return;
-        }
-      }
-      renderRatings(readLocal(LOCAL_RATINGS_KEY));
-    }
-
-    document.getElementById("saveRatingBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("ratingStatus");
-      const targetType = document.getElementById("ratingType").value;
-      const targetName = document.getElementById("ratingTarget").value.trim();
-      const stars = Number(document.getElementById("ratingStars").value);
-      const comment = document.getElementById("ratingComment").value.trim();
-      const fileInput = document.getElementById("ratingMedia");
-      const file = fileInput.files[0] || null;
-
-      if (!targetName) {
-        statusEl.className = "status err";
-        statusEl.textContent = "कृपया नाम या सेवा का नाम लिखें।";
-        return;
-      }
-
-      statusEl.className = "status";
-      statusEl.textContent = "सेव किया जा रहा है...";
-
-      try {
-        const mediaUrl = await uploadMediaFile(file);
-        const payload = {
-          target_type: targetType,
-          target_name: targetName,
-          stars,
-          comment: comment || null,
-          media_url: mediaUrl
-        };
-
-        if (sbClient) {
-          const { error } = await sbClient.from("ratings").insert([payload]);
-          if (error) throw new Error(error.message);
-          statusEl.className = "status ok";
-          statusEl.textContent = "रेटिंग व मीडिया Supabase में सेव हो गई!";
-        } else {
-          const localRows = readLocal(LOCAL_RATINGS_KEY);
-          localRows.unshift({ ...payload, created_at: new Date().toISOString() });
-          writeLocal(LOCAL_RATINGS_KEY, localRows);
-          statusEl.className = "status ok";
-          statusEl.textContent = "लोकल मोड में सेव हो गई (Key जोड़ने पर क्लाउड में सेव होगी)।";
-        }
-
-        document.getElementById("ratingTarget").value = "";
-        document.getElementById("ratingComment").value = "";
-        fileInput.value = "";
-        await loadRatings();
-      } catch (err) {
-        statusEl.className = "status err";
-        statusEl.textContent = err.message || "सेव करने में त्रुटि आई।";
-      }
-    });
-
-    function renderAttendance(rows) {
-      const box = document.getElementById("attendanceList");
-      if (!rows || rows.length === 0) {
-        box.innerHTML = `<div class="item-meta">अभी तक कोई हाज़िरी दर्ज नहीं है।</div>`;
-        return;
-      }
-
-      box.innerHTML = rows.map((a) => {
-        const actionText = a.action_type === "check_out" ? "Check-Out" : "Check-In";
-        const timeStr = a.created_at ? new Date(a.created_at).toLocaleString("hi-IN") : "";
-        const coords = (a.latitude != null && a.longitude != null)
-          ? `${Number(a.latitude).toFixed(6)}, ${Number(a.longitude).toFixed(6)}`
-          : "लोकेशन उपलब्ध नहीं";
-        const mapUrl = a.maps_url || ((a.latitude != null && a.longitude != null)
-          ? `https://www.google.com/maps?q=${a.latitude},${a.longitude}`
-          : "");
-
-        return `
-          <div class="item">
-            <div class="item-head">
-              <span>${escapeHtml(a.staff_name_or_id)}</span>
-              <span>${escapeHtml(actionText)}</span>
-            </div>
-            <div class="item-meta">GPS: ${escapeHtml(coords)} • ${escapeHtml(timeStr)}</div>
-            ${mapUrl ? `<a class="map-link" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer">Google Maps पर देखें →</a>` : ""}
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function loadAttendance() {
-      if (sbClient) {
-        const { data, error } = await sbClient
-          .from("attendance")
-          .select("*")
-          .order("created_at", { ascending: false })
-          .limit(20);
-
-        if (!error && data) {
-          renderAttendance(data);
-          return;
-        }
-      }
-      renderAttendance(readLocal(LOCAL_ATTENDANCE_KEY));
-    }
-
-    function getCurrentCoords() {
-      return new Promise((resolve, reject) => {
-        if (!navigator.geolocation) {
-          reject(new Error("इस ब्राउज़र में GPS/लोकेशन समर्थित नहीं है।"));
-          return;
-        }
-        navigator.geolocation.getCurrentPosition(
-          (pos) => resolve({
-            latitude: pos.coords.latitude,
-            longitude: pos.coords.longitude
-          }),
-          () => reject(new Error("लोकेशन अनुमति नहीं मिली या GPS बंद है। कृपया Allow करें।")),
-          { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-        );
-      });
-    }
-
-    document.getElementById("markAttendanceBtn").addEventListener("click", async () => {
-      const statusEl = document.getElementById("attendanceStatus");
-      const staffName = document.getElementById("staffName").value.trim();
-      const actionType = document.getElementById("attendanceAction").value;
-
-      if (!staffName) {
-        statusEl.className = "status err";
-        statusEl.textContent = "कृपया स्टाफ / वेंडर का नाम या ID लिखें।";
-        return;
-      }
-
-      statusEl.className = "status";
-      statusEl.textContent = "GPS लोकेशन ली जा रही है...";
-
-      try {
-        const { latitude, longitude } = await getCurrentCoords();
-        const mapsUrl = `https://www.google.com/maps?q=${latitude},${longitude}`;
-        const payload = {
-          staff_name_or_id: staffName,
-          action_type: actionType,
-          latitude,
-          longitude,
-          maps_url: mapsUrl
-        };
-
-        if (sbClient) {
-          const { error } = await sbClient.from("attendance").insert([payload]);
-          if (error) throw new Error(error.message);
-          statusEl.className = "status ok";
-          statusEl.textContent = "हाज़िरी व Google Maps लोकेशन Supabase में सेव हो गई!";
-        } else {
-          const localRows = readLocal(LOCAL_ATTENDANCE_KEY);
-          localRows.unshift({ ...payload, created_at: new Date().toISOString() });
-          writeLocal(LOCAL_ATTENDANCE_KEY, localRows);
-          statusEl.className = "status ok";
-          statusEl.textContent = "लोकल मोड में हाज़िरी सेव हो गई (Key जोड़ने पर क्लाउड में सेव होगी)।";
-        }
-
-        await loadAttendance();
-      } catch (err) {
-        statusEl.className = "status err";
-        statusEl.textContent = err.message || "हाज़िरी लगाने में त्रुटि आई।";
-      }
-    });
-
-    document.getElementById("refreshAttendanceBtn").addEventListener("click", loadAttendance);
-
-    document.getElementById("askAiBtn").addEventListener("click", () => {
-      const q = document.getElementById("aiQuestion").value.trim().toLowerCase();
-      const box = document.getElementById("aiAnswer");
-      let reply = "इस हब से आप रेटिंग, फ़ोटो/वीडियो और GPS हाज़िरी सीधे डेटाबेस में सेव कर सकते हैं। बुकिंग, एडवांस, कमीशन या हाज़िरी के बारे में पूछें।";
-
-      if (q.includes("एडवांस") || q.includes("70")) {
-        reply = "बुकिंग के समय 70% एडवांस का नियम रखा गया है और पेमेंट सुरक्षित फ़्लो से जुड़ा रहता है।";
-      } else if (q.includes("कमीशन") || q.includes("10") || q.includes("पेनल्टी") || q.includes("15")) {
-        reply = "प्लेटफ़ॉर्म फ़्लो में 10% कमीशन और नियम उल्लंघन/मिसबिहेवियर पर 15% पेनल्टी का प्रावधान है।";
-      } else if (q.includes("हाज़िरी") || q.includes("gps") || q.includes("मैप") || q.includes("map")) {
-        reply = "हाज़िरी लगाते समय ब्राउज़र से GPS लोकेशन ली जाती है और उसका Google Maps लिंक डेटाबेस में सेव होता है।";
-      }
-
-      box.style.display = "block";
-      box.textContent = reply;
-    });
-
-    loadRatings();
-    loadAttendance();
+    applyTheme(); renderLoc(); calc(); detectCity();
   </script>
 </body>
 </html>
