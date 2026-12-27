@@ -178,12 +178,16 @@
         <input type="text" id="tUnit" placeholder="यूनिट / ट्रक का नाम" />
         <input type="text" id="tVeh" placeholder="गाड़ी नंबर (e.g. RJ-07-XX-0001)" />
       </div>
+      <div class="g2" style="margin-top:4px;">
+        <input type="text" id="tDriver" placeholder="ड्राइवर / क्रू लीड नाम" />
+        <input type="tel" id="tPhone" placeholder="ड्राइवर मोबाइल (10 अंक)" maxlength="10" />
+      </div>
       <select id="tStage">
-        <option value="Packed">पैकिंग तैयार (Packed)</option>
-        <option value="Dispatched">गोदाम से रवाना (Dispatched)</option>
-        <option value="En Route">रास्ते में (En Route)</option>
-        <option value="Arrived">इवेंट स्थल पहुँचा (Arrived)</option>
-        <option value="Setup Done">सेटअप पूरा (Setup Done)</option>
+        <option value="packed">पैकिंग तैयार (Packed)</option>
+        <option value="dispatched">गोदाम से रवाना (Dispatched)</option>
+        <option value="en_route">रास्ते में (En Route)</option>
+        <option value="arrived">इवेंट स्थल पहुँचा (Arrived)</option>
+        <option value="setup_done">सेटअप पूरा (Setup Done)</option>
       </select>
       <button type="button" class="btn" onclick="addTrack()">ट्रैकिंग अपडेट करें</button>
       <div id="trackList"></div>
@@ -420,6 +424,16 @@
     }
     async function rmSavedMedia(pkgId, mediaId) {
       await delMedia(mediaId);
+      const list = await loadScope('pkg_' + pkgId);
+      const pkg = (S.customPackages || []).find(x => x.id === pkgId);
+      if (pkg) {
+        pkg.photoCount = list.filter(x => x.kind === 'image').length;
+        pkg.videoCount = list.filter(x => x.kind === 'video').length;
+        pkg.mediaCount = list.length;
+        pkg.hasVideo = pkg.videoCount > 0;
+        pkg.hasMedia = list.length > 0;
+        save();
+      }
       await renderPkgMedia(pkgId);
     }
     async function renderPkgMedia(pkgId) {
@@ -430,11 +444,36 @@
       el.innerHTML = (imgs.length ? '<div class="gallery">' + imgs.map(m => '<div class="mcard"><img class="thumb" src="' + safeImg(m.url) + '" alt="' + esc(m.name) + '" /><button type="button" class="mdel" onclick="rmSavedMedia(\'' + safeId(pkgId) + '\',\'' + safeId(m.id) + '\')">×</button></div>').join('') + '</div>' : '') +
         (vids.length ? '<div class="vgrid">' + vids.map(m => '<div class="mcard"><video class="vid" src="' + safeImg(m.url) + '" controls playsinline></video><button type="button" class="mdel" onclick="rmSavedMedia(\'' + safeId(pkgId) + '\',\'' + safeId(m.id) + '\')">×</button></div>').join('') + '</div>' : '');
     }
+    const STAGE_LABELS = { packed:'पैकिंग तैयार (Packed)', dispatched:'रवाना (Dispatched)', en_route:'रास्ते में (En Route)', arrived:'पहुँच गया (Arrived)', setup_done:'सेटअप पूरा (Setup Done)' };
+    function normStage(s) {
+      const v = String(s || 'packed').toLowerCase().replace(/\s+/g, '_');
+      return STAGE_LABELS[v] ? v : 'packed';
+    }
     function addTrack() {
       const unit = document.getElementById('tUnit').value.trim(); if (!unit) { toast('यूनिट का नाम लिखें।'); return; }
+      const driverName = document.getElementById('tDriver').value.trim() || 'Assigned Crew Lead';
+      const driverPhone = document.getElementById('tPhone').value.replace(/\D/g, '').slice(0, 10);
+      const stage = normStage(document.getElementById('tStage').value);
       S.tracking = S.tracking || [];
-      S.tracking.unshift({ id:'tr_' + Date.now(), unit, vehicle:document.getElementById('tVeh').value.trim() || 'PENDING', stage:document.getElementById('tStage').value, location:S.location || 'Your Location', time:new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) });
-      save(); document.getElementById('tUnit').value = ''; renderAll(); toast('ट्रैकिंग अपडेट हुई।');
+      S.tracking.unshift({ id:'tr_' + Date.now(), unit, driverName, driverPhone, vehicle:document.getElementById('tVeh').value.trim().toUpperCase() || 'PENDING', stage, location:S.location || 'Your Location', time:new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) });
+      save();
+      document.getElementById('tUnit').value = '';
+      document.getElementById('tVeh').value = '';
+      document.getElementById('tDriver').value = '';
+      document.getElementById('tPhone').value = '';
+      renderAll();
+      toast('ट्रैकिंग यूनिट जोड़ी गई।');
+    }
+    function updTrackStage(id, st) {
+      const u = (S.tracking || []).find(x => x.id === id);
+      if (!u) return;
+      u.stage = normStage(st);
+      u.time = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
+      save(); renderAll(); toast('लाइव स्टेटस अपडेट: ' + STAGE_LABELS[u.stage]);
+    }
+    function delTrack(id) {
+      S.tracking = (S.tracking || []).filter(x => x.id !== id);
+      save(); renderAll(); toast('ट्रैकिंग यूनिट हटाई गई।');
     }
     function renderAll() {
       const last = (S.providers || [])[0];
@@ -446,7 +485,15 @@
         '<div id="pm_' + safeId(p.id) + '"></div></div>'
       ).join('');
       (S.customPackages || []).forEach(p => renderPkgMedia(p.id));
-      document.getElementById('trackList').innerHTML = (S.tracking || []).map(t => '<div class="item"><div class="row"><strong>' + esc(t.unit) + '</strong><span class="badge gold">' + esc(t.stage) + '</span></div><div class="mut" style="font-size:12px;">' + esc(t.vehicle) + ' · ' + esc(t.location) + ' · ' + esc(t.time) + '</div></div>').join('') || '<p class="mut" style="font-size:12px;">अभी कोई वाहन नहीं।</p>';
+      document.getElementById('trackList').innerHTML = (S.tracking || []).map(t => {
+        const cur = normStage(t.stage);
+        return '<div class="item"><div class="row"><strong>' + esc(t.unit) + '</strong>' +
+          '<div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">' +
+          '<select style="width:auto; margin:0; padding:5px 8px; font-size:12px;" onchange="updTrackStage(\'' + safeId(t.id) + '\',this.value)">' +
+          Object.keys(STAGE_LABELS).map(k => '<option value="' + k + '"' + (cur === k ? ' selected' : '') + '>' + STAGE_LABELS[k] + '</option>').join('') +
+          '</select><button type="button" class="btn btn-d btn-sm" onclick="delTrack(\'' + safeId(t.id) + '\')">×</button></div></div>' +
+          '<div class="mut" style="font-size:12px;">' + esc(t.vehicle || '') + (t.driverName ? ' · ' + esc(t.driverName) : '') + (t.driverPhone ? ' · ' + esc(t.driverPhone) : '') + ' · ' + esc(t.location || '') + ' · ' + esc(t.time || '') + '</div></div>';
+      }).join('') || '<p class="mut" style="font-size:12px;">अभी कोई वाहन नहीं।</p>';
       document.getElementById('inBookings').innerHTML = (S.bookings || []).map(b => '<div class="item"><div class="row"><strong class="mono">' + esc(b.invoice) + '</strong><span class="badge">' + esc(b.status) + ' · ' + esc(b.payStatus) + '</span></div><div>' + esc(b.pkg) + ' — <span class="mono">' + inr(b.total) + '</span> (100% पूरा भुगतान)</div><div class="mut" style="font-size:12px;">' + esc(b.date) + ' · ' + esc(b.location) + (b.sqft ? ' · ' + b.sqft + ' sq.ft' : '') + '</div></div>').join('') || '<p class="mut" style="font-size:12px;">अभी कोई बुकिंग नहीं।</p>';
     }
     applyTheme();
