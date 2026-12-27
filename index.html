@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0B0B0E" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="SK Events" />
   <link rel="manifest" href="./manifest.json" />
@@ -20,16 +22,16 @@
     .actions { display:flex; gap:6px; align-items:center; }
     .ctl { background:var(--card); color:var(--txt); border:1px solid var(--bd); border-radius:9px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer; }
     .wrap { position:relative; z-index:1; max-width:680px; margin:0 auto; padding:16px 14px calc(32px + env(safe-area-inset-bottom,0px)); }
-    .sk-watermark { position:fixed; inset:0; z-index:0; pointer-events:none; user-select:none; display:flex; align-items:center; justify-content:center; color:#D5AA36; opacity:.09; }
-    body.light-theme .sk-watermark { color:#9A721A; opacity:.10; }
+    .sk-watermark { position:fixed; inset:0; z-index:50; pointer-events:none; user-select:none; display:flex; align-items:center; justify-content:center; color:#D5AA36; opacity:.075; }
+    body.light-theme .sk-watermark { color:#8A6414; opacity:.07; }
     .sk-watermark svg { width:min(82vw,500px); height:min(82vw,500px); }
     @media print { .sk-watermark { display:none !important; } }
     .card { background:var(--card); border:1px solid var(--bds); border-radius:14px; padding:16px; margin:12px 0; }
     .gold-card { border-color:var(--bd); }
     .gb { color:var(--gb); } .gold { color:var(--gold); } .mut { color:var(--mut); } .mono { font-family:ui-monospace,Menlo,monospace; }
     label { display:block; font-size:12px; font-weight:600; color:var(--mut); margin-top:10px; }
-    input { width:100%; padding:11px 12px; margin-top:4px; background:var(--el); color:var(--txt); border:1px solid var(--bds); border-radius:10px; font-size:14px; outline:none; }
-    input:focus { border-color:var(--gold); }
+    input, select { width:100%; padding:11px 12px; margin-top:4px; background:var(--el); color:var(--txt); border:1px solid var(--bds); border-radius:10px; font-size:14px; outline:none; }
+    input:focus, select:focus { border-color:var(--gold); }
     .btn { width:100%; display:inline-flex; align-items:center; justify-content:center; gap:6px; border:none; border-radius:10px; padding:12px 14px; margin-top:12px; background:var(--gold); color:#11100C; font-weight:700; font-size:14px; cursor:pointer; text-decoration:none; }
     .btn-o { background:transparent; color:var(--gb); border:1px solid var(--bd); }
     .btn-g { background:#15803d; color:#fff; }
@@ -80,7 +82,7 @@
     <div class="actions">
       <a class="ctl" href="./features-hub.html" id="locPill" style="text-decoration:none;">Your Location</a>
       <button type="button" class="ctl" onclick="shareApp()">Share</button>
-      <select id="langSel" class="ctl" onchange="setLang(this.value)" aria-label="Language">
+      <select id="langSel" class="ctl" style="width:auto; margin:0; padding:6px 8px;" onchange="setLang(this.value)" aria-label="Language">
         <option value="hi">HI</option><option value="en">EN</option><option value="mr">MR</option>
         <option value="gu">GU</option><option value="pa">PA</option><option value="ta">TA</option>
         <option value="te">TE</option><option value="kn">KN</option><option value="ml">ML</option>
@@ -93,18 +95,23 @@
   <main class="wrap">
     <section id="loginBox" class="card gold-card" style="margin-top:20px;">
       <h1 class="gb" style="margin:0 0 6px; font-size:24px;">SK EVENTS PARIWAR</h1>
-      <p class="mut" style="margin:0 0 10px; font-size:13px;" id="subText">टेंट हाउस, DJ/साउंड, बैंड बाजा, होटल व मैरिज गार्डन बुकिंग पोर्टल</p>
+      <p class="mut" style="margin:0 0 10px; font-size:13px;" id="subText">ग्रामीण बजट से VIP शाही शादी तक — टेंट, DJ, बैंड, कैटरिंग, प्री-वेडिंग, दादिया, पंडित जी व हर प्रोग्राम एक ही छत के नीचे</p>
       <label id="lName">आपका नाम (Name)</label>
       <input type="text" id="inName" placeholder="e.g. Rajesh Sharma" maxlength="80" />
       <label id="lPhone">मोबाइल नंबर (Optional)</label>
       <input type="tel" id="inPhone" placeholder="10-digit mobile number" maxlength="10" />
+      <label id="lRole">आप किसके लिए आए हैं?</label>
+      <select id="inRole">
+        <option value="take">मुझे सेवा लेनी है (Customer / शादी-प्रोग्राम)</option>
+        <option value="give">मैं सेवा देना चाहता हूँ (Partner / विक्रेता)</option>
+      </select>
       <label>Gmail ID (@gmail.com)</label>
       <input type="email" id="inEmail" placeholder="example@gmail.com" maxlength="120" />
       <button type="button" class="btn" onclick="doLogin()" id="btnEnter">सुरक्षित प्रवेश करें →</button>
       <div class="links">
         <a href="./features-hub.html#privacy">Privacy Policy</a>
         <a href="./features-hub.html#terms">Terms &amp; Conditions</a>
-        <a href="./escrow.html">70% Advance &amp; Refund</a>
+        <a href="./escrow.html">100% Full Payment &amp; Refund</a>
       </div>
     </section>
 
@@ -120,23 +127,23 @@
 
       <div class="nav-grid">
         <a class="nav-card" href="./seeker.html">
-          <div><div class="nt">कस्टमर पोर्टल (Service Lena)</div><div class="ns">टेंट, DJ, बैंड बाजा (12), होटल/गार्डन (10)</div></div>
+          <div><div class="nt">कस्टमर पोर्टल (Service Lena)</div><div class="ns">60 आइटम: sq.ft, प्री-वेडिंग, दादिया, पंडित जी व अनलिमिटेड फोटो/वीडियो</div></div>
           <span class="gold">→</span>
         </a>
         <a class="nav-card" href="./provider.html">
-          <div><div class="nt">पार्टनर पोर्टल (Service Dena)</div><div class="ns">प्रोफ़ाइल, KYC, पैकेज/फोटो व लाइव ट्रैकिंग</div></div>
+          <div><div class="nt">पार्टनर पोर्टल (Service Dena)</div><div class="ns">कितनी भी फोटो/वीडियो अपलोड, अपना रेट, KYC व ट्रैकिंग</div></div>
           <span class="gold">→</span>
         </a>
         <a class="nav-card" href="./escrow.html">
-          <div><div class="nt">70% एडवांस / Escrow व UPI</div><div class="ns">UPI पेमेंट, UTR सबमिट व रिफंड नियम</div></div>
+          <div><div class="nt">100% पूरा भुगतान / UPI</div><div class="ns">UPI पेमेंट, UTR सबमिट व रिफंड नियम</div></div>
           <span class="gold">→</span>
         </a>
         <a class="nav-card" href="./features-hub.html">
-          <div><div class="nt">Features Hub (टूल्स व नियम)</div><div class="ns">GPS, कैलकुलेटर, सरकारी नियम, प्लानर</div></div>
+          <div><div class="nt">Features Hub (टूल्स व नियम)</div><div class="ns">GPS, sq.ft कैलकुलेटर, सरकारी नियम, प्लानर</div></div>
           <span class="gold">→</span>
         </a>
         <a class="nav-card" href="./admin.html" style="border-color:color-mix(in srgb,var(--bad) 50%,transparent);">
-          <div><div class="nt">एडमिन कंट्रोल पैनल</div><div class="ns">पासकोड लॉक · UPI/WhatsApp · KYC व UTR</div></div>
+          <div><div class="nt">एडमिन कंट्रोल पैनल</div><div class="ns">ग्राहक/पार्टनर डेटा बैकअप · KYC · UTR · CSV/JSON</div></div>
           <span style="color:var(--bad);">→</span>
         </a>
       </div>
@@ -156,21 +163,38 @@
       return { user:null, role:'take', lang:'hi', theme:'dark', wallet:0, location:'Your Location', locManual:false, distKm:6.5, eta:'~23 mins',
         settings:{ bizName:'SK Events Pariwar', wa:'', upi:'', upiName:'SK Events Pariwar', email:'skeventspariwar@gmail.com' },
         adminHash:'', adminSalt:'', adminFails:0, adminLockUntil:0,
-        providers:[], customPackages:[], bookings:[], tracking:[], reviews:[], complaints:[] };
+        directory:[], providers:[], customPackages:[], bookings:[], tracking:[], reviews:[], complaints:[] };
     }
-    function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); return p ? { ...def(), ...p, settings:{ ...def().settings, ...(p.settings||{}) } } : def(); } catch { return def(); } }
+    function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); return p ? { ...def(), ...p, settings:{ ...def().settings, ...(p.settings||{}) }, directory:Array.isArray(p.directory)?p.directory:[] } : def(); } catch { return def(); } }
     function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { toast('Storage full'); } }
     function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 3000); }
     let S = load();
+
+    function upsertDir(entry) {
+      S.directory = Array.isArray(S.directory) ? S.directory : [];
+      const email = String(entry.email || '').trim().toLowerCase();
+      const phone = String(entry.phone || '').replace(/\D/g, '').slice(0, 10);
+      const name = String(entry.name || '').trim();
+      if (!name && !email && !phone) return;
+      const now = new Date().toISOString();
+      const idx = S.directory.findIndex(x => (email && x.email && x.email.toLowerCase() === email) || (phone && x.phone && x.phone === phone));
+      if (idx >= 0) {
+        const cur = S.directory[idx];
+        S.directory[idx] = { ...cur, name: name || cur.name, email: email || cur.email, phone: phone || cur.phone, city: entry.city || cur.city || '', role: entry.role || cur.role || 'take', updatedAt: now };
+      } else {
+        S.directory.unshift({ id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: name || email.split('@')[0] || 'User', email, phone, city: entry.city || '', role: entry.role || 'take', source: entry.source || 'login', createdAt: now, updatedAt: now });
+      }
+    }
 
     function applyTheme() { document.body.classList.toggle('light-theme', S.theme === 'light'); document.getElementById('themeBtn').textContent = S.theme === 'light' ? 'Dark' : 'Light'; }
     function toggleTheme() { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(S); applyTheme(); }
     function setLang(l) {
       S.lang = l; save(S); document.documentElement.lang = l;
       const en = l === 'en';
-      document.getElementById('subText').textContent = en ? 'Tent House, DJ/Sound, Band Baja, Hotels & Marriage Gardens Booking Portal' : 'टेंट हाउस, DJ/साउंड, बैंड बाजा, होटल व मैरिज गार्डन बुकिंग पोर्टल';
+      document.getElementById('subText').textContent = en ? 'Budget Rural to VIP Royal Weddings — Tent, DJ, Band, Catering, Pre-Wedding, Dadiya Folk, Pandit Ji & Every Celebration' : 'ग्रामीण बजट से VIP शाही शादी तक — टेंट, DJ, बैंड, कैटरिंग, प्री-वेडिंग, दादिया, पंडित जी व हर प्रोग्राम एक ही छत के नीचे';
       document.getElementById('lName').textContent = en ? 'Your Name' : 'आपका नाम (Name)';
       document.getElementById('lPhone').textContent = en ? 'Mobile Number (Optional)' : 'मोबाइल नंबर (Optional)';
+      document.getElementById('lRole').textContent = en ? 'What are you here for?' : 'आप किसके लिए आए हैं?';
       document.getElementById('btnEnter').textContent = en ? 'Enter Portal →' : 'सुरक्षित प्रवेश करें →';
     }
     function shareApp() {
@@ -183,8 +207,13 @@
       const email = document.getElementById('inEmail').value.trim().toLowerCase();
       const name = document.getElementById('inName').value.trim() || email.split('@')[0];
       const phone = document.getElementById('inPhone').value.replace(/\D/g, '').slice(0, 10);
+      const role = document.getElementById('inRole').value === 'give' ? 'give' : 'take';
       if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(email)) { toast('कृपया सही @gmail.com आईडी लिखें।'); return; }
-      S.user = { name, email, phone }; save(S); render();
+      S.role = role;
+      S.user = { name, email, phone, role };
+      upsertDir({ name, email, phone, city: (S.location && S.location !== 'Your Location' && S.location !== 'Bikaner') ? S.location : '', role, source: 'login' });
+      save(S); render();
+      toast('सुरक्षित लॉगिन हो गया!');
     }
     function logout() { S.user = null; save(S); render(); }
     function renderLocBadge() {
@@ -199,7 +228,11 @@
         if (!res.ok) return;
         const d = await res.json();
         const label = [d.city, d.region].filter(Boolean).join(', ');
-        if (label) { S.location = label; save(S); renderLocBadge(); render(); }
+        if (label) {
+          S.location = label;
+          if (S.user) upsertDir({ name: S.user.name, email: S.user.email, phone: S.user.phone, city: label, role: S.user.role || S.role || 'take', source: 'login' });
+          save(S); renderLocBadge(); render();
+        }
       } catch {}
     }
     function render() {
@@ -208,6 +241,7 @@
       document.getElementById('loginBox').classList.toggle('hidden', !!S.user);
       document.getElementById('homeBox').classList.toggle('hidden', !S.user);
       if (!S.user) return;
+      upsertDir({ name: S.user.name, email: S.user.email, phone: S.user.phone, city: (S.location && S.location !== 'Your Location' && S.location !== 'Bikaner') ? S.location : '', role: S.user.role || S.role || 'take', source: 'login' });
       document.getElementById('helloTxt').textContent = 'नमस्ते, ' + S.user.name;
       const locTxt = (S.location && (S.locManual || S.location !== 'Bikaner')) ? ' · ' + S.location : '';
       document.getElementById('emailTxt').textContent = S.user.email + (S.user.phone ? ' · ' + S.user.phone : '') + locTxt;
