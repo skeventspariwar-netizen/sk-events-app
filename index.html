@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0B0B0E" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://ipapi.co https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="SK Events" />
   <link rel="manifest" href="./manifest.json" />
@@ -41,6 +41,13 @@
     @media (max-width:520px) { .nav-grid { grid-template-columns:1fr; } }
     .nav-card { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px; background:var(--el); border:1px solid var(--bds); border-radius:12px; color:var(--txt); text-decoration:none; }
     .nav-card:hover { border-color:var(--gold); }
+    .cat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px; }
+    @media (max-width:560px) { .cat-grid { grid-template-columns:repeat(2,1fr); } }
+    .cat-tile { display:flex; flex-direction:column; gap:3px; padding:12px; background:var(--el); border:1px solid var(--bds); border-radius:12px; color:var(--txt); text-decoration:none; transition:border-color .15s; }
+    .cat-tile:hover { border-color:var(--gold); }
+    .cat-t { font-weight:700; font-size:13px; color:var(--gb); }
+    .cat-s { font-size:11px; color:var(--mut); }
+    .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
     .nt { font-weight:700; font-size:14px; } .ns { font-size:11px; color:var(--mut); margin-top:2px; }
     .row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
     .links { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:14px; font-size:12px; color:var(--mut); }
@@ -125,9 +132,47 @@
         <div class="mut" style="font-size:12px;" id="emailTxt"></div>
       </div>
 
+      <div class="card gold-card">
+        <div class="row">
+          <div>
+            <div class="gold" style="font-size:12px; font-weight:700;">कार्यक्रम की लोकेशन व ETA</div>
+            <div style="font-size:15px; font-weight:700; margin-top:2px;" id="locCardTitle">Your Location</div>
+            <div class="mut mono" style="font-size:12px;" id="locCardMeta">~6.5 km · ~23 mins</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="ctl" onclick="useGpsHome()">लाइव GPS</button>
+            <a id="gmapHome" class="ctl" target="_blank" rel="noreferrer" style="text-decoration:none; color:var(--gold);" href="https://www.google.com/maps/search/?api=1&query=Bikaner+Rajasthan">मैप ↗</a>
+          </div>
+        </div>
+        <div class="chips">
+          <button type="button" class="ctl" onclick="quickCityHome('Bikaner')">Bikaner</button>
+          <button type="button" class="ctl" onclick="quickCityHome('Jaipur')">Jaipur</button>
+          <button type="button" class="ctl" onclick="quickCityHome('Jodhpur')">Jodhpur</button>
+          <button type="button" class="ctl" onclick="quickCityHome('Udaipur')">Udaipur</button>
+          <button type="button" class="ctl" onclick="quickCityHome('Delhi')">Delhi</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <span class="gb" style="font-weight:800; font-size:14px;">कैटेगरी चुनें (एक साथ कई सेवाएँ जोड़ें)</span>
+          <a href="./seeker.html" class="gold" style="font-size:12px; font-weight:700; text-decoration:none;">सभी देखें →</a>
+        </div>
+        <div class="cat-grid">
+          <a class="cat-tile" href="./seeker.html?cat=tent"><span class="cat-t">टेंट व मंडप</span><span class="cat-s">शामियाना, AC हैंगर</span></a>
+          <a class="cat-tile" href="./seeker.html?cat=dj"><span class="cat-t">DJ व साउंड</span><span class="cat-s">LED वॉल, लाइट</span></a>
+          <a class="cat-tile" href="./seeker.html?cat=band"><span class="cat-t">बैंड व बारात</span><span class="cat-s">ढोल, घोड़ी, कार</span></a>
+          <a class="cat-tile" href="./seeker.html?cat=venue"><span class="cat-t">होटल व गार्डन</span><span class="cat-s">हॉल, रिसॉर्ट, पैलेस</span></a>
+          <a class="cat-tile" href="./seeker.html?cat=catering"><span class="cat-t">हलवाई व खाना</span><span class="cat-s">बुफे, मिठाई, केक</span></a>
+          <a class="cat-tile" href="./seeker.html?cat=photo"><span class="cat-t">प्री-वेडिंग व फोटो</span><span class="cat-s">ड्रोन, रील, वीडियो</span></a>
+          <a class="cat-tile" href="./seeker.html?cat=rituals"><span class="cat-t">पंडित जी व दादिया</span><span class="cat-s">पूजा, संगीत, ढोलक</span></a>
+          <a class="cat-tile" href="./seeker.html?cat=extras"><span class="cat-t">कार्ड, ब्यूटी व कार</span><span class="cat-s">मेहंदी, साफा, बस</span></a>
+        </div>
+      </div>
+
       <div class="nav-grid">
         <a class="nav-card" href="./seeker.html">
-          <div><div class="nt">कस्टमर पोर्टल (Service Lena)</div><div class="ns">60 आइटम: sq.ft, प्री-वेडिंग, दादिया, पंडित जी व अनलिमिटेड फोटो/वीडियो</div></div>
+          <div><div class="nt">कस्टमर पोर्टल (Service Lena)</div><div class="ns">61 आइटम + मल्टी-सेलेक्ट बुकिंग बैग + sq.ft + अनलिमिटेड फोटो/वीडियो</div></div>
           <span class="gold">→</span>
         </a>
         <a class="nav-card" href="./provider.html">
@@ -166,7 +211,7 @@
         directory:[], providers:[], customPackages:[], bookings:[], tracking:[], reviews:[], complaints:[] };
     }
     function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); return p ? { ...def(), ...p, settings:{ ...def().settings, ...(p.settings||{}) }, directory:Array.isArray(p.directory)?p.directory:[] } : def(); } catch { return def(); } }
-    function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { toast('Storage full'); } }
+    function save(s = S) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { toast('Storage full'); } }
     function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 3000); }
     let S = load();
 
@@ -235,9 +280,45 @@
         }
       } catch {}
     }
+    function quickCityHome(city) {
+      S.location = city; S.locManual = true;
+      let h = 0; for (let i = 0; i < city.length; i++) h = (h * 31 + city.charCodeAt(i)) % 28;
+      S.distKm = Number((2.5 + h * 0.85).toFixed(1));
+      const mins = Math.max(8, Math.round((S.distKm / 25) * 60 + 8));
+      S.eta = mins >= 60 ? '~' + Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm' : '~' + mins + ' mins';
+      save(S); render(); toast('लोकेशन सेट: ' + city);
+    }
+    function useGpsHome() {
+      if (!navigator.geolocation) { toast('GPS उपलब्ध नहीं है।'); return; }
+      toast('GPS लोकेशन खोजी जा रही है...');
+      navigator.geolocation.getCurrentPosition(async p => {
+        let label = '';
+        try {
+          const res = await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(p.coords.latitude) + '&lon=' + encodeURIComponent(p.coords.longitude) + '&zoom=12&accept-language=en');
+          if (res.ok) {
+            const j = await res.json();
+            const a = j.address || {};
+            const c = a.city || a.town || a.village || a.county || a.state_district || '';
+            label = [c, a.state].filter(Boolean).join(', ') || '';
+          }
+        } catch {}
+        S.location = label || ('GPS (' + p.coords.latitude.toFixed(2) + ', ' + p.coords.longitude.toFixed(2) + ')');
+        S.locManual = true;
+        S.distKm = Math.max(1.8, Number((Math.abs(p.coords.latitude % 1) * 14 + 2).toFixed(1)));
+        const mins = Math.max(8, Math.round((S.distKm / 25) * 60 + 8));
+        S.eta = mins >= 60 ? '~' + Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm' : '~' + mins + ' mins';
+        save(S); render(); toast('GPS अपडेट: ' + S.location);
+      }, () => toast('GPS अनुमति नहीं मिली।'), { timeout:10000 });
+    }
     function render() {
       document.getElementById('topBrand').textContent = S.settings.bizName || 'SK Events Pariwar';
       renderLocBadge();
+      const lTitle = document.getElementById('locCardTitle');
+      const lMeta = document.getElementById('locCardMeta');
+      const gmap = document.getElementById('gmapHome');
+      if (lTitle) lTitle.textContent = S.location || 'Your Location';
+      if (lMeta) lMeta.textContent = '~' + (S.distKm || 6.5) + ' km · ' + (S.eta || '~23 mins');
+      if (gmap) gmap.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((S.location && S.location !== 'Your Location') ? S.location : 'Bikaner Rajasthan');
       document.getElementById('loginBox').classList.toggle('hidden', !!S.user);
       document.getElementById('homeBox').classList.toggle('hidden', !S.user);
       if (!S.user) return;
