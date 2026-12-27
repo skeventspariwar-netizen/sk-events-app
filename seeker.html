@@ -8,17 +8,17 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Partner &amp; KYC Portal — SK Events Pariwar</title>
+  <title>Customer Booking — SK Events Pariwar</title>
   <style>
-    :root { --bg:#0B0B0E; --grad:radial-gradient(circle at top,#241d0b 0%,#0B0B0E 62%); --card:#141318; --el:#1B1A20; --gold:#D5AA36; --gb:#F7EDCB; --bd:rgba(213,170,54,.35); --bds:rgba(255,255,255,.12); --txt:#F4F2EC; --mut:#A39E93; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; }
-    body.light-theme { --bg:#F8F6F1; --grad:radial-gradient(circle at top,#f4e7c1 0%,#F8F6F1 62%); --card:#fff; --el:#FAF8F4; --gold:#B88C1E; --gb:#725013; --bd:rgba(184,140,30,.38); --bds:#E5DEC9; --txt:#171614; --mut:#6E675C; --ok:#15803d; --warn:#b45309; --bad:#dc2626; }
+    :root { --bg:#0B0B0E; --grad:radial-gradient(circle at top,#241d0b 0%,#0B0B0E 62%); --card:#141318; --el:#1B1A20; --gold:#D5AA36; --gb:#F7EDCB; --bd:rgba(213,170,54,.35); --bds:rgba(255,255,255,.12); --txt:#F4F2EC; --mut:#A39E93; --ok:#4ade80; --bad:#f87171; --warn:#fbbf24; }
+    body.light-theme { --bg:#F8F6F1; --grad:radial-gradient(circle at top,#f4e7c1 0%,#F8F6F1 62%); --card:#fff; --el:#FAF8F4; --gold:#B88C1E; --gb:#725013; --bd:rgba(184,140,30,.38); --bds:#E5DEC9; --txt:#171614; --mut:#6E675C; --ok:#15803d; --bad:#dc2626; --warn:#b45309; }
     * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
     body { margin:0; min-height:100dvh; background:var(--grad); background-color:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-size:15px; line-height:1.45; overflow-x:hidden; }
     .hidden { display:none !important; }
-    .topbar { position:sticky; top:0; z-index:99; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--bd); }
+    .topbar { position:sticky; top:0; z-index:99; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--bd); }
     .brand { font-weight:800; color:var(--gb); text-decoration:none; font-size:15px; }
     .ctl { background:var(--card); color:var(--txt); border:1px solid var(--bd); border-radius:9px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer; text-decoration:none; }
-    .wrap { position:relative; z-index:1; max-width:760px; margin:0 auto; padding:12px 14px calc(32px + env(safe-area-inset-bottom,0px)); }
+    .wrap { position:relative; z-index:1; max-width:780px; margin:0 auto; padding:12px 14px calc(32px + env(safe-area-inset-bottom,0px)); }
     .sk-watermark { position:fixed; inset:0; z-index:50; pointer-events:none; user-select:none; display:flex; align-items:center; justify-content:center; color:#D5AA36; opacity:.075; }
     body.light-theme .sk-watermark { color:#8A6414; opacity:.07; }
     .sk-watermark svg { width:min(82vw,500px); height:min(82vw,500px); }
@@ -28,26 +28,43 @@
     .gb { color:var(--gb); } .gold { color:var(--gold); } .mut { color:var(--mut); } .mono { font-family:ui-monospace,Menlo,monospace; }
     .row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
     .g2 { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-    @media (max-width:520px) { .g2 { grid-template-columns:1fr; } }
-    label { display:block; font-size:12px; font-weight:600; color:var(--mut); margin-top:8px; }
-    input, select, textarea { width:100%; padding:10px 12px; margin-top:4px; background:var(--el); color:var(--txt); border:1px solid var(--bds); border-radius:10px; font-size:14px; font-family:inherit; outline:none; }
-    input:focus, select:focus { border-color:var(--gold); }
-    .btn { width:100%; border:none; border-radius:10px; padding:11px 14px; margin-top:10px; background:var(--gold); color:#11100C; font-weight:700; font-size:14px; cursor:pointer; }
-    .btn-d { background:transparent; color:var(--bad); border:1px solid color-mix(in srgb,var(--bad) 45%,transparent); }
-    .btn-o { background:transparent; color:var(--gb); border:1px solid var(--bd); }
-    .btn-sm { width:auto; margin-top:0; padding:6px 10px; font-size:12px; }
-    .item { background:var(--el); border:1px solid var(--bds); border-radius:10px; padding:11px; margin-top:8px; font-size:13px; }
-    .gallery { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .bgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; margin-top:10px; }
+    @media (max-width:540px) { .g2, .g3 { grid-template-columns:1fr; } }
+    .tabs, .chips { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; -webkit-overflow-scrolling:touch; }
+    .tab, .chip { white-space:nowrap; background:var(--el); color:var(--txt); border:1px solid var(--bds); border-radius:9px; padding:7px 11px; font-size:12px; font-weight:700; cursor:pointer; }
+    .tab.active, .chip.active { border-color:var(--gold); color:var(--gb); background:color-mix(in srgb,var(--gold) 16%,var(--el)); }
+    .bundle { padding:10px; background:var(--el); border:1px solid var(--bd); border-radius:10px; cursor:pointer; text-align:left; color:var(--txt); }
+    .bundle:hover { background:color-mix(in srgb,var(--gold) 14%,var(--el)); }
+    .pkg { background:var(--el); border:1px solid var(--bds); border-radius:12px; padding:11px; margin-top:8px; cursor:pointer; }
+    .pkg:hover { border-color:var(--gold); }
+    .pkg-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+    .thumb { width:62px; height:62px; object-fit:cover; border-radius:8px; flex-shrink:0; border:1px solid var(--bds); display:block; }
+    .gallery { display:flex; gap:7px; flex-wrap:wrap; margin-top:8px; }
     .mcard { position:relative; display:inline-block; }
-    .thumb { width:72px; height:72px; object-fit:cover; border-radius:8px; border:1px solid var(--bds); display:block; }
     .mdel { position:absolute; top:-6px; right:-6px; width:22px; height:22px; border-radius:99px; border:1px solid var(--bad); background:#171614; color:#f87171; font-size:12px; font-weight:800; cursor:pointer; line-height:1; }
     .vgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:8px; }
-    @media (max-width:520px) { .vgrid { grid-template-columns:1fr; } }
-    .vid { width:100%; max-height:200px; border-radius:9px; background:#000; border:1px solid var(--bd); display:block; }
+    @media (max-width:540px) { .vgrid { grid-template-columns:1fr; } }
+    .vid { width:100%; max-height:190px; border-radius:8px; background:#000; border:1px solid var(--bd); display:block; }
+    .ptag { font-size:12px; font-weight:800; color:var(--gb); white-space:nowrap; }
+    .qty-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 10px; background:var(--el); border:1px solid var(--bds); border-radius:10px; margin-top:6px; }
+    .qty-ctl { display:flex; align-items:center; gap:4px; flex-shrink:0; }
+    .qbtn { width:30px; height:30px; border-radius:8px; border:1px solid var(--bd); background:var(--card); color:var(--gb); font-weight:800; font-size:16px; cursor:pointer; }
+    .qinp { width:62px !important; margin:0 !important; padding:5px 6px !important; text-align:center; font-size:13px !important; }
+    label { display:block; font-size:12px; font-weight:600; color:var(--mut); margin-top:8px; }
+    input, select, textarea { width:100%; padding:10px 12px; margin-top:4px; background:var(--el); color:var(--txt); border:1px solid var(--bds); border-radius:10px; font-size:14px; font-family:inherit; outline:none; }
+    input:focus, select:focus, textarea:focus { border-color:var(--gold); }
+    textarea { min-height:70px; resize:vertical; }
+    .btn { width:100%; display:inline-flex; align-items:center; justify-content:center; gap:6px; border:none; border-radius:10px; padding:11px 14px; margin-top:10px; background:var(--gold); color:#11100C; font-weight:700; font-size:14px; cursor:pointer; text-decoration:none; }
+    .btn-o { background:transparent; color:var(--gb); border:1px solid var(--bd); }
+    .btn-g { background:#15803d; color:#fff; }
+    .btn-d { background:transparent; color:var(--bad); border:1px solid color-mix(in srgb,var(--bad) 45%,transparent); }
+    .btn-sm { width:auto; margin-top:0; padding:7px 11px; font-size:12px; }
+    .rule { background:color-mix(in srgb,var(--gold) 10%,var(--card)); border:1px solid var(--bd); border-radius:12px; padding:11px; font-size:12px; margin-top:10px; }
+    .item { background:var(--el); border:1px solid var(--bds); border-radius:10px; padding:11px; margin-top:8px; font-size:13px; }
     .badge { font-size:11px; font-weight:700; text-transform:uppercase; }
-    .b-ok { color:var(--ok); } .b-warn { color:var(--warn); }
-    .modal-bg { position:fixed; inset:0; z-index:900; background:rgba(0,0,0,.65); display:flex; align-items:center; justify-content:center; padding:16px; }
-    .modal { width:100%; max-width:360px; background:var(--card); border:1px solid var(--bd); border-radius:14px; padding:16px; }
+    .b-ok { color:var(--ok); } .b-warn { color:var(--warn); } .b-bad { color:var(--bad); }
+    .stars span { font-size:22px; cursor:pointer; margin-right:3px; }
     .toast { position:fixed; bottom:calc(16px + env(safe-area-inset-bottom,0px)); left:50%; transform:translateX(-50%); background:#171614; color:#F7EDCB; border:1px solid var(--gold); border-radius:10px; padding:10px 16px; font-size:13px; font-weight:600; z-index:999; max-width:92vw; text-align:center; }
   </style>
 </head>
@@ -80,140 +97,320 @@
     </svg>
   </div>
   <header class="topbar">
-    <a class="brand" href="./index.html">← होम · Partner</a>
+    <a class="brand" href="./index.html">← होम · Customer</a>
     <div style="display:flex; gap:6px;">
-      <a class="ctl" href="./seeker.html">Customer</a>
+      <a class="ctl" href="./escrow.html">100% UPI</a>
+      <a class="ctl" href="./features-hub.html">Tools</a>
       <button type="button" class="ctl" id="themeBtn" onclick="toggleTheme()">Light</button>
     </div>
   </header>
 
   <main class="wrap">
+    <!-- Quick Presets (5 Bundles) -->
     <section class="card gold-card">
       <div class="row">
-        <h2 class="gb" style="margin:0; font-size:17px;">पार्टनर प्रोफ़ाइल व KYC अपडेट</h2>
-        <span class="badge b-warn" id="kycBadge">Pending</span>
-      </div>
-      <div class="g2">
-        <div><label>बिजनेस / फर्म नाम</label><input type="text" id="pFirm" placeholder="e.g. Sharma Tent / Pandit Ji / Studio" maxlength="100" /></div>
-        <div><label>शहर / गाँव / इलाका</label><input type="text" id="pCity" placeholder="अपना शहर / इलाका लिखें" maxlength="80" /></div>
-      </div>
-      <div class="g2">
-        <div><label>मोबाइल नंबर (Admin डायरेक्टरी में सुरक्षित)</label><input type="tel" id="pPhone" placeholder="10-digit mobile" maxlength="10" /></div>
-        <div><label>सेवा श्रेणी</label>
-          <select id="pCat">
-            <option value="tent">टेंट हाउस व मंडप</option>
-            <option value="dj">DJ व साउंड</option>
-            <option value="band">बैंड बाजा व बारात</option>
-            <option value="catering">खान-पान / हलवाई</option>
-            <option value="venue">होटल / मैरिज गार्डन</option>
-            <option value="photo">प्री-वेडिंग, फोटो व वीडियो</option>
-            <option value="rituals">पंडित जी, पूजा, दादिया व महिला संगीत</option>
-            <option value="extras">कार्ड, मिठाई, केक, मेकअप, मेहंदी, ट्रांसपोर्ट</option>
-          </select>
+        <div>
+          <div class="gb" style="font-weight:800; font-size:17px;">शादी या कोई भी प्रोग्राम — एक क्लिक में पूरा सेटअप</div>
+          <div class="mut" style="font-size:12px;" id="userInfo"></div>
         </div>
+        <div class="mono gb" style="font-weight:800;" id="walletMini">₹ 0</div>
       </div>
-      <div class="g2">
-        <div><label>KYC ID प्रकार</label><select id="pDocType"><option>Aadhaar (Last 4 Digits Only)</option><option>PAN / GST Number</option><option>Shop / Udyam Registration</option></select></div>
-        <div><label>दस्तावेज़ नंबर (पूरा आधार कभी न डालें)</label><input type="text" id="pDocNo" placeholder="e.g. XXXX-1234 या GSTIN" maxlength="40" /></div>
+      <div class="bgrid">
+        <button type="button" class="bundle" onclick="applyBundle('gramin')">
+          <div class="gb" style="font-weight:800; font-size:13px;">गरीब / ग्रामीण शादी</div>
+          <div class="mut" style="font-size:11px;">1,000 sq.ft · दरी, कुर्सी, ढोल, हलवाई, पंडित जी, दादिया</div>
+        </button>
+        <button type="button" class="bundle" onclick="applyBundle('city')">
+          <div class="gb" style="font-weight:800; font-size:13px;">मध्यम शहरी शादी</div>
+          <div class="mut" style="font-size:11px;">3,500 sq.ft · मंडप, DJ, बैंड, प्री-वेडिंग, मेकअप, पंडित</div>
+        </button>
+        <button type="button" class="bundle" onclick="applyBundle('vip')">
+          <div class="gb" style="font-weight:800; font-size:13px;">VIP शाही शादी</div>
+          <div class="mut" style="font-size:11px;">10,000 sq.ft · हैंगर AC, ड्रोन, विंटेज कार, रॉयल बुफ़े</div>
+        </button>
+        <button type="button" class="bundle" onclick="applyBundle('sangeet_pooja')">
+          <div class="gb" style="font-weight:800; font-size:13px;">दादिया / संगीत / पूजा</div>
+          <div class="mut" style="font-size:11px;">800 sq.ft · महिला संगीत, ढोलक मंडली, हवन, कथा</div>
+        </button>
+        <button type="button" class="bundle" onclick="applyBundle('birthday_party')">
+          <div class="gb" style="font-weight:800; font-size:13px;">जन्मदिन / एनिवर्सरी</div>
+          <div class="mut" style="font-size:11px;">600 sq.ft · गुब्बारा थीम, केक, साउंड, रील इन्वाइट</div>
+        </button>
       </div>
-      <label>KYC / शॉप फोटो (Optional)</label>
-      <input type="file" id="pPhoto" accept="image/*" />
-      <button type="button" class="btn" onclick="saveProfile()">प्रोफ़ाइल व KYC सबमिट करें</button>
     </section>
 
+    <!-- Square Feet Area Sizing -->
     <section class="card gold-card">
-      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">अपना काम (कितनी भी फोटो/वीडियो) व अपना रेट जोड़ें</h2>
-      <p class="mut" style="font-size:12px; margin:0 0 6px;">आप जितनी चाहें उतनी <b>फोटो (≤15MB प्रत्येक)</b> और <b>वीडियो (MP4/WebM/MOV, ≤50MB प्रत्येक)</b> एक-एक करके या एक साथ जोड़ सकते हैं और किसी भी फाइल को कभी भी हटा सकते हैं। भुगतान नीति: <b>100% पूरा भुगतान (Full Payment)</b>।</p>
-      <div class="g2">
-        <div><label>श्रेणी</label>
-          <select id="cCat">
-            <option value="tent">टेंट हाउस व मंडप</option>
-            <option value="dj">DJ, लाइट व साउंड</option>
-            <option value="band">बैंड बाजा व एंट्री</option>
-            <option value="catering">खान-पान / हलवाई</option>
-            <option value="venue">होटल / मैरिज गार्डन</option>
-            <option value="photo">प्री-वेडिंग, फोटो व वीडियो</option>
-            <option value="rituals">पंडित जी, पूजा, दादिया व महिला संगीत</option>
-            <option value="extras">कार्ड, मिठाई, केक, मेकअप, मेहंदी, ट्रांसपोर्ट</option>
-          </select>
-        </div>
-        <div><label>रेट इकाई (Rate Unit)</label>
-          <select id="cUnit">
-            <option value="प्रति दिन">प्रति दिन (Per Day)</option>
-            <option value="प्रति sq.ft">प्रति sq.ft (Square Feet)</option>
-            <option value="प्रति पीस">प्रति पीस / सेट (Per Piece)</option>
-            <option value="प्रति प्लेट">प्रति प्लेट (Per Plate)</option>
-            <option value="प्रति शूट">प्रति शूट (Per Shoot)</option>
-            <option value="प्रति घंटा">प्रति घंटा (Per Hour)</option>
-            <option value="प्रति इवेंट">प्रति इवेंट (Full Event)</option>
-          </select>
-        </div>
+      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">जगह का साइज (Square Feet / sq.ft)</h2>
+      <div class="g3">
+        <div><label>लंबाई (ft)</label><input type="number" id="sqL" placeholder="e.g. 50" min="0" max="1000" oninput="syncSqftFromLW()" /></div>
+        <div><label>चौड़ाई (ft)</label><input type="number" id="sqW" placeholder="e.g. 40" min="0" max="1000" oninput="syncSqftFromLW()" /></div>
+        <div><label>कुल जगह (sq.ft)</label><input type="number" id="bkSqft" value="0" min="0" max="100000" oninput="calcTotals()" /></div>
       </div>
-      <div class="g2">
-        <div><label>न्यूनतम रेट (₹)</label><input type="number" id="cPrice" placeholder="e.g. 50 या 15000" min="10" /></div>
-        <div><label>अधिकतम रेट (₹ Optional)</label><input type="number" id="cMaxPrice" placeholder="e.g. 25000" min="10" /></div>
+      <div class="chips" style="margin-top:8px;">
+        <button type="button" class="chip" onclick="setSqft(400)">400 sq.ft (आँगन)</button>
+        <button type="button" class="chip" onclick="setSqft(1000)">1,000 sq.ft</button>
+        <button type="button" class="chip" onclick="setSqft(2500)">2,500 sq.ft</button>
+        <button type="button" class="chip" onclick="setSqft(5000)">5,000 sq.ft</button>
+        <button type="button" class="chip" onclick="setSqft(10000)">10,000 sq.ft</button>
+        <button type="button" class="chip" onclick="setSqft(20000)">20,000 sq.ft (VIP)</button>
       </div>
-      <label>पैकेज / सेवा नाम</label><input type="text" id="cName" placeholder="e.g. प्री-वेडिंग शूट, दादिया लोकगीत मंडली, पंडित जी या शाही मंडप" maxlength="100" />
-      <label>विवरण / क्षमता / शामिल सामान</label><input type="text" id="cDesc" placeholder="e.g. 300 मेहमान, लाइटिंग, ढोलक, ड्रोन व हवन सामग्री सहित" maxlength="220" />
       <div class="g2">
         <div>
-          <label>+ फोटो जोड़ें (Unlimited, बार-बार चुन सकते हैं)</label>
-          <input type="file" id="cPhotos" accept="image/*" multiple onchange="addDraftFiles(this,'image')" />
+          <label>टेंट / पंडाल प्रकार (प्रति sq.ft दर)</label>
+          <select id="bkSqRate" onchange="calcTotals()">
+            <option value="0">केवल जगह (टेंट बिना ₹0/sq.ft)</option>
+            <option value="8">सादा दरी + कनात / बजट (₹8/sq.ft)</option>
+            <option value="18">शामियाना + कार्पेट + कूलर (₹18/sq.ft)</option>
+            <option value="35">शाही पंडाल + सीलिंग + झूमर (₹35/sq.ft)</option>
+            <option value="65">VIP जर्मन हैंगर AC डोम (₹65/sq.ft)</option>
+          </select>
         </div>
         <div>
-          <label>+ वीडियो जोड़ें (Unlimited MP4/WebM, ≤50MB each)</label>
-          <input type="file" id="cVideo" accept="video/mp4,video/webm,video/quicktime" multiple onchange="addDraftFiles(this,'video')" />
+          <label>इलाका / बजट श्रेणी</label>
+          <select id="bkTier" onchange="calcTotals()">
+            <option value="0.85">ग्रामीण / गरीब बजट (0.85x)</option>
+            <option value="0.95">कस्बा / छोटा शहर (0.95x)</option>
+            <option value="1" selected>मध्यम शहर (1.0x)</option>
+            <option value="1.35">मेट्रो / VIP शाही (1.35x)</option>
+          </select>
         </div>
       </div>
-      <div id="draftStats" class="mut" style="font-size:12px; margin-top:6px;"></div>
-      <div id="draftPhotos" class="gallery"></div>
-      <div id="draftVideos" class="vgrid"></div>
-      <button type="button" class="btn" onclick="addPkg()">पैकेज, रेट व सभी फोटो/वीडियो सेव करें</button>
-      <div id="myPkgs"></div>
+    </section>
+
+    <!-- All-in-One 61-Item Quantity Picker -->
+    <section class="card gold-card">
+      <div class="row">
+        <h2 class="gb" style="margin:0; font-size:17px;">शादी व हर प्रोग्राम के सभी आइटम (61 आइटम)</h2>
+        <button type="button" class="btn btn-o btn-sm" onclick="clearItems()">सभी 0 करें</button>
+      </div>
+      <div class="tabs" style="margin-top:8px;">
+        <button type="button" class="tab active" data-icat="tent" onclick="setItemCat('tent')">टेंट व बैठने की व्यवस्था</button>
+        <button type="button" class="tab" data-icat="dj" onclick="setItemCat('dj')">DJ, साउंड व लाइट</button>
+        <button type="button" class="tab" data-icat="band" onclick="setItemCat('band')">बैंड बाजा व बारात</button>
+        <button type="button" class="tab" data-icat="catering" onclick="setItemCat('catering')">हलवाई, खाना व मिठाई</button>
+        <button type="button" class="tab" data-icat="photo" onclick="setItemCat('photo')">प्री-वेडिंग व फोटो/वीडियो</button>
+        <button type="button" class="tab" data-icat="rituals" onclick="setItemCat('rituals')">पंडित जी, दादिया व संगीत</button>
+        <button type="button" class="tab" data-icat="extras" onclick="setItemCat('extras')">कार्ड, ब्यूटी, ट्रैवल व बाकी सब</button>
+      </div>
+      <div id="itemList"></div>
+      <div id="itemSummary" class="rule hidden"></div>
+    </section>
+
+    <!-- Ready Packages + Partner Uploaded Packages -->
+    <section class="card">
+      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">तैयार पैकेज व पार्टनर सेवाएं (फोटो/वीडियो सहित)</h2>
+      <div class="tabs" style="margin-top:6px;">
+        <button type="button" class="tab ptab active" data-cat="tent" onclick="setCat('tent')">टेंट</button>
+        <button type="button" class="tab ptab" data-cat="dj" onclick="setCat('dj')">DJ/साउंड</button>
+        <button type="button" class="tab ptab" data-cat="band" onclick="setCat('band')">बैंड बाजा</button>
+        <button type="button" class="tab ptab" data-cat="catering" onclick="setCat('catering')">खान-पान</button>
+        <button type="button" class="tab ptab" data-cat="venue" onclick="setCat('venue')">होटल/गार्डन</button>
+        <button type="button" class="tab ptab" data-cat="photo" onclick="setCat('photo')">प्री-वेडिंग/फोटो</button>
+        <button type="button" class="tab ptab" data-cat="rituals" onclick="setCat('rituals')">पंडित जी/दादिया</button>
+        <button type="button" class="tab ptab" data-cat="extras" onclick="setCat('extras')">एक्स्ट्रा सेवाएं</button>
+      </div>
+      <input type="text" id="qBox" placeholder="सर्च करें (प्री-वेडिंग, दादिया, पंडित, कार्ड, मेकअप, ढोल, होटल...)" oninput="renderPkgs()" />
+      <div id="pkgList"></div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="card gold-card">
+      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">बुकिंग दर्ज करें (100% पूरा भुगतान नीति)</h2>
+      <div class="g2">
+        <div><label>ग्राहक का नाम (Admin रिकॉर्ड हेतु)</label><input type="text" id="bkCustName" placeholder="आपका नाम" maxlength="80" /></div>
+        <div><label>मोबाइल नंबर (संपर्क / WhatsApp)</label><input type="tel" id="bkCustPhone" placeholder="10-digit mobile" maxlength="10" /></div>
+      </div>
+      <label>चुना हुआ पैकेज / शादी ऑर्डर नाम</label>
+      <input type="text" id="bkPkg" placeholder="पैकेज चुनें या अपना ऑर्डर नाम लिखें" maxlength="160" />
+      <div class="g2">
+        <div><label>इवेंट तारीख</label><input type="date" id="bkDate" /></div>
+        <div><label>कितने दिन?</label><input type="number" id="bkDays" value="1" min="1" max="30" oninput="calcTotals()" /></div>
+      </div>
+      <div class="g2">
+        <div>
+          <label>बेस पैकेज रेट (₹ प्रति दिन — यदि पैकेज लिया हो)</label>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="ctl" onclick="nudge(-1000)">−1k</button>
+            <input type="number" id="bkRate" value="0" min="0" oninput="calcTotals()" />
+            <button type="button" class="ctl" onclick="nudge(1000)">+1k</button>
+          </div>
+        </div>
+        <div>
+          <label>जगह / एरिया संख्या</label>
+          <select id="bkSpace" onchange="calcTotals()">
+            <option value="1">1 जगह (1x)</option>
+            <option value="1.25">2 जगह (+25%)</option>
+            <option value="1.5">3+ जगह (+50%)</option>
+          </select>
+        </div>
+      </div>
+      <div class="g2">
+        <div><label>मेहमान संख्या</label><input type="number" id="bkGuests" value="150" min="10" /></div>
+        <div><label>रेट नोट (छूट / कारण)</label><input type="text" id="bkRateNote" placeholder="Discount requested..." maxlength="160" /></div>
+      </div>
+      <div class="g2">
+        <div>
+          <label>+ वेन्यू / रेफरेंस फोटो जोड़ें (Unlimited, ≤15MB each)</label>
+          <input type="file" id="bkPhotos" accept="image/*" multiple onchange="addBkDraft(this,'image')" />
+        </div>
+        <div>
+          <label>+ वेन्यू / रेफरेंस वीडियो जोड़ें (Unlimited MP4/WebM, ≤50MB)</label>
+          <input type="file" id="bkVideos" accept="video/mp4,video/webm,video/quicktime" multiple onchange="addBkDraft(this,'video')" />
+        </div>
+      </div>
+      <div id="bkDraftStats" class="mut" style="font-size:12px; margin-top:6px;"></div>
+      <div id="bkDraftPhotos" class="gallery"></div>
+      <div id="bkDraftVideos" class="vgrid"></div>
+      <label>नोट्स / टाइमिंग</label>
+      <textarea id="bkNotes" placeholder="गेट साइज, रंग, पूजा समय, दादिया गीत, प्री-वेडिंग लोकेशन..." maxlength="600"></textarea>
+      <div class="rule">
+        <div class="row"><span>पैकेज बेस:</span><strong class="mono" id="bdPkg">₹ 0</strong></div>
+        <div class="row"><span>sq.ft टेंट / जगह:</span><strong class="mono" id="bdSqft">₹ 0</strong></div>
+        <div class="row"><span>चुने गए आइटम मात्रा:</span><strong class="mono" id="bdItems">₹ 0</strong></div>
+        <div class="row" style="margin-top:6px; padding-top:6px; border-top:1px solid var(--bd);"><span><b>कुल राशि (100% पूरा भुगतान UPI / Escrow):</b></span><strong class="mono gb" style="font-size:17px;" id="totDisp">₹ 0</strong></div>
+      </div>
+      <button type="button" class="btn" onclick="bookNow()">बुकिंग सेव करें → 100% पूरा भुगतान</button>
     </section>
 
     <section class="card">
-      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">लाइव वाहन / सेटअप ट्रैकिंग</h2>
-      <div class="g2">
-        <input type="text" id="tUnit" placeholder="यूनिट / ट्रक का नाम" />
-        <input type="text" id="tVeh" placeholder="गाड़ी नंबर (e.g. RJ-07-XX-0001)" />
+      <div class="row">
+        <h2 class="gb" style="margin:0; font-size:16px;">मेरी बुकिंग्स</h2>
+        <a class="ctl" href="./escrow.html">पेमेंट / UTR पेज →</a>
       </div>
-      <select id="tStage">
-        <option value="Packed">पैकिंग तैयार (Packed)</option>
-        <option value="Dispatched">गोदाम से रवाना (Dispatched)</option>
-        <option value="En Route">रास्ते में (En Route)</option>
-        <option value="Arrived">इवेंट स्थल पहुँचा (Arrived)</option>
-        <option value="Setup Done">सेटअप पूरा (Setup Done)</option>
-      </select>
-      <button type="button" class="btn" onclick="addTrack()">ट्रैकिंग अपडेट करें</button>
-      <div id="trackList"></div>
+      <div id="myBookings"></div>
     </section>
 
     <section class="card">
-      <h2 class="gb" style="margin:0 0 6px; font-size:16px;">प्राप्त बुकिंग्स (100% पूरा भुगतान)</h2>
-      <div id="inBookings"></div>
+      <h2 class="gb" style="margin:0 0 6px; font-size:16px;">रेटिंग व शिकायत टिकट</h2>
+      <div class="stars" id="stars">
+        <span onclick="setStar(1)">★</span><span onclick="setStar(2)">★</span><span onclick="setStar(3)">★</span><span onclick="setStar(4)">★</span><span onclick="setStar(5)">★</span>
+      </div>
+      <input type="text" id="revTarget" placeholder="पैकेज / सर्विस नाम" />
+      <textarea id="revText" placeholder="अपना अनुभव लिखें..."></textarea>
+      <button type="button" class="btn btn-o" onclick="postReview()">रेटिंग सेव करें</button>
+      <div id="revList"></div>
+
+      <h3 class="gb" style="margin:14px 0 4px; font-size:15px;">शिकायत दर्ज करें</h3>
+      <select id="cmpCat"><option>Late Arrival</option><option>Quality Issue</option><option>Billing &amp; Refund</option><option>Crew Behavior</option><option>Other</option></select>
+      <input type="text" id="cmpRef" placeholder="बुकिंग नंबर (Optional)" />
+      <textarea id="cmpText" placeholder="समस्या लिखें..."></textarea>
+      <button type="button" class="btn btn-d" onclick="postComplaint()">शिकायत भेजें</button>
+      <div id="cmpList"></div>
     </section>
   </main>
 
-  <div id="cfModal" class="modal-bg hidden" onclick="closeCf()">
-    <div class="modal" onclick="event.stopPropagation()">
-      <h3 class="gb" style="margin:0 0 6px;">पैकेज हटाएँ?</h3>
-      <p class="mut" id="cfTxt" style="font-size:13px; margin:0 0 12px;"></p>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-o btn-sm" onclick="closeCf()">रद्द करें</button>
-        <button type="button" class="btn btn-d btn-sm" onclick="doCf()">हटाएँ</button>
-      </div>
-    </div>
-  </div>
   <div id="toast" class="toast hidden"></div>
-
   <script>
     const KEY = 'sk_events_pariwar_merged_v1';
     const IDB_NAME = 'sk_events_media_v1';
     const IDB_STORE = 'media';
-    const DRAFT_SCOPE = 'provider_draft';
+    const DRAFT_SCOPE = 'seeker_draft';
+    const ADV = 1.0; // 100% Full Payment
     const urlPool = {};
-    let pendingDelId = null;
+
+    const ITEMS = [
+      // TENT & SEATING (16)
+      { id:'chair-plastic', cat:'tent', name:'प्लास्टिक कुर्सी (सादा)', unit:'पीस', rate:12, step:10, tier:'बजट' },
+      { id:'chair-banquet', cat:'tent', name:'कुशन बैंक्वेट कुर्सी (कवर सहित)', unit:'पीस', rate:45, step:10, tier:'शहरी' },
+      { id:'sofa-vip', cat:'tent', name:'VIP महाराजा सोफा सेट', unit:'सेट', rate:900, step:1, tier:'VIP' },
+      { id:'table-cover', cat:'tent', name:'टेबल (गोल/लम्बी कवर सहित)', unit:'पीस', rate:180, step:2, tier:'बजट' },
+      { id:'carpet-dari', cat:'tent', name:'दरी / मैटिंग / कालीन', unit:'100 sq.ft', rate:350, step:1, tier:'ग्रामीण' },
+      { id:'bedding-set', cat:'tent', name:'गद्दा, रजाई व तकिया (बारात ठहराव)', unit:'सेट', rate:180, step:5, tier:'ग्रामीण' },
+      { id:'stage-backdrop', cat:'tent', name:'स्टेज व बैकड्रॉप सजावट', unit:'सेट', rate:8000, step:1, tier:'शहरी' },
+      { id:'mandap-royal', cat:'tent', name:'शाही मंडप (हल्दी/फेरे/वरमाला)', unit:'सेट', rate:15000, step:1, tier:'शहरी' },
+      { id:'gate-flower', cat:'tent', name:'वेलकम गेट व फूल सजावट', unit:'सेट', rate:6000, step:1, tier:'शहरी' },
+      { id:'balloon-theme', cat:'tent', name:'जन्मदिन / एनिवर्सरी गुब्बारा व थीम डेकोर', unit:'सेट', rate:3500, step:1, tier:'बजट' },
+      { id:'cooler-jumbo', cat:'tent', name:'जंबो कूलर / बड़ा पंखा', unit:'पीस', rate:650, step:1, tier:'बजट' },
+      { id:'ac-tower', cat:'tent', name:'टावर AC / मिस्टिंग फैन', unit:'पीस', rate:2500, step:1, tier:'VIP' },
+      { id:'dg-generator', cat:'tent', name:'साइलेंट जनरेटर (DG Set)', unit:'दिन', rate:6500, step:1, tier:'शहरी' },
+      { id:'lights-set', cat:'tent', name:'झूमर, फेयरी व घर की झालर लाइटिंग', unit:'सेट', rate:3500, step:1, tier:'शहरी' },
+      { id:'water-tanker', cat:'tent', name:'पानी टैंकर / RO डिस्पेंसर व कैंपर', unit:'सेट', rate:1200, step:1, tier:'बजट' },
+      { id:'portable-toilet', cat:'tent', name:'मोबाइल टॉयलेट / वैनिटी वैन (VIP)', unit:'यूनिट', rate:8500, step:1, tier:'VIP' },
+      // DJ, SOUND & STAGE (6)
+      { id:'sound-basic', cat:'dj', name:'छोटा माइक व स्पीकर (भजन/पूजा/घर)', unit:'सेट', rate:1800, step:1, tier:'बजट' },
+      { id:'dj-5000', cat:'dj', name:'5000W+ DJ सिस्टम (ऑपरेटर सहित)', unit:'सेट', rate:12000, step:1, tier:'शहरी' },
+      { id:'led-wall', cat:'dj', name:'HD LED वॉल स्क्रीन (8×12 ft)', unit:'सेट', rate:14000, step:1, tier:'VIP' },
+      { id:'dance-floor', cat:'dj', name:'LED डांस फ्लोर (100 sq.ft)', unit:'100 sq.ft', rate:4500, step:1, tier:'VIP' },
+      { id:'cold-pyro', cat:'dj', name:'ट्रस, शार्पी, स्मोक व कोल्ड आतिशबाजी', unit:'सेट', rate:6500, step:1, tier:'VIP' },
+      { id:'anchor-host', cat:'dj', name:'एंकर / स्टेज होस्ट / गेम शो', unit:'इवेंट', rate:8500, step:1, tier:'शहरी' },
+      // BAND & BARAAT (5)
+      { id:'dhol-player', cat:'band', name:'ढोल / ताशा कलाकार', unit:'कलाकार', rate:1500, step:1, tier:'ग्रामीण' },
+      { id:'brass-band', cat:'band', name:'ब्रास / पंजाबी / नाशिक बैंड टीम', unit:'टीम', rate:12000, step:1, tier:'शहरी' },
+      { id:'ghodi-baggi', cat:'band', name:'घोड़ी / बग्गी व LED छतर लवाजमा', unit:'यूनिट', rate:14000, step:1, tier:'शहरी' },
+      { id:'vintage-car', cat:'band', name:'विंटेज कार / सजी दूल्हा कार', unit:'कार', rate:18000, step:1, tier:'VIP' },
+      { id:'fireworks', cat:'band', name:'पटाखे व बारात आतिशबाजी पैकेज', unit:'सेट', rate:5500, step:1, tier:'शहरी' },
+      // CATERING, HALWAI & SWEETS (9)
+      { id:'halwai-team', cat:'catering', name:'देसी हलवाई व रसोइया टीम', unit:'टीम', rate:7500, step:1, tier:'ग्रामीण' },
+      { id:'plate-basic', cat:'catering', name:'शादी खाना प्लेट (सादा देसी/बजट)', unit:'प्लेट', rate:220, step:25, tier:'बजट' },
+      { id:'plate-mid', cat:'catering', name:'स्टैंडर्ड वेडिंग बुफे प्लेट', unit:'प्लेट', rate:420, step:25, tier:'शहरी' },
+      { id:'plate-vip', cat:'catering', name:'रॉयल बुफे प्लेट (मल्टी-कुजीन VIP)', unit:'प्लेट', rate:650, step:25, tier:'VIP' },
+      { id:'kitchen-utensils', cat:'catering', name:'गैस भट्ठी, तंदूर व बर्तन सेट', unit:'सेट', rate:3500, step:1, tier:'ग्रामीण' },
+      { id:'chaat-stall', cat:'catering', name:'चाट / चाय-कॉफी / जूस / पान स्टॉल', unit:'स्टॉल', rate:4500, step:1, tier:'शहरी' },
+      { id:'mithai-box', cat:'catering', name:'मिठाई डिब्बा / लड्डू-बर्फी (भाजी/रिटर्न)', unit:'डिब्बा', rate:250, step:10, tier:'बजट' },
+      { id:'bakery-cake', cat:'catering', name:'कस्टम केक (जन्मदिन/एंगेजमेंट/शादी)', unit:'kg', rate:900, step:1, tier:'शहरी' },
+      { id:'waiter-staff', cat:'catering', name:'वेटर / सर्विंग स्टाफ', unit:'व्यक्ति', rate:700, step:2, tier:'शहरी' },
+      // PRE-WEDDING, PHOTO & VIDEO (7)
+      { id:'prewedding-shoot', cat:'photo', name:'प्री-वेडिंग शूट (फोटो + रील + सिनेमैटिक)', unit:'शूट', rate:15000, step:1, tier:'शहरी' },
+      { id:'prewedding-vip', cat:'photo', name:'VIP डेस्टिनेशन प्री-वेडिंग + ड्रोन फिल्म', unit:'शूट', rate:45000, step:1, tier:'VIP' },
+      { id:'save-the-date', cat:'photo', name:'सेव-द-डेट रील / डिजिटल वीडियो कार्ड', unit:'वीडियो', rate:1500, step:1, tier:'बजट' },
+      { id:'photo-video', cat:'photo', name:'शादी फोटोग्राफी व वीडियोग्राफी टीम', unit:'टीम', rate:18000, step:1, tier:'शहरी' },
+      { id:'candid-photo', cat:'photo', name:'कैंडिड फोटोग्राफी + सिनेमैटिक वीडियो', unit:'टीम', rate:28000, step:1, tier:'VIP' },
+      { id:'drone-crane', cat:'photo', name:'ड्रोन + जिमी क्रेन + लाइव LED टेलीकास्ट', unit:'यूनिट', rate:9500, step:1, tier:'VIP' },
+      { id:'photo-album', cat:'photo', name:'हार्डकवर करिश्मा एल्बम (40 शीट)', unit:'एल्बम', rate:5500, step:1, tier:'शहरी' },
+      // PANDIT JI, POOJA, DADIYA & LADIES SANGEET (8)
+      { id:'pandit-shadi', cat:'rituals', name:'पंडित जी (शादी फेरे, वरमाला व लग्न)', unit:'कार्यक्रम', rate:5100, step:1, tier:'शहरी' },
+      { id:'pandit-pooja', cat:'rituals', name:'पंडित जी (रोका, गृह प्रवेश, मुंडन, हवन)', unit:'पूजा', rate:2100, step:1, tier:'ग्रामीण' },
+      { id:'pandit-katha', cat:'rituals', name:'भागवत / सत्यनारायण कथा / पाठ पंडित जी', unit:'दिन', rate:3500, step:1, tier:'ग्रामीण' },
+      { id:'pooja-samagri', cat:'rituals', name:'संपूर्ण पूजा सामग्री व हवन किट', unit:'किट', rate:1500, step:1, tier:'ग्रामीण' },
+      { id:'dadiya-folk', cat:'rituals', name:'दादिया / दादी-नानी लोकगीत व महिला संगीत ढोलक मंडली', unit:'मंडली', rate:5500, step:1, tier:'ग्रामीण' },
+      { id:'mayra-bhat', cat:'rituals', name:'मायरा / भात / बधावा लोकगीत व झूमर ग्रुप', unit:'टीम', rate:8500, step:1, tier:'शहरी' },
+      { id:'bhajan-jagran', cat:'rituals', name:'भजन संध्या / जागरण / माता की चौकी टीम', unit:'रात्रि', rate:11000, step:1, tier:'शहरी' },
+      { id:'sangeet-choreo', cat:'rituals', name:'संगीत कोरियोग्राफर (फैमिली डांस सिखाने वाले)', unit:'इवेंट', rate:10000, step:1, tier:'VIP' },
+      // CARDS, BEAUTY, TRANSPORT, SECURITY & STAY (10)
+      { id:'wedding-cards', cat:'extras', name:'शादी / निमंत्रण कार्ड (प्रिंटेड)', unit:'कार्ड', rate:25, step:50, tier:'बजट' },
+      { id:'return-gift', cat:'extras', name:'शगुन लिफाफा / रिटर्न गिफ्ट पैकिंग', unit:'पीस', rate:150, step:10, tier:'शहरी' },
+      { id:'makeup-bridal', cat:'extras', name:'ब्राइडल मेकअप, हेयर व ड्रेपिंग', unit:'सर्विस', rate:9000, step:1, tier:'शहरी' },
+      { id:'mehndi-artist', cat:'extras', name:'मेहंदी आर्टिस्ट (दुल्हन व परिवार)', unit:'टीम', rate:3500, step:1, tier:'ग्रामीण' },
+      { id:'safa-pagdi', cat:'extras', name:'साफा / पगड़ी बांधने वाले (दूल्हा + बाराती)', unit:'साफा', rate:180, step:5, tier:'शहरी' },
+      { id:'varmala-floral', cat:'extras', name:'जयमाला, सेहरा, कलीरे व कार फूल सजावट', unit:'सेट', rate:2500, step:1, tier:'बजट' },
+      { id:'barat-bus', cat:'extras', name:'बारात बस / टेम्पो ट्रैवलर / पिकअप कैब', unit:'वाहन', rate:8500, step:1, tier:'शहरी' },
+      { id:'guest-room', cat:'extras', name:'मेहमान कमरा (धर्मशाला/होटल रूम)', unit:'कमरा', rate:1500, step:1, tier:'शहरी' },
+      { id:'security-valet', cat:'extras', name:'सुरक्षा गार्ड / बाउंसर / वैलेट पार्किंग', unit:'व्यक्ति', rate:900, step:1, tier:'VIP' },
+      { id:'safai-staff', cat:'extras', name:'सफाई कर्मी, फायर सिलेंडर व फर्स्ट एड', unit:'सेट', rate:2200, step:1, tier:'ग्रामीण' }
+    ];
+
+    const PKGS = [
+      { id:'t1', cat:'tent', name:'कुर्सी, टेबल व लाइटिंग', desc:'50–100 मेहमान', base:5000, label:'₹5,000 – ₹18,000' },
+      { id:'t2', cat:'tent', name:'शामियाना व कूलर सेटअप', desc:'100–250 मेहमान', base:8000, label:'₹8,000 – ₹15,000' },
+      { id:'t3', cat:'tent', name:'शाही मंडप व स्टेज सजावट', desc:'250–600 मेहमान', base:25000, label:'₹25,000 – ₹60,000' },
+      { id:'t4', cat:'tent', name:'जर्मन हैंगर / AC पंडाल', desc:'600–2000+ मेहमान', base:80000, label:'₹80,000 – ₹2,50,000+' },
+      { id:'d1', cat:'dj', name:'पार्टी साउंड (2000W–3000W)', desc:'50–150 मेहमान', base:5000, label:'₹5,000 – ₹10,000' },
+      { id:'d2', cat:'dj', name:'5000W+ DJ सिस्टम', desc:'150–500 मेहमान', base:12000, label:'₹12,000 – ₹25,000' },
+      { id:'d3', cat:'dj', name:'LED वॉल व डांस फ्लोर', desc:'250–700 मेहमान', base:18000, label:'₹18,000 – ₹45,000' },
+      { id:'d4', cat:'dj', name:'मेगा कॉन्सर्ट / बारात रिग', desc:'800–3000+ मेहमान', base:35000, label:'₹35,000 – ₹90,000+' },
+      { id:'b1', cat:'band', name:'ढोल व ताशा पार्टी (2 ढोल)', desc:'स्वागत व हल्दी', base:2500, label:'₹2,500 – ₹6,000' },
+      { id:'b2', cat:'band', name:'लोकल ब्रास बैंड (5–7 सदस्य)', desc:'बजट शादी बारात', base:7000, label:'₹7,000 – ₹15,000' },
+      { id:'b3', cat:'band', name:'घोड़ी, बग्गी व छतर लवाजमा', desc:'LED छतर सहित', base:18000, label:'₹18,000 – ₹45,000' },
+      { id:'b4', cat:'band', name:'रॉयल बैंड + विंटेज कार + आतिशबाजी', desc:'21-पीस शाही बैंड', base:45000, label:'₹45,000 – ₹1,20,000' },
+      { id:'c1', cat:'catering', name:'देसी हलवाई + बर्तन सेटअप', desc:'ग्रामीण/बजट शादी', base:12000, label:'₹12,000 – ₹30,000' },
+      { id:'c2', cat:'catering', name:'शाही बुफ़े व लाइव काउंटर्स', desc:'100+ मेहमान', base:55000, label:'₹55,000 – ₹2,50,000+' },
+      { id:'v1', cat:'venue', name:'कम्युनिटी हॉल / धर्मशाला', desc:'100–300 मेहमान', base:8000, label:'₹8,000 – ₹20,000' },
+      { id:'v2', cat:'venue', name:'मैरिज लॉन / वाटिका', desc:'300–800 मेहमान', base:30000, label:'₹30,000 – ₹75,000' },
+      { id:'v3', cat:'venue', name:'ग्रैंड मैरिज गार्डन व रिसॉर्ट', desc:'20+ कमरे + लॉन', base:120000, label:'₹1,20,000 – ₹3,50,000' },
+      { id:'v4', cat:'venue', name:'हेरिटेज हवेली / 5-स्टार पैलेस', desc:'रॉयल डेस्टिनेशन शादी', base:300000, label:'₹3,00,000 – ₹25,00,000+' },
+      { id:'ph1', cat:'photo', name:'सेव-द-डेट रील / डिजिटल वीडियो इन्वाइट', desc:'WhatsApp रेडी वीडियो कार्ड', base:1500, label:'₹1,500 – ₹4,000' },
+      { id:'ph2', cat:'photo', name:'प्री-वेडिंग शूट (फोटो + रील + सिनेमैटिक)', desc:'आउटडोर लोकेशन शूट', base:15000, label:'₹15,000 – ₹35,000' },
+      { id:'ph3', cat:'photo', name:'VIP डेस्टिनेशन प्री-वेडिंग + ड्रोन', desc:'किला/लेक/डेजर्ट शूट', base:45000, label:'₹45,000 – ₹1,25,000' },
+      { id:'r1', cat:'rituals', name:'पंडित जी (रोका/गृह प्रवेश/मुंडन/हवन)', desc:'संपूर्ण मंत्रोच्चारण विधि', base:2100, label:'₹2,100 – ₹5,100' },
+      { id:'r2', cat:'rituals', name:'पंडित जी (शादी फेरे + लग्न + सामग्री)', desc:'वरमाला से विदाई तक', base:5100, label:'₹5,100 – ₹11,000' },
+      { id:'r3', cat:'rituals', name:'दादिया / दादी-नानी लोकगीत व महिला संगीत ढोलक मंडली', desc:'बन्ना-बन्नी, बधावा व ढोलक गीत', base:5500, label:'₹5,500 – ₹12,000' },
+      { id:'r4', cat:'rituals', name:'भजन संध्या / जागरण / माता की चौकी', desc:'गायक व वाद्ययंत्र टीम', base:11000, label:'₹11,000 – ₹35,000' },
+      { id:'ex1', cat:'extras', name:'शादी कार्ड, मिठाई डिब्बे व शगुन गिफ्ट', desc:'बजट से VIP पैकिंग', base:3500, label:'₹3,500 – ₹40,000' },
+      { id:'ex2', cat:'extras', name:'ब्राइडल मेकअप, मेहंदी व साफा सेवा', desc:'दुल्हन + परिवार पैकेज', base:12500, label:'₹12,500 – ₹35,000' },
+      { id:'ex3', cat:'extras', name:'जन्मदिन / एनिवर्सरी थीम डेकोर + केक', desc:'गुब्बारा स्टेज व लाइट', base:4500, label:'₹4,500 – ₹18,000' },
+      { id:'ex4', cat:'extras', name:'बारात बस / टेम्पो ट्रैवलर / पिकअप कैब', desc:'AC / Non-AC वाहन', base:8500, label:'₹8,500 – ₹25,000' }
+    ];
 
     function openDb() {
       return new Promise(res => {
@@ -283,20 +480,18 @@
       }
       return items.length;
     }
-    async function delScope(scope) {
-      const items = await loadScope(scope);
-      for (const it of items) await delMedia(it.id);
-    }
 
-    function def() { return { user:null, theme:'dark', location:'Your Location', directory:[], providers:[], customPackages:[], bookings:[], tracking:[] }; }
-    function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); return p ? { ...def(), ...p, directory:Array.isArray(p.directory)?p.directory:[] } : def(); } catch { return def(); } }
+    function def() { return { user:null, theme:'dark', wallet:0, location:'Your Location', settings:{ bizName:'SK Events Pariwar', wa:'', upi:'', upiName:'SK Events Pariwar', email:'skeventspariwar@gmail.com' }, directory:[], customPackages:[], bookings:[], reviews:[], complaints:[] }; }
+    function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); return p ? { ...def(), ...p, settings:{ ...def().settings, ...(p.settings||{}) }, directory:Array.isArray(p.directory)?p.directory:[] } : def(); } catch { return def(); } }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('Storage full'); } }
     function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
     function safeId(s) { return String(s ?? '').replace(/[^a-zA-Z0-9_-]/g, ''); }
     function safeImg(u) { const s = String(u || ''); return /^(data:image\/(jpeg|jpg|png|webp|gif);base64,|blob:|https:\/\/)/i.test(s) ? esc(s) : ''; }
     function inr(n) { return '₹ ' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
     function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 3200); }
-    let S = load();
+    function waUrl(txt) { const d = String(S.settings.wa || '').replace(/\D/g, ''); return d.length >= 10 ? 'https://wa.me/' + (d.length === 10 ? '91' + d : d) + '?text=' + encodeURIComponent(txt) : ''; }
+
+    let S = load(), cat = 'tent', icat = 'tent', star = 5, qty = {};
 
     function upsertDir(entry) {
       S.directory = Array.isArray(S.directory) ? S.directory : [];
@@ -308,150 +503,250 @@
       const idx = S.directory.findIndex(x => (email && x.email && x.email.toLowerCase() === email) || (phone && x.phone && x.phone === phone));
       if (idx >= 0) {
         const cur = S.directory[idx];
-        S.directory[idx] = { ...cur, name: name || cur.name, email: email || cur.email, phone: phone || cur.phone, city: entry.city || cur.city || '', role: entry.role || cur.role || 'give', updatedAt: now };
+        S.directory[idx] = { ...cur, name: name || cur.name, email: email || cur.email, phone: phone || cur.phone, city: entry.city || cur.city || '', role: entry.role || cur.role || 'take', updatedAt: now };
       } else {
-        S.directory.unshift({ id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: name || 'Partner', email, phone, city: entry.city || '', role: entry.role || 'give', source: entry.source || 'kyc', createdAt: now, updatedAt: now });
+        S.directory.unshift({ id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: name || 'Customer', email, phone, city: entry.city || '', role: entry.role || 'take', source: entry.source || 'booking', createdAt: now, updatedAt: now });
       }
     }
 
     function applyTheme() { document.body.classList.toggle('light-theme', S.theme === 'light'); document.getElementById('themeBtn').textContent = S.theme === 'light' ? 'Dark' : 'Light'; }
     function toggleTheme() { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); applyTheme(); }
-    function compressImg(f) {
-      return new Promise(res => {
-        if (!f || !f.type || !/^image\/(jpeg|jpg|png|webp|gif)$/i.test(f.type) || f.size > 15 * 1024 * 1024) { res(''); return; }
-        const r = new FileReader();
-        r.onload = () => {
-          const i = new Image();
-          i.onload = () => {
-            const c = document.createElement('canvas'), k = Math.min(1, 640 / Math.max(i.width, i.height));
-            c.width = Math.round(i.width * k); c.height = Math.round(i.height * k);
-            c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
-            res(c.toDataURL('image/jpeg', 0.62));
-          };
-          i.onerror = () => res('');
-          i.src = r.result;
-        };
-        r.onerror = () => res('');
-        r.readAsDataURL(f);
-      });
+
+    function setSqft(v) { document.getElementById('bkSqft').value = v; document.getElementById('sqL').value = ''; document.getElementById('sqW').value = ''; calcTotals(); }
+    function syncSqftFromLW() {
+      const l = Math.max(0, Number(document.getElementById('sqL').value) || 0);
+      const w = Math.max(0, Number(document.getElementById('sqW').value) || 0);
+      if (l > 0 && w > 0) { document.getElementById('bkSqft').value = Math.round(l * w); calcTotals(); }
+    }
+    function applyBundle(id) {
+      qty = {};
+      if (id === 'gramin') {
+        document.getElementById('bkSqft').value = 1000; document.getElementById('bkSqRate').value = '8'; document.getElementById('bkTier').value = '0.85';
+        document.getElementById('bkPkg').value = 'गरीब / बजट ग्रामीण शादी पैकेज'; document.getElementById('bkRate').value = 0; document.getElementById('bkGuests').value = 150;
+        qty = { 'chair-plastic':80, 'table-cover':8, 'carpet-dari':10, 'bedding-set':15, 'cooler-jumbo':2, 'lights-set':1, 'water-tanker':1, 'sound-basic':1, 'dhol-player':2, 'halwai-team':1, 'kitchen-utensils':1, 'pandit-shadi':1, 'pooja-samagri':1, 'dadiya-folk':1 };
+      } else if (id === 'city') {
+        document.getElementById('bkSqft').value = 3500; document.getElementById('bkSqRate').value = '18'; document.getElementById('bkTier').value = '1';
+        document.getElementById('bkPkg').value = 'मध्यम शहरी शादी पैकेज'; document.getElementById('bkRate').value = 0; document.getElementById('bkGuests').value = 250;
+        qty = { 'chair-banquet':200, 'table-cover':20, 'stage-backdrop':1, 'mandap-royal':1, 'gate-flower':1, 'cooler-jumbo':4, 'dg-generator':1, 'lights-set':2, 'water-tanker':2, 'dj-5000':1, 'brass-band':1, 'ghodi-baggi':1, 'halwai-team':1, 'plate-basic':250, 'chaat-stall':2, 'waiter-staff':8, 'prewedding-shoot':1, 'photo-video':1, 'makeup-bridal':1, 'mehndi-artist':1, 'pandit-shadi':1, 'pooja-samagri':1, 'dadiya-folk':1 };
+      } else if (id === 'vip') {
+        document.getElementById('bkSqft').value = 10000; document.getElementById('bkSqRate').value = '65'; document.getElementById('bkTier').value = '1.35';
+        document.getElementById('bkPkg').value = 'VIP शाही डेस्टिनेशन शादी'; document.getElementById('bkRate').value = 0; document.getElementById('bkGuests').value = 500;
+        qty = { 'chair-banquet':500, 'sofa-vip':12, 'table-cover':40, 'stage-backdrop':2, 'mandap-royal':1, 'gate-flower':2, 'ac-tower':6, 'dg-generator':2, 'lights-set':4, 'water-tanker':3, 'portable-toilet':2, 'dj-5000':1, 'led-wall':1, 'dance-floor':4, 'cold-pyro':2, 'anchor-host':1, 'brass-band':1, 'ghodi-baggi':1, 'vintage-car':1, 'plate-vip':500, 'chaat-stall':5, 'waiter-staff':24, 'prewedding-vip':1, 'candid-photo':1, 'drone-crane':1, 'photo-album':2, 'makeup-bridal':1, 'safa-pagdi':50, 'pandit-shadi':1, 'pooja-samagri':1, 'sangeet-choreo':1, 'mayra-bhat':1, 'barat-bus':2, 'security-valet':10, 'guest-room':20, 'safai-staff':2 };
+      } else if (id === 'sangeet_pooja') {
+        document.getElementById('bkSqft').value = 800; document.getElementById('bkSqRate').value = '8'; document.getElementById('bkTier').value = '0.95';
+        document.getElementById('bkPkg').value = 'दादिया / महिला संगीत / पूजा व कथा'; document.getElementById('bkRate').value = 0; document.getElementById('bkGuests').value = 80;
+        qty = { 'carpet-dari':8, 'chair-plastic':50, 'lights-set':1, 'sound-basic':1, 'pandit-pooja':1, 'pooja-samagri':1, 'dadiya-folk':1, 'water-tanker':1 };
+      } else {
+        document.getElementById('bkSqft').value = 600; document.getElementById('bkSqRate').value = '18'; document.getElementById('bkTier').value = '1';
+        document.getElementById('bkPkg').value = 'जन्मदिन / एनिवर्सरी / छोटा प्रोग्राम'; document.getElementById('bkRate').value = 0; document.getElementById('bkGuests').value = 50;
+        qty = { 'balloon-theme':1, 'chair-plastic':40, 'table-cover':4, 'sound-basic':1, 'bakery-cake':2, 'plate-basic':50, 'save-the-date':1 };
+      }
+      renderItems(); calcTotals();
+      toast('बंडल लागू हुआ! आप किसी भी आइटम की मात्रा बदल सकते हैं।');
     }
 
-    async function addDraftFiles(input, kind) {
+    function setItemCat(c) {
+      icat = c;
+      document.querySelectorAll('[data-icat]').forEach(b => b.classList.toggle('active', b.dataset.icat === c));
+      renderItems();
+    }
+    function chgQty(id, delta) {
+      qty[id] = Math.max(0, (Number(qty[id]) || 0) + delta);
+      if (qty[id] === 0) delete qty[id];
+      const inp = document.getElementById('qi_' + safeId(id));
+      if (inp) inp.value = qty[id] || 0;
+      calcTotals();
+    }
+    function setQtyVal(id, val) {
+      const n = Math.max(0, Math.round(Number(val) || 0));
+      if (n === 0) delete qty[id]; else qty[id] = n;
+      calcTotals();
+    }
+    function clearItems() { qty = {}; renderItems(); calcTotals(); toast('सभी आइटम रीसेट हुए।'); }
+    function renderItems() {
+      const list = ITEMS.filter(x => x.cat === icat);
+      document.getElementById('itemList').innerHTML = list.map(it => {
+        const q = qty[it.id] || 0;
+        return '<div class="qty-row"><div style="flex:1; min-width:0;"><div style="font-weight:700; font-size:13px;">' + esc(it.name) + ' <span class="badge gold" style="font-size:10px;">' + esc(it.tier) + '</span></div>' +
+          '<div class="mut mono" style="font-size:11px;">' + inr(it.rate) + ' / ' + esc(it.unit) + (q ? ' · कुल: ' + inr(q * it.rate) : '') + '</div></div>' +
+          '<div class="qty-ctl"><button type="button" class="qbtn" onclick="chgQty(\'' + safeId(it.id) + '\',-' + it.step + ')">−</button>' +
+          '<input class="qinp mono" id="qi_' + safeId(it.id) + '" type="number" min="0" value="' + q + '" oninput="setQtyVal(\'' + safeId(it.id) + '\',this.value)" />' +
+          '<button type="button" class="qbtn" onclick="chgQty(\'' + safeId(it.id) + '\',' + it.step + ')">+</button></div></div>';
+      }).join('');
+    }
+
+    function setCat(c) {
+      cat = c;
+      document.querySelectorAll('.ptab').forEach(b => b.classList.toggle('active', b.dataset.cat === c));
+      renderPkgs();
+    }
+    function listCat() {
+      const q = document.getElementById('qBox').value.trim().toLowerCase();
+      return [...(S.customPackages || []), ...PKGS].filter(p => p.cat === cat).filter(p => !q || (p.name + ' ' + (p.desc || '')).toLowerCase().includes(q)).sort((a, b) => a.base - b.base);
+    }
+    async function hydratePkgMedia(pkgId) {
+      const el = document.getElementById('pm_' + safeId(pkgId)); if (!el) return;
+      const list = await loadScope('pkg_' + pkgId);
+      if (!list.length) return;
+      const imgs = list.filter(x => x.kind === 'image');
+      const vids = list.filter(x => x.kind === 'video');
+      el.innerHTML = (imgs.length ? '<div class="gallery">' + imgs.map(m => '<img class="thumb" src="' + safeImg(m.url) + '" alt="' + esc(m.name) + '" />').join('') + '</div>' : '') +
+        (vids.length ? '<div class="vgrid">' + vids.map(m => '<video class="vid" src="' + safeImg(m.url) + '" controls playsinline></video>').join('') + '</div>' : '');
+    }
+    function renderPkgs() {
+      const list = listCat();
+      document.getElementById('pkgList').innerHTML = list.map(p => {
+        const img = safeImg(p.photo || (p.photos && p.photos[0]));
+        return '<div class="pkg" onclick="pickPkg(\'' + safeId(p.id) + '\')"><div class="pkg-top">' +
+          (img ? '<img class="thumb" src="' + img + '" alt="pkg" />' : '') +
+          '<div style="flex:1; min-width:0;"><div style="font-weight:700; font-size:14px;">' + esc(p.name) + '</div><div class="mut" style="font-size:11px;">' + esc(p.desc || '') + '</div></div>' +
+          '<span class="ptag">' + esc(p.label) + '</span></div>' +
+          '<div id="pm_' + safeId(p.id) + '" onclick="event.stopPropagation()"></div></div>';
+      }).join('') || '<p class="mut" style="font-size:12px;">कोई पैकेज नहीं मिला।</p>';
+      list.filter(p => String(p.id).startsWith('c_')).forEach(p => hydratePkgMedia(p.id));
+    }
+    function pickPkg(id) {
+      const p = [...(S.customPackages || []), ...PKGS].find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('bkPkg').value = p.name;
+      document.getElementById('bkRate').value = p.base;
+      calcTotals();
+      toast('चुना गया: ' + p.name);
+    }
+    function nudge(d) { const el = document.getElementById('bkRate'); el.value = Math.max(0, (Number(el.value) || 0) + d); calcTotals(); }
+
+    function calcBreakdown() {
+      const days = Math.max(1, Number(document.getElementById('bkDays').value) || 1);
+      const space = Number(document.getElementById('bkSpace').value) || 1;
+      const tier = Number(document.getElementById('bkTier').value) || 1;
+      const sqft = Math.max(0, Number(document.getElementById('bkSqft').value) || 0);
+      const sqRate = Math.max(0, Number(document.getElementById('bkSqRate').value) || 0);
+      const pkgBase = Math.max(0, Number(document.getElementById('bkRate').value) || 0);
+      const itemsRaw = ITEMS.reduce((s, it) => s + (qty[it.id] || 0) * it.rate, 0);
+      const sqftCost = Math.round(sqft * sqRate * days * space * tier);
+      const pkgCost = Math.round(pkgBase * days * space);
+      const itemsCost = Math.round(itemsRaw * tier * (days > 1 ? 1 + (days - 1) * 0.5 : 1));
+      const total = Math.max(0, pkgCost + sqftCost + itemsCost);
+      return { days, space, tier, sqft, sqRate, pkgCost, sqftCost, itemsCost, total };
+    }
+    function calcTotals() {
+      const b = calcBreakdown();
+      document.getElementById('bdPkg').textContent = inr(b.pkgCost);
+      document.getElementById('bdSqft').textContent = inr(b.sqftCost) + (b.sqft ? ' (' + b.sqft + ' sq.ft)' : '');
+      document.getElementById('bdItems').textContent = inr(b.itemsCost);
+      document.getElementById('totDisp').textContent = inr(b.total);
+      const picked = ITEMS.filter(x => (qty[x.id] || 0) > 0);
+      const box = document.getElementById('itemSummary');
+      if (picked.length) {
+        box.classList.remove('hidden');
+        box.innerHTML = '<b class="gb">चुने गए आइटम (' + picked.length + '):</b> ' + picked.map(x => esc(x.name) + ' × ' + qty[x.id]).join(' · ');
+      } else box.classList.add('hidden');
+    }
+
+    async function addBkDraft(input, kind) {
       const files = Array.from(input.files || []);
       if (!files.length) return;
       const added = await saveMediaFiles(DRAFT_SCOPE, files, kind);
       input.value = '';
-      await renderDraftMedia();
-      if (added > 0) toast(added + (kind === 'video' ? ' वीडियो' : ' फोटो') + ' जुड़ गई! आप और भी जोड़ सकते हैं।');
+      await renderBkDraft();
+      if (added > 0) toast(added + (kind === 'video' ? ' वीडियो' : ' फोटो') + ' जुड़ गई! आप और जोड़ सकते हैं।');
     }
-    async function rmDraftItem(id) {
-      await delMedia(id);
-      await renderDraftMedia();
-    }
-    async function renderDraftMedia() {
+    async function rmBkDraft(id) { await delMedia(id); await renderBkDraft(); }
+    async function renderBkDraft() {
       const list = await loadScope(DRAFT_SCOPE);
       const imgs = list.filter(x => x.kind === 'image');
       const vids = list.filter(x => x.kind === 'video');
-      document.getElementById('draftStats').textContent = (imgs.length || vids.length) ? ('चयनित मीडिया: ' + imgs.length + ' फोटो · ' + vids.length + ' वीडियो (इस डिवाइस पर सुरक्षित — आप और जोड़ सकते हैं)') : 'अभी कोई फोटो/वीडियो नहीं जुड़ी।';
-      document.getElementById('draftPhotos').innerHTML = imgs.map(m =>
-        '<div class="mcard"><img class="thumb" src="' + safeImg(m.url) + '" alt="' + esc(m.name) + '" /><button type="button" class="mdel" onclick="rmDraftItem(\'' + safeId(m.id) + '\')" aria-label="Remove">×</button></div>'
-      ).join('');
-      document.getElementById('draftVideos').innerHTML = vids.map(m =>
-        '<div class="mcard"><video class="vid" src="' + safeImg(m.url) + '" controls playsinline></video><button type="button" class="mdel" onclick="rmDraftItem(\'' + safeId(m.id) + '\')" aria-label="Remove">×</button></div>'
-      ).join('');
+      document.getElementById('bkDraftStats').textContent = (imgs.length || vids.length) ? ('वेन्यू मीडिया: ' + imgs.length + ' फोटो · ' + vids.length + ' वीडियो (इस डिवाइस पर सुरक्षित)') : '';
+      document.getElementById('bkDraftPhotos').innerHTML = imgs.map(m => '<div class="mcard"><img class="thumb" src="' + safeImg(m.url) + '" alt="' + esc(m.name) + '" /><button type="button" class="mdel" onclick="rmBkDraft(\'' + safeId(m.id) + '\')">×</button></div>').join('');
+      document.getElementById('bkDraftVideos').innerHTML = vids.map(m => '<div class="mcard"><video class="vid" src="' + safeImg(m.url) + '" controls playsinline></video><button type="button" class="mdel" onclick="rmBkDraft(\'' + safeId(m.id) + '\')">×</button></div>').join('');
     }
 
-    async function saveProfile() {
-      const firm = document.getElementById('pFirm').value.trim(), docNo = document.getElementById('pDocNo').value.trim();
-      const city = document.getElementById('pCity').value.trim() || S.location;
-      const phone = document.getElementById('pPhone').value.replace(/\D/g, '').slice(0, 10);
-      if (!firm || !docNo) { toast('फर्म नाम और दस्तावेज़ नंबर भरें।'); return; }
-      const f = document.getElementById('pPhoto').files && document.getElementById('pPhoto').files[0];
-      const photo = f ? await compressImg(f) : '';
-      const rec = { id:'pr_' + Date.now(), firm, city, phone, email: (S.user && S.user.email) || '', cat:document.getElementById('pCat').value, docType:document.getElementById('pDocType').value, docNo, photo, kycStatus:'submitted' };
-      S.providers = S.providers || []; S.providers.unshift(rec);
-      upsertDir({ name: firm, email: rec.email, phone, city: (city && city !== 'Your Location' ? city : ''), role: 'give', source: 'kyc' });
-      save(); renderAll();
-      toast('KYC सबमिट हो गया व आपका डेटा Admin डायरेक्टरी में सुरक्षित हो गया!');
-    }
-
-    async function addPkg() {
-      const name = document.getElementById('cName').value.trim();
-      const base = Math.max(10, Math.round(Number(document.getElementById('cPrice').value) || 0));
-      const maxVal = Math.round(Number(document.getElementById('cMaxPrice').value) || 0);
-      const unit = document.getElementById('cUnit').value;
-      if (!name || base < 10) { toast('पैकेज नाम और सही न्यूनतम रेट लिखें।'); return; }
-      const id = 'c_' + Date.now();
-      const draftItems = await loadScope(DRAFT_SCOPE);
-      const thumbSrc = draftItems.find(x => x.kind === 'image');
-      const thumb = thumbSrc ? await compressImg(thumbSrc.blob) : '';
-      const mediaCount = await moveScope(DRAFT_SCOPE, 'pkg_' + id);
-      const photoCount = draftItems.filter(x => x.kind === 'image').length;
-      const videoCount = draftItems.filter(x => x.kind === 'video').length;
-      const label = (maxVal > base ? inr(base) + ' – ' + inr(maxVal) : inr(base)) + ' / ' + unit;
-      S.customPackages = S.customPackages || [];
-      S.customPackages.unshift({
-        id, cat:document.getElementById('cCat').value, name,
-        desc:document.getElementById('cDesc').value.trim() || 'पार्टनर कस्टम सेवा',
-        base, maxPrice: maxVal > base ? maxVal : 0, unit, label,
-        photo: thumb, mediaCount, photoCount, videoCount, hasVideo: videoCount > 0, hasMedia: mediaCount > 0
-      });
+    async function bookNow() {
+      const b = calcBreakdown();
+      const pkg = document.getElementById('bkPkg').value.trim() || (b.sqft ? 'कस्टम इवेंट (' + b.sqft + ' sq.ft)' : '');
+      const date = document.getElementById('bkDate').value;
+      if (!pkg || !date || b.total <= 0) { toast('पैकेज या sq.ft/आइटम चुनें और तारीख भरें।'); return; }
+      const customer = document.getElementById('bkCustName').value.trim() || (S.user && S.user.name) || 'Customer';
+      const phone = document.getElementById('bkCustPhone').value.replace(/\D/g, '').slice(0, 10) || (S.user && S.user.phone) || '';
+      const email = (S.user && S.user.email) || '';
+      const itemLines = ITEMS.filter(x => (qty[x.id] || 0) > 0).map(x => x.name + ' × ' + qty[x.id] + ' ' + x.unit).join(', ');
+      const extraNote = [
+        b.sqft ? 'Area: ' + b.sqft + ' sq.ft (₹' + b.sqRate + '/sq.ft)' : '',
+        itemLines ? 'Items: ' + itemLines : '',
+        document.getElementById('bkNotes').value.trim()
+      ].filter(Boolean).join(' | ');
+      const id = 'bk_' + Date.now();
+      const mediaCount = await moveScope(DRAFT_SCOPE, id);
+      const advReq = Math.round(b.total * ADV);
+      const rec = {
+        id, invoice:'SKE-' + String(Date.now()).slice(-6), cat, pkg, date, days:b.days,
+        customer, phone, email, sqft:b.sqft, items: { ...qty },
+        guests:Number(document.getElementById('bkGuests').value) || 100,
+        rateNote:document.getElementById('bkRateNote').value.trim(),
+        notes:extraNote.slice(0, 900),
+        location:S.location || 'Your Location',
+        total:b.total, advReq, advPaid:0, utr:'', payStatus:'unpaid', status:'pending', mediaCount
+      };
+      S.bookings.unshift(rec);
+      upsertDir({ name: customer, email, phone, city: (S.location && S.location !== 'Your Location' && S.location !== 'Bikaner' ? S.location : ''), role: 'take', source: 'booking' });
       save();
-      document.getElementById('cName').value = '';
-      document.getElementById('cDesc').value = '';
-      document.getElementById('cPrice').value = '';
-      document.getElementById('cMaxPrice').value = '';
-      await renderDraftMedia();
-      renderAll();
-      toast('पैकेज, रेट व ' + mediaCount + ' फोटो/वीडियो सेव हो गए!');
+      await renderBkDraft();
+      renderBookings();
+      toast('बुकिंग ' + rec.invoice + ' सेव व ' + mediaCount + ' मीडिया जुड़ी! अब पेमेंट पेज पर 100% पूरा भुगतान करें।');
     }
 
-    function askDel(id) {
-      pendingDelId = id;
-      const p = (S.customPackages || []).find(x => x.id === id);
-      document.getElementById('cfTxt').textContent = (p ? p.name : 'यह पैकेज') + ' और इसके सभी फोटो/वीडियो हटा दें?';
-      document.getElementById('cfModal').classList.remove('hidden');
-    }
-    function closeCf() { pendingDelId = null; document.getElementById('cfModal').classList.add('hidden'); }
-    async function doCf() {
-      const id = pendingDelId; closeCf(); if (!id) return;
-      S.customPackages = (S.customPackages || []).filter(x => x.id !== id);
-      save(); await delScope('pkg_' + id); renderAll(); toast('पैकेज हटाया गया।');
-    }
-    async function rmSavedMedia(pkgId, mediaId) {
-      await delMedia(mediaId);
-      await renderPkgMedia(pkgId);
-    }
-    async function renderPkgMedia(pkgId) {
-      const el = document.getElementById('pm_' + safeId(pkgId)); if (!el) return;
-      const list = await loadScope('pkg_' + pkgId);
+    async function hydrateBkMedia(bkId) {
+      const el = document.getElementById('bm_' + safeId(bkId)); if (!el) return;
+      const list = await loadScope(bkId);
+      if (!list.length) return;
       const imgs = list.filter(x => x.kind === 'image');
       const vids = list.filter(x => x.kind === 'video');
-      el.innerHTML = (imgs.length ? '<div class="gallery">' + imgs.map(m => '<div class="mcard"><img class="thumb" src="' + safeImg(m.url) + '" alt="' + esc(m.name) + '" /><button type="button" class="mdel" onclick="rmSavedMedia(\'' + safeId(pkgId) + '\',\'' + safeId(m.id) + '\')">×</button></div>').join('') + '</div>' : '') +
-        (vids.length ? '<div class="vgrid">' + vids.map(m => '<div class="mcard"><video class="vid" src="' + safeImg(m.url) + '" controls playsinline></video><button type="button" class="mdel" onclick="rmSavedMedia(\'' + safeId(pkgId) + '\',\'' + safeId(m.id) + '\')">×</button></div>').join('') + '</div>' : '');
+      el.innerHTML = (imgs.length ? '<div class="gallery">' + imgs.map(m => '<img class="thumb" src="' + safeImg(m.url) + '" alt="' + esc(m.name) + '" />').join('') + '</div>' : '') +
+        (vids.length ? '<div class="vgrid">' + vids.map(m => '<video class="vid" src="' + safeImg(m.url) + '" controls playsinline></video>').join('') + '</div>' : '');
     }
-    function addTrack() {
-      const unit = document.getElementById('tUnit').value.trim(); if (!unit) { toast('यूनिट का नाम लिखें।'); return; }
-      S.tracking = S.tracking || [];
-      S.tracking.unshift({ id:'tr_' + Date.now(), unit, vehicle:document.getElementById('tVeh').value.trim() || 'PENDING', stage:document.getElementById('tStage').value, location:S.location || 'Your Location', time:new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) });
-      save(); document.getElementById('tUnit').value = ''; renderAll(); toast('ट्रैकिंग अपडेट हुई।');
+
+    function renderBookings() {
+      const el = document.getElementById('myBookings');
+      el.innerHTML = (S.bookings || []).map(b => {
+        const wa = waUrl(S.settings.bizName + ' Booking ' + b.invoice + ' | ' + b.pkg + (b.sqft ? ' | ' + b.sqft + ' sq.ft' : '') + ' | 100% Full Pay: ' + inr(b.total));
+        return '<div class="item"><div class="row"><strong class="mono">' + esc(b.invoice) + '</strong><span class="badge ' + (b.payStatus === 'verified' ? 'b-ok' : b.payStatus === 'rejected' ? 'b-bad' : 'b-warn') + '">' + esc(b.status) + ' · ' + esc(b.payStatus) + '</span></div>' +
+          '<div style="font-weight:700;">' + esc(b.pkg) + '</div>' +
+          '<div class="mut" style="font-size:12px;">' + esc(b.date) + ' (' + b.days + 'd) · ' + esc(b.location) + ' · ' + b.guests + ' मेहमान' + (b.sqft ? ' · ' + b.sqft + ' sq.ft' : '') + '</div>' +
+          (b.notes ? '<div class="mut" style="font-size:11px; margin-top:4px; white-space:pre-wrap;">' + esc(b.notes) + '</div>' : '') +
+          '<div class="mono" style="font-size:13px; margin-top:4px;">कुल (100% पूरा भुगतान): <b class="gb">' + inr(b.total) + '</b></div>' +
+          (b.utr ? '<div class="mono mut" style="font-size:12px;">UTR: ' + esc(b.utr) + '</div>' : '') +
+          '<div id="bm_' + safeId(b.id) + '"></div>' +
+          '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
+          '<a class="btn btn-sm" href="./escrow.html?id=' + encodeURIComponent(b.id) + '">UPI 100% भुगतान / UTR</a>' +
+          (wa ? '<a class="btn btn-g btn-sm" target="_blank" rel="noreferrer" href="' + wa + '">WhatsApp</a>' : '') +
+          '<button type="button" class="btn btn-o btn-sm" onclick="window.print()">रसीद</button></div></div>';
+      }).join('') || '<p class="mut" style="font-size:13px;">अभी कोई बुकिंग नहीं।</p>';
+      (S.bookings || []).forEach(b => hydrateBkMedia(b.id));
     }
-    function renderAll() {
-      const last = (S.providers || [])[0];
-      const kb = document.getElementById('kycBadge');
-      if (last) { kb.textContent = last.kycStatus; kb.className = 'badge ' + (last.kycStatus === 'verified' ? 'b-ok' : 'b-warn'); }
-      document.getElementById('myPkgs').innerHTML = (S.customPackages || []).map(p =>
-        '<div class="item"><div class="row"><div><strong>' + esc(p.name) + '</strong><div class="gold mono" style="font-size:12px;">' + esc(p.label) + '</div><div class="mut" style="font-size:12px;">' + esc(p.cat) + ' · ' + esc(p.desc || '') + '</div></div>' +
-        '<button type="button" class="btn btn-d btn-sm" onclick="askDel(\'' + safeId(p.id) + '\')">हटाएँ</button></div>' +
-        '<div id="pm_' + safeId(p.id) + '"></div></div>'
-      ).join('');
-      (S.customPackages || []).forEach(p => renderPkgMedia(p.id));
-      document.getElementById('trackList').innerHTML = (S.tracking || []).map(t => '<div class="item"><div class="row"><strong>' + esc(t.unit) + '</strong><span class="badge gold">' + esc(t.stage) + '</span></div><div class="mut" style="font-size:12px;">' + esc(t.vehicle) + ' · ' + esc(t.location) + ' · ' + esc(t.time) + '</div></div>').join('') || '<p class="mut" style="font-size:12px;">अभी कोई वाहन नहीं।</p>';
-      document.getElementById('inBookings').innerHTML = (S.bookings || []).map(b => '<div class="item"><div class="row"><strong class="mono">' + esc(b.invoice) + '</strong><span class="badge">' + esc(b.status) + ' · ' + esc(b.payStatus) + '</span></div><div>' + esc(b.pkg) + ' — <span class="mono">' + inr(b.total) + '</span> (100% पूरा भुगतान)</div><div class="mut" style="font-size:12px;">' + esc(b.date) + ' · ' + esc(b.location) + (b.sqft ? ' · ' + b.sqft + ' sq.ft' : '') + '</div></div>').join('') || '<p class="mut" style="font-size:12px;">अभी कोई बुकिंग नहीं।</p>';
+    function setStar(n) { star = n; Array.from(document.getElementById('stars').children).forEach((s, i) => s.style.color = i < n ? 'var(--gold)' : 'var(--mut)'); }
+    function postReview() {
+      const txt = document.getElementById('revText').value.trim(); if (!txt) { toast('समीक्षा लिखें।'); return; }
+      S.reviews.unshift({ id:'rv_' + Date.now(), author:S.user ? S.user.name : 'Customer', target:document.getElementById('revTarget').value.trim() || 'SK Events Pariwar', rating:star, text:txt });
+      save(); document.getElementById('revText').value = ''; renderFeedback(); toast('रेटिंग सेव हो गई!');
+    }
+    function postComplaint() {
+      const txt = document.getElementById('cmpText').value.trim(); if (!txt) { toast('शिकायत लिखें।'); return; }
+      S.complaints.unshift({ id:'cp_' + Date.now(), ticket:'CMP-' + String(Date.now()).slice(-5), cat:document.getElementById('cmpCat').value, ref:document.getElementById('cmpRef').value.trim() || 'GENERAL', text:txt, status:'open', reply:'' });
+      save(); document.getElementById('cmpText').value = ''; renderFeedback(); toast('शिकायत दर्ज हो गई।');
+    }
+    function renderFeedback() {
+      document.getElementById('revList').innerHTML = (S.reviews || []).map(r => '<div class="item"><div class="row"><strong>' + esc(r.target) + '</strong><span class="gold">' + '★'.repeat(r.rating) + '</span></div><div>' + esc(r.text) + '</div><div class="mut" style="font-size:11px;">— ' + esc(r.author) + '</div></div>').join('');
+      document.getElementById('cmpList').innerHTML = (S.complaints || []).map(c => '<div class="item"><div class="row"><strong class="mono">' + esc(c.ticket) + '</strong><span class="badge ' + (c.status === 'resolved' ? 'b-ok' : 'b-warn') + '">' + esc(c.status) + '</span></div><div>' + esc(c.text) + '</div>' + (c.reply ? '<div class="gold" style="font-size:12px;">Admin: ' + esc(c.reply) + '</div>' : '') + '</div>').join('');
     }
     applyTheme();
-    renderDraftMedia();
-    renderAll();
+    document.getElementById('userInfo').textContent = S.user ? (S.user.name + ' · ' + S.user.email) : 'Guest Mode';
+    if (S.user) {
+      document.getElementById('bkCustName').value = S.user.name || '';
+      document.getElementById('bkCustPhone').value = S.user.phone || '';
+    }
+    document.getElementById('walletMini').textContent = inr(S.wallet);
+    const d = new Date(); d.setDate(d.getDate() + 3); document.getElementById('bkDate').value = d.toISOString().split('T')[0];
+    renderItems(); setCat('tent'); setStar(5); calcTotals(); renderBkDraft(); renderBookings(); renderFeedback();
   </script>
 </body>
 </html>
