@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0B0B0E" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://ipapi.co https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Features Hub — SK Events Pariwar</title>
@@ -17,8 +19,8 @@
     .brand { font-weight:800; color:var(--gb); text-decoration:none; font-size:15px; }
     .ctl { background:var(--card); color:var(--txt); border:1px solid var(--bd); border-radius:9px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer; }
     .wrap { position:relative; z-index:1; max-width:720px; margin:0 auto; padding:12px 14px calc(32px + env(safe-area-inset-bottom,0px)); }
-    .sk-watermark { position:fixed; inset:0; z-index:0; pointer-events:none; user-select:none; display:flex; align-items:center; justify-content:center; color:#D5AA36; opacity:.09; }
-    body.light-theme .sk-watermark { color:#9A721A; opacity:.10; }
+    .sk-watermark { position:fixed; inset:0; z-index:50; pointer-events:none; user-select:none; display:flex; align-items:center; justify-content:center; color:#D5AA36; opacity:.075; }
+    body.light-theme .sk-watermark { color:#8A6414; opacity:.07; }
     .sk-watermark svg { width:min(82vw,500px); height:min(82vw,500px); }
     @media print { .sk-watermark { display:none !important; } }
     .card { background:var(--card); border:1px solid var(--bds); border-radius:14px; padding:15px; margin:11px 0; }
@@ -81,6 +83,15 @@
           <button type="button" class="btn btn-o btn-sm" style="flex:1;" onclick="useGps()">लाइव GPS</button>
         </div>
       </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+        <button type="button" class="ctl" onclick="quickCity('Bikaner')">Bikaner</button>
+        <button type="button" class="ctl" onclick="quickCity('Jaipur')">Jaipur</button>
+        <button type="button" class="ctl" onclick="quickCity('Jodhpur')">Jodhpur</button>
+        <button type="button" class="ctl" onclick="quickCity('Udaipur')">Udaipur</button>
+        <button type="button" class="ctl" onclick="quickCity('Delhi')">Delhi</button>
+        <button type="button" class="ctl" onclick="quickCity('Mumbai')">Mumbai</button>
+        <a id="gmapsLink" class="ctl" target="_blank" rel="noreferrer" style="text-decoration:none; color:var(--gold);" href="https://www.google.com/maps/search/?api=1&query=Bikaner+Rajasthan">Google Maps ↗</a>
+      </div>
       <div class="g2" style="margin-top:10px;">
         <div class="stat"><div class="sv mono" id="dKm">~6.5 km</div><div class="sl">दूरी</div></div>
         <div class="stat"><div class="sv mono" id="dEta">~23 mins</div><div class="sl">ETA समय</div></div>
@@ -89,38 +100,56 @@
     </section>
 
     <section class="card gold-card">
-      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">इलाके के अनुसार रेट कैलकुलेटर</h2>
+      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">sq.ft जगह व इलाके के अनुसार रेट कैलकुलेटर</h2>
       <div class="g2">
-        <div><label>इलाका श्रेणी</label><select id="cTier" onchange="calc()"><option value="0.9">ग्रामीण (0.9x)</option><option value="1" selected>मध्यम शहर (1.0x)</option><option value="1.35">मेट्रो (1.35x)</option></select></div>
+        <div><label>जगह (Square Feet)</label><input type="number" id="cSqft" value="1500" min="0" max="100000" oninput="calc()" /></div>
+        <div><label>टेंट सेटअप रेट (प्रति sq.ft)</label>
+          <select id="cSqRate" onchange="calc()">
+            <option value="0">टेंट नहीं (₹0/sq.ft)</option>
+            <option value="8">ग्रामीण तिरपाल / बजट (₹8/sq.ft)</option>
+            <option value="15" selected>साधारण शामियाना (₹15/sq.ft)</option>
+            <option value="28">वाटरप्रूफ टेंट + कालीन (₹28/sq.ft)</option>
+            <option value="45">शाही मंडप व थीम (₹45/sq.ft)</option>
+            <option value="65">जर्मन हैंगर AC (₹65/sq.ft)</option>
+          </select>
+        </div>
+        <div><label>इलाका / बजट श्रेणी</label>
+          <select id="cTier" onchange="calc()">
+            <option value="0.85">ग्रामीण / गरीब बजट (0.85x)</option>
+            <option value="0.95">कस्बा / छोटा शहर (0.95x)</option>
+            <option value="1" selected>मध्यम शहर (1.0x)</option>
+            <option value="1.35">मेट्रो / VIP शाही (1.35x)</option>
+          </select>
+        </div>
         <div><label>जगह संख्या</label><select id="cSpace" onchange="calc()"><option value="1">1 जगह</option><option value="1.25">2 जगह (+25%)</option><option value="1.5">3+ जगह (+50%)</option></select></div>
-        <div><label>टेंट हाउस</label><select id="cTent" onchange="calc()"><option value="0">नहीं</option><option value="10000">कुर्सी/टेबल (₹10k)</option><option value="12000">शामियाना (₹12k)</option><option value="40000" selected>शाही मंडप (₹40k)</option><option value="120000">जर्मन हैंगर (₹1.2L)</option></select></div>
-        <div><label>DJ व साउंड</label><select id="cDj" onchange="calc()"><option value="0">नहीं</option><option value="7500">पार्टी साउंड (₹7.5k)</option><option value="18000" selected>5000W+ DJ (₹18k)</option><option value="45000">मेगा कॉन्सर्ट (₹45k)</option></select></div>
-        <div><label>बैंड बाजा</label><select id="cBand" onchange="calc()"><option value="0">नहीं</option><option value="2500">ढोल (₹2.5k)</option><option value="7000">ब्रास (₹7k)</option><option value="20000">वेडिंग बैंड (₹20k)</option><option value="45000">रॉयल बैंड (₹45k)</option></select></div>
-        <div><label>होटल / मैरिज गार्डन</label><select id="cVenue" onchange="calc()"><option value="0">नहीं</option><option value="15000">पार्टी हॉल (₹15k)</option><option value="30000">मैरिज लॉन (₹30k)</option><option value="120000">ग्रैंड गार्डन (₹1.2L)</option><option value="300000">पैलेस (₹3L)</option></select></div>
+        <div><label>DJ व साउंड</label><select id="cDj" onchange="calc()"><option value="0">नहीं</option><option value="5000">पार्टी साउंड (₹5k)</option><option value="15000" selected>5000W+ DJ (₹15k)</option><option value="45000">मेगा कॉन्सर्ट (₹45k)</option></select></div>
+        <div><label>बैंड बाजा / ढोल</label><select id="cBand" onchange="calc()"><option value="0">नहीं</option><option value="2500">ढोल (₹2.5k)</option><option value="7000">ब्रास (₹7k)</option><option value="20000">वेडिंग बैंड (₹20k)</option><option value="45000">रॉयल बैंड (₹45k)</option></select></div>
+        <div><label>होटल / मैरिज गार्डन</label><select id="cVenue" onchange="calc()"><option value="0">घर / गाँव का आँगन (₹0)</option><option value="8000">धर्मशाला / हॉल (₹8k)</option><option value="30000">मैरिज लॉन (₹30k)</option><option value="120000">ग्रैंड गार्डन (₹1.2L)</option><option value="300000">शाही पैलेस (₹3L)</option></select></div>
+        <div><label>कितने दिन?</label><input type="number" id="cDays" value="1" min="1" max="30" oninput="calc()" /></div>
       </div>
-      <label>कितने दिन?</label><input type="number" id="cDays" value="1" min="1" max="30" oninput="calc()" />
       <div class="rule" style="text-align:center;">
-        <div class="mut">कुल अनुमानित बजट</div>
-        <div class="sv mono" style="font-size:26px;" id="cTot">₹ 58,000</div>
-        <div class="gold" id="cAdv">70% एडवांस: ₹ 40,600</div>
+        <div class="mut">कुल अनुमानित बजट (100% पूरा भुगतान)</div>
+        <div class="sv mono" style="font-size:26px;" id="cTot">₹ 0</div>
+        <div class="gold" id="cAdv">पूरा भुगतान देय (100%): ₹ 0</div>
+        <div class="mut" style="margin-top:6px; font-size:11px;">आइटम-वार मात्रा चुनने के लिए <a href="./seeker.html" style="color:var(--gold); font-weight:700;">Customer बुकिंग पेज →</a> खोलें</div>
       </div>
     </section>
 
     <section class="card">
       <h2 class="gb" style="margin:0 0 6px; font-size:17px;">स्मार्ट इवेंट प्लानर</h2>
-      <textarea id="plIn" placeholder="जैसे: शादी 2 जगह मंडप + DJ + रॉयल बैंड..."></textarea>
+      <textarea id="plIn" placeholder="जैसे: ग्रामीण शादी 2000 sq.ft टेंट + ढोल या VIP शादी 6000 sq.ft जर्मन हैंगर + DJ + रॉयल बैंड..."></textarea>
       <button type="button" class="btn" onclick="plan()">प्लान बनाएं</button>
       <div id="plOut" class="rule hidden" style="white-space:pre-line;"></div>
     </section>
 
     <section id="privacy" class="card">
       <h2 class="gb" style="margin:0 0 6px; font-size:16px;">Privacy Policy</h2>
-      <p class="mut" style="font-size:13px; margin:0;">आपका नाम, ईमेल और बुकिंग जानकारी केवल सेवा प्रदान करने के लिए उपयोग होती है। इस फ्री ऑफ़लाइन संस्करण में डेटा केवल आपके ब्राउज़र में सेव रहता है। हम कभी भी बैंक पासवर्ड या UPI PIN नहीं मांगते। संपर्क: <b id="supEmail">skeventspariwar@gmail.com</b></p>
+      <p class="mut" style="font-size:13px; margin:0;">आपका नाम, मोबाइल नंबर, ईमेल, लोकेशन और बुकिंग जानकारी केवल सेवा प्रदान करने और ऑर्डर सत्यापन के लिए उपयोग होती है। इस ऑफ़लाइन संस्करण में डेटा तथा अपलोड किए गए फोटो/वीडियो केवल आपके डिवाइस के ब्राउज़र में सेव रहते हैं। सभी भुगतान <b>100% पूरा भुगतान (Full Payment)</b> नियम से सत्यापित UPI द्वारा होते हैं — हम कभी भी बैंक पासवर्ड, OTP या UPI PIN नहीं मांगते। संपर्क: <b id="supEmail">skeventspariwar@gmail.com</b></p>
     </section>
 
     <section id="terms" class="card">
       <h2 class="gb" style="margin:0 0 6px; font-size:16px;">Terms &amp; Conditions</h2>
-      <p class="mut" style="font-size:13px; margin:0;">सभी बुकिंग 70% सत्यापित एडवांस के बाद ही कन्फर्म मानी जाएंगी। DJ, बैंड बाजा और वेन्यू के लिए स्थानीय पुलिस/सरकारी समय-सीमा (10 PM कटऑफ / NOC) का पालन अनिवार्य है।</p>
+      <p class="mut" style="font-size:13px; margin:0;">सभी बुकिंग <b>100% पूरा भुगतान (Full Payment)</b> सत्यापित होने के बाद ही कन्फर्म मानी जाएंगी — अब कोई आंशिक किश्त या अलग-अलग हिस्सा भुगतान लागू नहीं है। कस्टमर जगह का सही sq.ft साइज और आइटम मात्रा चुनकर बुकिंग करें। पार्टनर (सर्विस देने वाले) अपने वास्तविक काम के फोटो/वीडियो और स्पष्ट रेट लगाएं। DJ, बैंड बाजा और वेन्यू के लिए स्थानीय पुलिस/सरकारी समय-सीमा (10 PM कटऑफ / NOC) का पालन अनिवार्य है। रिफंड नियम <a href="./escrow.html" style="color:var(--gold);">पेमेंट व रिफंड पेज</a> पर देखें।</p>
     </section>
   </main>
 
@@ -161,6 +190,12 @@
       const r = getRule(cleanLoc);
       document.getElementById('rulesBox').innerHTML = '<b class="gb">' + esc(r.r) + ' सरकारी नियम:</b> DJ कटऑफ <b>' + esc(r.c) + '</b> · 55/45 dB · ' + esc(r.p) + ' · आपातकाल: <b>112</b>';
       document.getElementById('supEmail').textContent = S.settings.email || 'skeventspariwar@gmail.com';
+      const gm = document.getElementById('gmapsLink');
+      if (gm) gm.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cleanLoc || 'Bikaner Rajasthan');
+    }
+    function quickCity(c) {
+      document.getElementById('cityIn').value = c;
+      setCity();
     }
     function updateEta(city, lat) {
       S.location = city || 'Your Location';
@@ -210,21 +245,27 @@
       }, () => { document.getElementById('locSt').textContent = 'Denied'; toast('GPS अनुमति नहीं मिली।'); }, { timeout:10000 });
     }
     function calc() {
-      const sum = Number(document.getElementById('cTent').value) + Number(document.getElementById('cDj').value) + Number(document.getElementById('cBand').value) + Number(document.getElementById('cVenue').value);
+      const sqft = Math.max(0, Number(document.getElementById('cSqft').value) || 0);
+      const tent = sqft * (Number(document.getElementById('cSqRate').value) || 0);
+      const sum = tent + Number(document.getElementById('cDj').value) + Number(document.getElementById('cBand').value) + Number(document.getElementById('cVenue').value);
       const tot = Math.round(sum * Number(document.getElementById('cTier').value) * Number(document.getElementById('cSpace').value) * Math.max(1, Number(document.getElementById('cDays').value) || 1));
       document.getElementById('cTot').textContent = inr(tot);
-      document.getElementById('cAdv').textContent = '70% एडवांस: ' + inr(Math.round(tot * 0.7));
+      document.getElementById('cAdv').textContent = 'पूरा भुगतान देय (100%): ' + inr(tot);
     }
     function plan() {
       const q = document.getElementById('plIn').value.toLowerCase();
       const sp = /2|दो/.test(q) ? 1.25 : (/3|तीन/.test(q) ? 1.5 : 1);
-      const tent = /जर्मन|hangar/.test(q) ? 120000 : (/शादी|मंडप|wedding/.test(q) ? 40000 : 12000);
-      const dj = /मेगा|mega/.test(q) ? 45000 : 18000;
+      const sqftMatch = q.match(/(\d{3,5})\s*sq/);
+      const sqft = sqftMatch ? Number(sqftMatch[1]) : (/vip|शाही|जर्मन|hangar/.test(q) ? 6000 : (/ग्रामीण|बजट|गाँव|गरीब/.test(q) ? 800 : 2000));
+      const rate = /जर्मन|hangar|ac/.test(q) ? 65 : (/vip|शाही|मंडप/.test(q) ? 45 : (/ग्रामीण|बजट|गाँव/.test(q) ? 8 : 28));
+      const tier = /vip|मेट्रो/.test(q) ? 1.35 : (/ग्रामीण|बजट|गाँव/.test(q) ? 0.85 : 1);
+      const tent = sqft * rate;
+      const dj = /मेगा|mega/.test(q) ? 45000 : (/ग्रामीण|ढोल|बजट/.test(q) ? 5000 : 15000);
       const band = /रॉयल|royal/.test(q) ? 45000 : (/बैंड|ढोल|band|dhol/.test(q) ? 7000 : 0);
-      const venue = /गार्डन|garden|रिसॉर्ट/.test(q) ? 120000 : 0;
-      const tot = Math.round((tent + dj + band + venue) * sp), r = getRule(S.location);
+      const venue = /पैलेस|palace/.test(q) ? 300000 : (/गार्डन|garden|रिसॉर्ट/.test(q) ? 120000 : 0);
+      const tot = Math.round((tent + dj + band + venue) * sp * tier), r = getRule(S.location);
       const out = document.getElementById('plOut'); out.classList.remove('hidden');
-      out.textContent = 'अनुमानित बजट (' + S.location + '):\n• टेंट: ' + inr(tent) + '\n• DJ/साउंड: ' + inr(dj) + (band ? '\n• बैंड बाजा: ' + inr(band) : '') + (venue ? '\n• मैरिज गार्डन: ' + inr(venue) : '') + '\n• कुल: ' + inr(tot) + '\n• 70% एडवांस: ' + inr(Math.round(tot * 0.7)) + '\n• नियम (' + r.r + '): कटऑफ ' + r.c + ', ' + r.p;
+      out.textContent = 'अनुमानित बजट (' + S.location + '):\n• जगह व टेंट: ' + sqft.toLocaleString('en-IN') + ' sq.ft × ₹' + rate + ' = ' + inr(tent) + '\n• DJ/साउंड: ' + inr(dj) + (band ? '\n• बैंड बाजा: ' + inr(band) : '') + (venue ? '\n• वेन्यू: ' + inr(venue) : '') + '\n• कुल (100% पूरा भुगतान): ' + inr(tot) + '\n• नियम (' + r.r + '): कटऑफ ' + r.c + ', ' + r.p;
     }
     applyTheme(); renderLoc(); calc(); detectCity();
   </script>
