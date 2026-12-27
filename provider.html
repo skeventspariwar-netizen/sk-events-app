@@ -4,37 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0B0B0E" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://ipapi.co; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SK Events" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Partner &amp; KYC Portal — SK Events Pariwar</title>
+  <title>SK Events Pariwar</title>
   <style>
-    :root { --bg:#0B0B0E; --grad:radial-gradient(circle at top,#241d0b 0%,#0B0B0E 62%); --card:#141318; --el:#1B1A20; --gold:#D5AA36; --gb:#F7EDCB; --bd:rgba(213,170,54,.35); --bds:rgba(255,255,255,.12); --txt:#F4F2EC; --mut:#A39E93; --ok:#4ade80; --warn:#fbbf24; }
-    body.light-theme { --bg:#F8F6F1; --grad:radial-gradient(circle at top,#f4e7c1 0%,#F8F6F1 62%); --card:#fff; --el:#FAF8F4; --gold:#B88C1E; --gb:#725013; --bd:rgba(184,140,30,.38); --bds:#E5DEC9; --txt:#171614; --mut:#6E675C; --ok:#15803d; --warn:#b45309; }
+    :root { --bg:#0B0B0E; --grad:radial-gradient(circle at top,#241d0b 0%,#0B0B0E 62%); --card:#141318; --el:#1B1A20; --gold:#D5AA36; --gb:#F7EDCB; --bd:rgba(213,170,54,.35); --bds:rgba(255,255,255,.12); --txt:#F4F2EC; --mut:#A39E93; --ok:#4ade80; --bad:#f87171; }
+    body.light-theme { --bg:#F8F6F1; --grad:radial-gradient(circle at top,#f4e7c1 0%,#F8F6F1 62%); --card:#fff; --el:#FAF8F4; --gold:#B88C1E; --gb:#725013; --bd:rgba(184,140,30,.38); --bds:#E5DEC9; --txt:#171614; --mut:#6E675C; --ok:#15803d; --bad:#dc2626; }
     * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
     body { margin:0; min-height:100dvh; background:var(--grad); background-color:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-size:15px; line-height:1.45; overflow-x:hidden; }
     .hidden { display:none !important; }
-    .topbar { position:sticky; top:0; z-index:99; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--bd); }
-    .brand { font-weight:800; color:var(--gb); text-decoration:none; font-size:15px; }
-    .ctl { background:var(--card); color:var(--txt); border:1px solid var(--bd); border-radius:9px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer; text-decoration:none; }
-    .wrap { position:relative; z-index:1; max-width:720px; margin:0 auto; padding:12px 14px calc(32px + env(safe-area-inset-bottom,0px)); }
-    .sk-watermark { position:fixed; inset:0; z-index:0; pointer-events:none; user-select:none; display:flex; align-items:center; justify-content:center; color:#D5AA36; opacity:.09; }
-    body.light-theme .sk-watermark { color:#9A721A; opacity:.10; }
+    .topbar { position:sticky; top:0; z-index:99; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--bd); }
+    .brand { font-weight:800; color:var(--gb); text-decoration:none; font-size:16px; }
+    .actions { display:flex; gap:6px; align-items:center; }
+    .ctl { background:var(--card); color:var(--txt); border:1px solid var(--bd); border-radius:9px; padding:6px 10px; font-size:12px; font-weight:600; cursor:pointer; }
+    .wrap { position:relative; z-index:1; max-width:680px; margin:0 auto; padding:16px 14px calc(32px + env(safe-area-inset-bottom,0px)); }
+    .sk-watermark { position:fixed; inset:0; z-index:50; pointer-events:none; user-select:none; display:flex; align-items:center; justify-content:center; color:#D5AA36; opacity:.075; }
+    body.light-theme .sk-watermark { color:#8A6414; opacity:.07; }
     .sk-watermark svg { width:min(82vw,500px); height:min(82vw,500px); }
     @media print { .sk-watermark { display:none !important; } }
-    .card { background:var(--card); border:1px solid var(--bds); border-radius:14px; padding:15px; margin:11px 0; }
+    .card { background:var(--card); border:1px solid var(--bds); border-radius:14px; padding:16px; margin:12px 0; }
     .gold-card { border-color:var(--bd); }
     .gb { color:var(--gb); } .gold { color:var(--gold); } .mut { color:var(--mut); } .mono { font-family:ui-monospace,Menlo,monospace; }
-    .row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
-    .g2 { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-    @media (max-width:520px) { .g2 { grid-template-columns:1fr; } }
-    label { display:block; font-size:12px; font-weight:600; color:var(--mut); margin-top:8px; }
-    input, select, textarea { width:100%; padding:10px 12px; margin-top:4px; background:var(--el); color:var(--txt); border:1px solid var(--bds); border-radius:10px; font-size:14px; font-family:inherit; outline:none; }
+    label { display:block; font-size:12px; font-weight:600; color:var(--mut); margin-top:10px; }
+    input, select { width:100%; padding:11px 12px; margin-top:4px; background:var(--el); color:var(--txt); border:1px solid var(--bds); border-radius:10px; font-size:14px; outline:none; }
     input:focus, select:focus { border-color:var(--gold); }
-    .btn { width:100%; border:none; border-radius:10px; padding:11px 14px; margin-top:10px; background:var(--gold); color:#11100C; font-weight:700; font-size:14px; cursor:pointer; }
-    .item { background:var(--el); border:1px solid var(--bds); border-radius:10px; padding:11px; margin-top:8px; font-size:13px; }
-    .thumb { width:54px; height:54px; object-fit:cover; border-radius:8px; flex-shrink:0; border:1px solid var(--bds); }
-    .badge { font-size:11px; font-weight:700; text-transform:uppercase; }
-    .b-ok { color:var(--ok); } .b-warn { color:var(--warn); }
+    .btn { width:100%; display:inline-flex; align-items:center; justify-content:center; gap:6px; border:none; border-radius:10px; padding:12px 14px; margin-top:12px; background:var(--gold); color:#11100C; font-weight:700; font-size:14px; cursor:pointer; text-decoration:none; }
+    .btn-o { background:transparent; color:var(--gb); border:1px solid var(--bd); }
+    .btn-g { background:#15803d; color:#fff; }
+    .btn-d { background:transparent; color:var(--bad); border:1px solid color-mix(in srgb,var(--bad) 45%,transparent); }
+    .btn-sm { width:auto; margin-top:0; padding:7px 12px; font-size:12px; }
+    .nav-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px; }
+    @media (max-width:520px) { .nav-grid { grid-template-columns:1fr; } }
+    .nav-card { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:14px; background:var(--el); border:1px solid var(--bds); border-radius:12px; color:var(--txt); text-decoration:none; }
+    .nav-card:hover { border-color:var(--gold); }
+    .nt { font-weight:700; font-size:14px; } .ns { font-size:11px; color:var(--mut); margin-top:2px; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .links { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:14px; font-size:12px; color:var(--mut); }
+    .links a { color:inherit; }
+    .wallet { font-size:28px; font-weight:800; color:var(--gb); margin:4px 0; }
     .toast { position:fixed; bottom:calc(16px + env(safe-area-inset-bottom,0px)); left:50%; transform:translateX(-50%); background:#171614; color:#F7EDCB; border:1px solid var(--gold); border-radius:10px; padding:10px 16px; font-size:13px; font-weight:600; z-index:999; max-width:92vw; text-align:center; }
   </style>
 </head>
@@ -67,123 +78,186 @@
     </svg>
   </div>
   <header class="topbar">
-    <a class="brand" href="./index.html">← होम · Partner</a>
-    <div style="display:flex; gap:6px;">
-      <a class="ctl" href="./seeker.html">Customer</a>
+    <a class="brand" href="./index.html" id="topBrand">SK EVENTS PARIWAR</a>
+    <div class="actions">
+      <a class="ctl" href="./features-hub.html" id="locPill" style="text-decoration:none;">Your Location</a>
+      <button type="button" class="ctl" onclick="shareApp()">Share</button>
+      <select id="langSel" class="ctl" style="width:auto; margin:0; padding:6px 8px;" onchange="setLang(this.value)" aria-label="Language">
+        <option value="hi">HI</option><option value="en">EN</option><option value="mr">MR</option>
+        <option value="gu">GU</option><option value="pa">PA</option><option value="ta">TA</option>
+        <option value="te">TE</option><option value="kn">KN</option><option value="ml">ML</option>
+        <option value="bn">BN</option><option value="or">OR</option><option value="as">AS</option>
+      </select>
       <button type="button" class="ctl" id="themeBtn" onclick="toggleTheme()">Light</button>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="card gold-card">
-      <div class="row">
-        <h2 class="gb" style="margin:0; font-size:17px;">पार्टनर प्रोफ़ाइल व KYC अपडेट</h2>
-        <span class="badge b-warn" id="kycBadge">Pending</span>
-      </div>
-      <div class="g2">
-        <div><label>बिजनेस / फर्म नाम</label><input type="text" id="pFirm" placeholder="e.g. Sharma Tent House" maxlength="100" /></div>
-        <div><label>शहर / इलाका</label><input type="text" id="pCity" placeholder="अपना शहर / इलाका लिखें" maxlength="80" /></div>
-      </div>
-      <div class="g2">
-        <div><label>मोबाइल नंबर</label><input type="tel" id="pPhone" placeholder="10-digit mobile" maxlength="10" /></div>
-        <div><label>सेवा श्रेणी</label>
-          <select id="pCat"><option value="tent">टेंट हाउस व मंडप</option><option value="dj">DJ व साउंड</option><option value="band">बैंड बाजा व बारात</option><option value="venue">होटल / मैरिज गार्डन</option></select>
-        </div>
-      </div>
-      <div class="g2">
-        <div><label>KYC ID प्रकार</label><select id="pDocType"><option>Aadhaar (Last 4 Digits Only)</option><option>PAN / GST Number</option><option>Shop / Udyam Registration</option></select></div>
-        <div><label>दस्तावेज़ नंबर (पूरा आधार कभी न डालें)</label><input type="text" id="pDocNo" placeholder="e.g. XXXX-1234 या GSTIN" maxlength="40" /></div>
-      </div>
-      <label>KYC / शॉप फोटो (Optional)</label>
-      <input type="file" id="pPhoto" accept="image/*" />
-      <button type="button" class="btn" onclick="saveProfile()">प्रोफ़ाइल व KYC सबमिट करें</button>
-    </section>
-
-    <section class="card gold-card">
-      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">नया पैकेज, रेट व फोटो जोड़ें</h2>
-      <div class="g2">
-        <div><label>श्रेणी</label>
-          <select id="cCat"><option value="tent">टेंट हाउस</option><option value="dj">DJ व साउंड</option><option value="band">बैंड बाजा</option><option value="venue">होटल / मैरिज गार्डन</option></select>
-        </div>
-        <div><label>बेस रेट (₹ प्रति दिन)</label><input type="number" id="cPrice" placeholder="e.g. 15000" min="500" /></div>
-      </div>
-      <label>पैकेज नाम</label><input type="text" id="cName" placeholder="e.g. शाही गोल्ड मंडप पैकेज" maxlength="100" />
-      <label>विवरण / क्षमता</label><input type="text" id="cDesc" placeholder="e.g. 300 मेहमान, लाइटिंग सहित" maxlength="180" />
-      <label>फोटो अपलोड करें (Optional)</label><input type="file" id="cPhoto" accept="image/*" />
-      <button type="button" class="btn" onclick="addPkg()">पैकेज लिस्ट में जोड़ें</button>
-      <div id="myPkgs"></div>
-    </section>
-
-    <section class="card">
-      <h2 class="gb" style="margin:0 0 6px; font-size:17px;">लाइव वाहन / सेटअप ट्रैकिंग</h2>
-      <div class="g2">
-        <input type="text" id="tUnit" placeholder="यूनिट / ट्रक का नाम" />
-        <input type="text" id="tVeh" placeholder="गाड़ी नंबर (e.g. RJ-07-GA-1234)" />
-      </div>
-      <select id="tStage">
-        <option value="Packed">पैकिंग तैयार (Packed)</option>
-        <option value="Dispatched">गोदाम से रवाना (Dispatched)</option>
-        <option value="En Route">रास्ते में (En Route)</option>
-        <option value="Arrived">इवेंट स्थल पहुँचा (Arrived)</option>
-        <option value="Setup Done">सेटअप पूरा (Setup Done)</option>
+    <section id="loginBox" class="card gold-card" style="margin-top:20px;">
+      <h1 class="gb" style="margin:0 0 6px; font-size:24px;">SK EVENTS PARIWAR</h1>
+      <p class="mut" style="margin:0 0 10px; font-size:13px;" id="subText">ग्रामीण बजट से VIP शाही शादी तक — टेंट, DJ, बैंड, कैटरिंग, प्री-वेडिंग, दादिया, पंडित जी व हर प्रोग्राम एक ही छत के नीचे</p>
+      <label id="lName">आपका नाम (Name)</label>
+      <input type="text" id="inName" placeholder="e.g. Rajesh Sharma" maxlength="80" />
+      <label id="lPhone">मोबाइल नंबर (Optional)</label>
+      <input type="tel" id="inPhone" placeholder="10-digit mobile number" maxlength="10" />
+      <label id="lRole">आप किसके लिए आए हैं?</label>
+      <select id="inRole">
+        <option value="take">मुझे सेवा लेनी है (Customer / शादी-प्रोग्राम)</option>
+        <option value="give">मैं सेवा देना चाहता हूँ (Partner / विक्रेता)</option>
       </select>
-      <button type="button" class="btn" onclick="addTrack()">ट्रैकिंग अपडेट करें</button>
-      <div id="trackList"></div>
+      <label>Gmail ID (@gmail.com)</label>
+      <input type="email" id="inEmail" placeholder="example@gmail.com" maxlength="120" />
+      <button type="button" class="btn" onclick="doLogin()" id="btnEnter">सुरक्षित प्रवेश करें →</button>
+      <div class="links">
+        <a href="./features-hub.html#privacy">Privacy Policy</a>
+        <a href="./features-hub.html#terms">Terms &amp; Conditions</a>
+        <a href="./escrow.html">100% Full Payment &amp; Refund</a>
+      </div>
     </section>
 
-    <section class="card">
-      <h2 class="gb" style="margin:0 0 6px; font-size:16px;">प्राप्त बुकिंग्स</h2>
-      <div id="inBookings"></div>
+    <section id="homeBox" class="hidden">
+      <div class="card gold-card">
+        <div class="row">
+          <span class="gold" style="font-size:12px; font-weight:700;" id="helloTxt">नमस्ते</span>
+          <span class="mut" style="font-size:12px;">वॉलेट बैलेंस</span>
+        </div>
+        <div class="wallet mono" id="walletTxt">₹ 0.00</div>
+        <div class="mut" style="font-size:12px;" id="emailTxt"></div>
+      </div>
+
+      <div class="nav-grid">
+        <a class="nav-card" href="./seeker.html">
+          <div><div class="nt">कस्टमर पोर्टल (Service Lena)</div><div class="ns">60 आइटम: sq.ft, प्री-वेडिंग, दादिया, पंडित जी व अनलिमिटेड फोटो/वीडियो</div></div>
+          <span class="gold">→</span>
+        </a>
+        <a class="nav-card" href="./provider.html">
+          <div><div class="nt">पार्टनर पोर्टल (Service Dena)</div><div class="ns">कितनी भी फोटो/वीडियो अपलोड, अपना रेट, KYC व ट्रैकिंग</div></div>
+          <span class="gold">→</span>
+        </a>
+        <a class="nav-card" href="./escrow.html">
+          <div><div class="nt">100% पूरा भुगतान / UPI</div><div class="ns">UPI पेमेंट, UTR सबमिट व रिफंड नियम</div></div>
+          <span class="gold">→</span>
+        </a>
+        <a class="nav-card" href="./features-hub.html">
+          <div><div class="nt">Features Hub (टूल्स व नियम)</div><div class="ns">GPS, sq.ft कैलकुलेटर, सरकारी नियम, प्लानर</div></div>
+          <span class="gold">→</span>
+        </a>
+        <a class="nav-card" href="./admin.html" style="border-color:color-mix(in srgb,var(--bad) 50%,transparent);">
+          <div><div class="nt">एडमिन कंट्रोल पैनल</div><div class="ns">ग्राहक/पार्टनर डेटा बैकअप · KYC · UTR · CSV/JSON</div></div>
+          <span style="color:var(--bad);">→</span>
+        </a>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <a id="waBtn" class="btn btn-g btn-sm hidden" target="_blank" rel="noreferrer">WhatsApp सहायता</a>
+        <a class="btn btn-o btn-sm" href="./features-hub.html#privacy">पॉलिसी व नियम</a>
+        <button type="button" class="btn btn-d btn-sm" onclick="logout()">लॉगआउट</button>
+      </div>
     </section>
   </main>
 
   <div id="toast" class="toast hidden"></div>
   <script>
     const KEY = 'sk_events_pariwar_merged_v1';
-    function def() { return { user:null, theme:'dark', location:'Your Location', providers:[], customPackages:[], bookings:[], tracking:[] }; }
-    function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); return p ? { ...def(), ...p } : def(); } catch { return def(); } }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('Storage full'); } }
-    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
-    function inr(n) { return '₹ ' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
+    function def() {
+      return { user:null, role:'take', lang:'hi', theme:'dark', wallet:0, location:'Your Location', locManual:false, distKm:6.5, eta:'~23 mins',
+        settings:{ bizName:'SK Events Pariwar', wa:'', upi:'', upiName:'SK Events Pariwar', email:'skeventspariwar@gmail.com' },
+        adminHash:'', adminSalt:'', adminFails:0, adminLockUntil:0,
+        directory:[], providers:[], customPackages:[], bookings:[], tracking:[], reviews:[], complaints:[] };
+    }
+    function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); return p ? { ...def(), ...p, settings:{ ...def().settings, ...(p.settings||{}) }, directory:Array.isArray(p.directory)?p.directory:[] } : def(); } catch { return def(); } }
+    function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { toast('Storage full'); } }
     function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 3000); }
     let S = load();
+
+    function upsertDir(entry) {
+      S.directory = Array.isArray(S.directory) ? S.directory : [];
+      const email = String(entry.email || '').trim().toLowerCase();
+      const phone = String(entry.phone || '').replace(/\D/g, '').slice(0, 10);
+      const name = String(entry.name || '').trim();
+      if (!name && !email && !phone) return;
+      const now = new Date().toISOString();
+      const idx = S.directory.findIndex(x => (email && x.email && x.email.toLowerCase() === email) || (phone && x.phone && x.phone === phone));
+      if (idx >= 0) {
+        const cur = S.directory[idx];
+        S.directory[idx] = { ...cur, name: name || cur.name, email: email || cur.email, phone: phone || cur.phone, city: entry.city || cur.city || '', role: entry.role || cur.role || 'take', updatedAt: now };
+      } else {
+        S.directory.unshift({ id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: name || email.split('@')[0] || 'User', email, phone, city: entry.city || '', role: entry.role || 'take', source: entry.source || 'login', createdAt: now, updatedAt: now });
+      }
+    }
+
     function applyTheme() { document.body.classList.toggle('light-theme', S.theme === 'light'); document.getElementById('themeBtn').textContent = S.theme === 'light' ? 'Dark' : 'Light'; }
-    function toggleTheme() { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); applyTheme(); }
-    function readOne(el) {
-      const f = el.files && el.files[0]; if (!f) return Promise.resolve('');
-      return new Promise(res => { const r = new FileReader(); r.onload = () => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'), k = Math.min(1, 640 / Math.max(i.width, i.height)); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.65)); }; i.onerror = () => res(''); i.src = r.result; }; r.onerror = () => res(''); r.readAsDataURL(f); });
+    function toggleTheme() { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(S); applyTheme(); }
+    function setLang(l) {
+      S.lang = l; save(S); document.documentElement.lang = l;
+      const en = l === 'en';
+      document.getElementById('subText').textContent = en ? 'Budget Rural to VIP Royal Weddings — Tent, DJ, Band, Catering, Pre-Wedding, Dadiya Folk, Pandit Ji & Every Celebration' : 'ग्रामीण बजट से VIP शाही शादी तक — टेंट, DJ, बैंड, कैटरिंग, प्री-वेडिंग, दादिया, पंडित जी व हर प्रोग्राम एक ही छत के नीचे';
+      document.getElementById('lName').textContent = en ? 'Your Name' : 'आपका नाम (Name)';
+      document.getElementById('lPhone').textContent = en ? 'Mobile Number (Optional)' : 'मोबाइल नंबर (Optional)';
+      document.getElementById('lRole').textContent = en ? 'What are you here for?' : 'आप किसके लिए आए हैं?';
+      document.getElementById('btnEnter').textContent = en ? 'Enter Portal →' : 'सुरक्षित प्रवेश करें →';
     }
-    async function saveProfile() {
-      const firm = document.getElementById('pFirm').value.trim(), docNo = document.getElementById('pDocNo').value.trim();
-      if (!firm || !docNo) { toast('फर्म नाम और दस्तावेज़ नंबर भरें।'); return; }
-      const photo = await readOne(document.getElementById('pPhoto'));
-      const rec = { id:'pr_' + Date.now(), firm, city:document.getElementById('pCity').value.trim() || S.location, phone:document.getElementById('pPhone').value.replace(/\D/g, '').slice(0, 10), cat:document.getElementById('pCat').value, docType:document.getElementById('pDocType').value, docNo, photo, kycStatus:'submitted' };
-      S.providers = S.providers || []; S.providers.unshift(rec); save(); renderAll();
-      toast('KYC सबमिट हो गया! Admin सत्यापन के बाद Verified दिखेगा।');
+    function shareApp() {
+      const url = location.href.split('#')[0];
+      if (navigator.share) navigator.share({ title: S.settings.bizName, url }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast('Link copied!')).catch(() => toast(url));
+      else toast(url);
     }
-    async function addPkg() {
-      const name = document.getElementById('cName').value.trim(), base = Math.max(500, Number(document.getElementById('cPrice').value) || 0);
-      if (!name) { toast('पैकेज नाम लिखें।'); return; }
-      const photo = await readOne(document.getElementById('cPhoto'));
-      S.customPackages = S.customPackages || [];
-      S.customPackages.unshift({ id:'c_' + Date.now(), cat:document.getElementById('cCat').value, name, desc:document.getElementById('cDesc').value.trim() || 'कस्टम पैकेज', base, label:inr(base) + ' – ' + inr(Math.round(base * 1.4)), photo });
-      save(); document.getElementById('cName').value = ''; document.getElementById('cDesc').value = ''; renderAll(); toast('पैकेज Customer पेज पर जुड़ गया!');
+    function doLogin() {
+      const email = document.getElementById('inEmail').value.trim().toLowerCase();
+      const name = document.getElementById('inName').value.trim() || email.split('@')[0];
+      const phone = document.getElementById('inPhone').value.replace(/\D/g, '').slice(0, 10);
+      const role = document.getElementById('inRole').value === 'give' ? 'give' : 'take';
+      if (!/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(email)) { toast('कृपया सही @gmail.com आईडी लिखें।'); return; }
+      S.role = role;
+      S.user = { name, email, phone, role };
+      upsertDir({ name, email, phone, city: (S.location && S.location !== 'Your Location' && S.location !== 'Bikaner') ? S.location : '', role, source: 'login' });
+      save(S); render();
+      toast('सुरक्षित लॉगिन हो गया!');
     }
-    function addTrack() {
-      const unit = document.getElementById('tUnit').value.trim(); if (!unit) { toast('यूनिट का नाम लिखें।'); return; }
-      S.tracking = S.tracking || [];
-      S.tracking.unshift({ id:'tr_' + Date.now(), unit, vehicle:document.getElementById('tVeh').value.trim() || 'PENDING', stage:document.getElementById('tStage').value, location:S.location || 'Your Location', time:new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) });
-      save(); document.getElementById('tUnit').value = ''; renderAll(); toast('ट्रैकिंग अपडेट हुई।');
+    function logout() { S.user = null; save(S); render(); }
+    function renderLocBadge() {
+      const lbl = (S.location && S.location !== 'Bikaner') ? S.location : (S.locManual ? S.location : 'Your Location');
+      document.getElementById('locPill').textContent = lbl;
     }
-    function renderAll() {
-      const last = (S.providers || [])[0];
-      const kb = document.getElementById('kycBadge');
-      if (last) { kb.textContent = last.kycStatus; kb.className = 'badge ' + (last.kycStatus === 'verified' ? 'b-ok' : 'b-warn'); }
-      document.getElementById('myPkgs').innerHTML = (S.customPackages || []).map(p => '<div class="item" style="display:flex; gap:10px; align-items:center;">' + (p.photo ? '<img class="thumb" src="' + esc(p.photo) + '" alt="pkg" />' : '') + '<div><strong>' + esc(p.name) + '</strong><div class="mut" style="font-size:12px;">' + esc(p.cat) + ' · ' + esc(p.label) + '</div></div></div>').join('');
-      document.getElementById('trackList').innerHTML = (S.tracking || []).map(t => '<div class="item"><div class="row"><strong>' + esc(t.unit) + '</strong><span class="badge gold">' + esc(t.stage) + '</span></div><div class="mut" style="font-size:12px;">' + esc(t.vehicle) + ' · ' + esc(t.location) + ' · ' + esc(t.time) + '</div></div>').join('') || '<p class="mut" style="font-size:12px;">अभी कोई वाहन नहीं।</p>';
-      document.getElementById('inBookings').innerHTML = (S.bookings || []).map(b => '<div class="item"><div class="row"><strong class="mono">' + esc(b.invoice) + '</strong><span class="badge">' + esc(b.status) + ' · ' + esc(b.payStatus) + '</span></div><div>' + esc(b.pkg) + ' — <span class="mono">' + inr(b.total) + '</span></div><div class="mut" style="font-size:12px;">' + esc(b.date) + ' · ' + esc(b.location) + '</div></div>').join('') || '<p class="mut" style="font-size:12px;">अभी कोई बुकिंग नहीं।</p>';
+    async function detectCity() {
+      if (S.locManual && S.location && S.location !== 'Your Location') return;
+      if (S.location && S.location !== 'Bikaner' && S.location !== 'Your Location') return;
+      try {
+        const res = await fetch('https://ipapi.co/json/', { cache:'no-store' });
+        if (!res.ok) return;
+        const d = await res.json();
+        const label = [d.city, d.region].filter(Boolean).join(', ');
+        if (label) {
+          S.location = label;
+          if (S.user) upsertDir({ name: S.user.name, email: S.user.email, phone: S.user.phone, city: label, role: S.user.role || S.role || 'take', source: 'login' });
+          save(S); renderLocBadge(); render();
+        }
+      } catch {}
     }
-    applyTheme(); renderAll();
+    function render() {
+      document.getElementById('topBrand').textContent = S.settings.bizName || 'SK Events Pariwar';
+      renderLocBadge();
+      document.getElementById('loginBox').classList.toggle('hidden', !!S.user);
+      document.getElementById('homeBox').classList.toggle('hidden', !S.user);
+      if (!S.user) return;
+      upsertDir({ name: S.user.name, email: S.user.email, phone: S.user.phone, city: (S.location && S.location !== 'Your Location' && S.location !== 'Bikaner') ? S.location : '', role: S.user.role || S.role || 'take', source: 'login' });
+      document.getElementById('helloTxt').textContent = 'नमस्ते, ' + S.user.name;
+      const locTxt = (S.location && (S.locManual || S.location !== 'Bikaner')) ? ' · ' + S.location : '';
+      document.getElementById('emailTxt').textContent = S.user.email + (S.user.phone ? ' · ' + S.user.phone : '') + locTxt;
+      document.getElementById('walletTxt').textContent = '₹ ' + Math.round(Number(S.wallet) || 0).toLocaleString('en-IN');
+      const d = String(S.settings.wa || '').replace(/\D/g, '');
+      const wa = document.getElementById('waBtn');
+      if (d.length >= 10) {
+        wa.href = 'https://wa.me/' + (d.length === 10 ? '91' + d : d) + '?text=' + encodeURIComponent('Namaste ' + S.settings.bizName);
+        wa.classList.remove('hidden');
+      } else wa.classList.add('hidden');
+    }
+    applyTheme();
+    document.getElementById('langSel').value = S.lang || 'hi';
+    setLang(S.lang || 'hi');
+    render();
+    detectCity();
   </script>
 </body>
 </html>
